@@ -23,6 +23,36 @@ function notify(userId: number, type: string, message: string, link?: string) {
   );
 }
 
+const RESOLVABLE_STATUSES = ['SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED'];
+const PRIORITIES = ['LOW', 'MEDIUM', 'HIGH'];
+
+function parseId(raw: unknown): number | null {
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+// FR-16, FR-25, FR-29, OPT-01: single place that resolves a report. Runs in one
+// transaction: status update, STATUS_LOG, reporter notification, reward points.
+// Returns false when the report is missing or not in a resolvable status.
+export const resolveReport = db.transaction((reportId: number, changedBy: number): boolean => {
+  const report = db
+    .prepare('SELECT reporter_id, status FROM WASTE_REPORT WHERE report_id = ?')
+    .get(reportId) as { reporter_id: number; status: string } | undefined;
+  if (!report || !RESOLVABLE_STATUSES.includes(report.status)) return false;
+
+  db.prepare("UPDATE WASTE_REPORT SET status = 'RESOLVED', resolved_at = datetime('now') WHERE report_id = ?").run(
+    reportId
+  );
+  logStatusChange(reportId, report.status, 'RESOLVED', changedBy);
+  notify(report.reporter_id, 'report_resolved', `Your report #${reportId} was resolved`);
+
+  // One award per report (REWARD_TRANSACTION.report_id is UNIQUE).
+  db.prepare(
+    'INSERT OR IGNORE INTO REWARD_TRANSACTION (user_id, report_id, points, reason) VALUES (?, ?, ?, ?)'
+  ).run(report.reporter_id, reportId, REWARD_POINTS_PER_RESOLVED_REPORT, 'Report resolved');
+  return true;
+});
+
 // FR-13, FR-18: submit a report, warning on likely duplicates.
 reportsRouter.post('/', requireAuth, requireRole('STUDENT_STAFF'), (req, res) => {
   const { point_id, bin_id, category, description, photo_path, confirmDuplicate } = req.body;
@@ -79,37 +109,88 @@ reportsRouter.get('/:id/history', requireAuth, (req, res) => {
 
 // FR-16: officer reviews and resolves/rejects/marks duplicate/sets priority.
 reportsRouter.patch('/:id/priority', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
-  const { priority } = req.body as { priority: 'LOW' | 'MEDIUM' | 'HIGH' };
-  db.prepare("UPDATE WASTE_REPORT SET priority = ?, status = 'UNDER_REVIEW' WHERE report_id = ?").run(
-    priority,
-    req.params.id
-  );
+  const id = parseId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid report id' });
+  const { priority } = (req.body ?? {}) as { priority?: string };
+  if (typeof priority !== 'string' || !PRIORITIES.includes(priority)) {
+    return res.status(400).json({ error: 'priority must be one of LOW, MEDIUM, HIGH' });
+  }
+
+  const report = db.prepare('SELECT status FROM WASTE_REPORT WHERE report_id = ?').get(id) as
+    | { status: string }
+    | undefined;
+  if (!report) return res.status(404).json({ error: 'Report not found' });
+  if (report.status !== 'SUBMITTED') {
+    return res.status(409).json({ error: `Priority can only be set on a SUBMITTED report (current: ${report.status})` });
+  }
+
+  db.transaction(() => {
+    db.prepare("UPDATE WASTE_REPORT SET priority = ?, status = 'UNDER_REVIEW' WHERE report_id = ?").run(priority, id);
+    logStatusChange(id, 'SUBMITTED', 'UNDER_REVIEW', req.user!.id);
+  })();
   res.json({ updated: true });
 });
 
-reportsRouter.patch('/:id/resolve', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
-  const report = db
-    .prepare('SELECT reporter_id, status FROM WASTE_REPORT WHERE report_id = ?')
-    .get(req.params.id) as { reporter_id: number; status: string } | undefined;
-  if (!report) return res.status(404).json({ error: 'Report not found' });
+// FR-21: officer turns a report into an unassigned collection task (UC-13).
+reportsRouter.post('/:id/convert-to-task', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
+  const id = parseId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid report id' });
+  const { scheduled_date, priority } = (req.body ?? {}) as { scheduled_date?: unknown; priority?: unknown };
 
-  db.prepare("UPDATE WASTE_REPORT SET status = 'RESOLVED', resolved_at = datetime('now') WHERE report_id = ?").run(
-    req.params.id
-  );
-  logStatusChange(Number(req.params.id), report.status, 'RESOLVED', req.user!.id);
-  notify(report.reporter_id, 'report_resolved', `Your report #${req.params.id} was resolved`);
-
-  // OPT-01: award points for a resolved report (one award per report).
-  const alreadyAwarded = db.prepare('SELECT txn_id FROM REWARD_TRANSACTION WHERE report_id = ?').get(req.params.id);
-  if (!alreadyAwarded) {
-    db.prepare('INSERT INTO REWARD_TRANSACTION (user_id, report_id, points, reason) VALUES (?, ?, ?, ?)').run(
-      report.reporter_id,
-      req.params.id,
-      REWARD_POINTS_PER_RESOLVED_REPORT,
-      'Report resolved'
-    );
+  let date = new Date().toISOString().slice(0, 10);
+  if (scheduled_date !== undefined) {
+    if (
+      typeof scheduled_date !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(scheduled_date) ||
+      Number.isNaN(new Date(scheduled_date).getTime())
+    ) {
+      return res.status(400).json({ error: 'scheduled_date must be a valid YYYY-MM-DD date' });
+    }
+    date = scheduled_date;
+  }
+  if (priority !== undefined && (typeof priority !== 'string' || !PRIORITIES.includes(priority))) {
+    return res.status(400).json({ error: 'priority must be one of LOW, MEDIUM, HIGH' });
   }
 
+  const report = db
+    .prepare('SELECT point_id, priority, status FROM WASTE_REPORT WHERE report_id = ?')
+    .get(id) as { point_id: number; priority: string; status: string } | undefined;
+  if (!report) return res.status(404).json({ error: 'Report not found' });
+  if (report.status !== 'SUBMITTED' && report.status !== 'UNDER_REVIEW') {
+    return res.status(409).json({ error: `Cannot convert a report in status ${report.status}` });
+  }
+  if (db.prepare('SELECT 1 FROM COLLECTION_TASK WHERE report_id = ?').get(id)) {
+    return res.status(409).json({ error: 'A task already exists for this report' });
+  }
+
+  const taskId = db.transaction(() => {
+    const result = db
+      .prepare('INSERT INTO COLLECTION_TASK (point_id, report_id, scheduled_date, priority) VALUES (?, ?, ?, ?)')
+      .run(report.point_id, id, date, (priority as string | undefined) ?? report.priority);
+    const newTaskId = Number(result.lastInsertRowid);
+    db.prepare(
+      "INSERT INTO STATUS_LOG (task_id, old_status, new_status, changed_by) VALUES (?, NULL, 'UNASSIGNED', ?)"
+    ).run(newTaskId, req.user!.id);
+    if (report.status === 'SUBMITTED') {
+      db.prepare("UPDATE WASTE_REPORT SET status = 'UNDER_REVIEW' WHERE report_id = ?").run(id);
+      logStatusChange(id, 'SUBMITTED', 'UNDER_REVIEW', req.user!.id);
+    }
+    return newTaskId;
+  })();
+
+  res.status(201).json({ taskId });
+});
+
+reportsRouter.patch('/:id/resolve', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
+  const id = parseId(req.params.id);
+  if (!id) return res.status(400).json({ error: 'Invalid report id' });
+  const report = db.prepare('SELECT status FROM WASTE_REPORT WHERE report_id = ?').get(id) as
+    | { status: string }
+    | undefined;
+  if (!report) return res.status(404).json({ error: 'Report not found' });
+  if (!resolveReport(id, req.user!.id)) {
+    return res.status(409).json({ error: `Cannot resolve a report in status ${report.status}` });
+  }
   res.json({ resolved: true });
 });
 

@@ -42,6 +42,14 @@ usersRouter.get('/', requireAuth, requireRole('ADMIN'), (_req, res) => {
   res.json(users);
 });
 
+// FR-21: officers pick a worker to assign tasks to; expose only id and name.
+usersRouter.get('/workers', requireAuth, requireRole('OFFICER', 'ADMIN'), (_req, res) => {
+  const workers = db
+    .prepare("SELECT user_id, name FROM USER WHERE role = 'WORKER' AND status = 'ACTIVE' ORDER BY name")
+    .all();
+  res.json(workers);
+});
+
 usersRouter.post('/', requireAuth, requireRole('ADMIN'), async (req, res) => {
   const { name, email, phone, password, role } = req.body as {
     name: string;

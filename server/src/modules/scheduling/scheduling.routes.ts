@@ -1,8 +1,9 @@
 // M4 Collection Scheduling and Assignment: UC-09 to UC-12.
 // Also owns OPT-04 (route optimisation), per the subsystem ownership table.
-import { Router } from 'express';
+import { Router, Request, Response } from 'express';
 import { db } from '../../db';
 import { requireAuth, requireRole } from '../../middleware/auth';
+import { resolveReport } from '../reports/reports.routes';
 
 export const schedulingRouter = Router();
 
@@ -112,59 +113,139 @@ schedulingRouter.get('/tasks', requireAuth, (req, res) => {
   res.json(tasks);
 });
 
-schedulingRouter.patch('/tasks/:id/start', requireAuth, requireRole('WORKER'), (req, res) => {
-  db.prepare("UPDATE COLLECTION_TASK SET status = 'IN_PROGRESS', started_at = datetime('now') WHERE task_id = ?").run(
-    req.params.id
+interface TaskRow {
+  task_id: number;
+  point_id: number;
+  report_id: number | null;
+  worker_id: number | null;
+  status: string;
+  scheduled_date: string;
+}
+
+const FILL_STATUSES = ['EMPTY', 'HALF', 'FULL', 'OVERFLOWING', 'DAMAGED'];
+
+function logTaskStatus(taskId: number, oldStatus: string, newStatus: string, changedBy: number) {
+  db.prepare('INSERT INTO STATUS_LOG (task_id, old_status, new_status, changed_by) VALUES (?, ?, ?, ?)').run(
+    taskId,
+    oldStatus,
+    newStatus,
+    changedBy
   );
+}
+
+// Loads the task and checks existence (404), ownership (403) and allowed prior status (409).
+// Returns the task, or null after sending the error response.
+function loadWorkerTask(
+  req: Request,
+  res: Response,
+  allowedStatuses: string[]
+): TaskRow | null {
+  const taskId = Number(req.params.id);
+  if (!Number.isInteger(taskId) || taskId <= 0) {
+    res.status(400).json({ error: 'Invalid task id' });
+    return null;
+  }
+  const task = db
+    .prepare('SELECT task_id, point_id, report_id, worker_id, status, scheduled_date FROM COLLECTION_TASK WHERE task_id = ?')
+    .get(taskId) as TaskRow | undefined;
+  if (!task) {
+    res.status(404).json({ error: 'Task not found' });
+    return null;
+  }
+  if (task.worker_id !== req.user!.id) {
+    res.status(403).json({ error: 'This task is not assigned to you' });
+    return null;
+  }
+  if (!allowedStatuses.includes(task.status)) {
+    res.status(409).json({ error: `Task is ${task.status}; expected ${allowedStatuses.join(' or ')}` });
+    return null;
+  }
+  return task;
+}
+
+schedulingRouter.patch('/tasks/:id/start', requireAuth, requireRole('WORKER'), (req, res) => {
+  const task = loadWorkerTask(req, res, ['ASSIGNED']);
+  if (!task) return;
+  db.transaction(() => {
+    db.prepare("UPDATE COLLECTION_TASK SET status = 'IN_PROGRESS', started_at = datetime('now') WHERE task_id = ?").run(
+      task.task_id
+    );
+    logTaskStatus(task.task_id, task.status, 'IN_PROGRESS', req.user!.id);
+  })();
   res.json({ started: true });
 });
 
+// UC-12 A2: a missed task goes back to the officer's unassigned list for the next day.
 schedulingRouter.patch('/tasks/:id/miss', requireAuth, requireRole('WORKER'), (req, res) => {
-  const { remarks } = req.body as { remarks: string };
-  db.prepare("UPDATE COLLECTION_TASK SET status = 'MISSED', remarks = ? WHERE task_id = ?").run(
-    remarks,
-    req.params.id
-  );
+  const { remarks } = (req.body ?? {}) as { remarks?: unknown };
+  if (typeof remarks !== 'string' || remarks.trim() === '' || remarks.length > 500) {
+    return res.status(400).json({ error: 'remarks is required (1-500 characters)' });
+  }
+  const task = loadWorkerTask(req, res, ['ASSIGNED', 'IN_PROGRESS']);
+  if (!task) return;
+
+  db.transaction(() => {
+    db.prepare(
+      `UPDATE COLLECTION_TASK
+       SET status = 'UNASSIGNED', worker_id = NULL, started_at = NULL, remarks = ?,
+           scheduled_date = date(scheduled_date, '+1 day')
+       WHERE task_id = ?`
+    ).run(remarks.trim(), task.task_id);
+    logTaskStatus(task.task_id, task.status, 'MISSED', req.user!.id);
+    logTaskStatus(task.task_id, 'MISSED', 'UNASSIGNED', req.user!.id);
+  })();
   res.json({ missed: true });
 });
 
 // FR-23, FR-24, FR-25: complete a task, recording weight per bin and updating
 // fill status in a single transaction; auto-resolves a linked report.
 schedulingRouter.post('/tasks/:id/complete', requireAuth, requireRole('WORKER'), (req, res) => {
-  const { records } = req.body as { records: { bin_id: number; weight_kg: number; fill_status_after: string }[] };
-  const taskId = Number(req.params.id);
+  const { records } = (req.body ?? {}) as { records?: unknown };
+  if (!Array.isArray(records) || records.length === 0) {
+    return res.status(400).json({ error: 'records must be a non-empty array' });
+  }
+  const task = loadWorkerTask(req, res, ['IN_PROGRESS']);
+  if (!task) return;
 
-  const task = db.prepare('SELECT report_id FROM COLLECTION_TASK WHERE task_id = ?').get(taskId) as
-    | { report_id: number | null }
-    | undefined;
-  if (!task) return res.status(404).json({ error: 'Task not found' });
+  const findBin = db.prepare('SELECT point_id, is_active FROM BIN WHERE bin_id = ?');
+  const seen = new Set<number>();
+  const clean: { bin_id: number; weight_kg: number; fill_status_after: string }[] = [];
+  for (const r of records as Record<string, unknown>[]) {
+    const binId = Number(r?.bin_id);
+    const weight = r?.weight_kg;
+    if (!Number.isInteger(binId) || binId <= 0 || seen.has(binId)) {
+      return res.status(400).json({ error: 'Each record needs a unique integer bin_id' });
+    }
+    seen.add(binId);
+    const bin = findBin.get(binId) as { point_id: number; is_active: number } | undefined;
+    if (!bin || bin.point_id !== task.point_id || !bin.is_active) {
+      return res.status(400).json({ error: `Bin ${binId} is not an active bin at this task's point` });
+    }
+    // UC-12 E1: weight must be between 0 and 500 kg.
+    if (typeof weight !== 'number' || !Number.isFinite(weight) || weight < 0 || weight > 500) {
+      return res.status(400).json({ error: 'weight_kg must be a number between 0 and 500' });
+    }
+    if (typeof r.fill_status_after !== 'string' || !FILL_STATUSES.includes(r.fill_status_after)) {
+      return res.status(400).json({ error: `fill_status_after must be one of ${FILL_STATUSES.join(', ')}` });
+    }
+    clean.push({ bin_id: binId, weight_kg: weight, fill_status_after: r.fill_status_after });
+  }
 
-  const completeTask = db.transaction(() => {
+  db.transaction(() => {
     const insertRecord = db.prepare(
       'INSERT INTO COLLECTION_RECORD (task_id, bin_id, weight_kg, fill_status_after) VALUES (?, ?, ?, ?)'
     );
-    const updateBin = db.prepare('UPDATE BIN SET fill_status = ?, last_emptied_at = datetime(\'now\') WHERE bin_id = ?');
-
-    for (const r of records) {
-      insertRecord.run(taskId, r.bin_id, r.weight_kg, r.fill_status_after);
+    const updateBin = db.prepare("UPDATE BIN SET fill_status = ?, last_emptied_at = datetime('now') WHERE bin_id = ?");
+    for (const r of clean) {
+      insertRecord.run(task.task_id, r.bin_id, r.weight_kg, r.fill_status_after);
       updateBin.run(r.fill_status_after, r.bin_id);
     }
-
     db.prepare("UPDATE COLLECTION_TASK SET status = 'COMPLETED', completed_at = datetime('now') WHERE task_id = ?").run(
-      taskId
+      task.task_id
     );
-
-    if (task.report_id) {
-      db.prepare(
-        "UPDATE WASTE_REPORT SET status = 'RESOLVED', resolved_at = datetime('now') WHERE report_id = ?"
-      ).run(task.report_id);
-      db.prepare(
-        "INSERT INTO STATUS_LOG (report_id, old_status, new_status, changed_by) VALUES (?, 'ASSIGNED', 'RESOLVED', ?)"
-      ).run(task.report_id, req.user!.id);
-    }
-  });
-
-  completeTask();
+    logTaskStatus(task.task_id, task.status, 'COMPLETED', req.user!.id);
+    if (task.report_id) resolveReport(task.report_id, req.user!.id);
+  })();
   res.json({ completed: true });
 });
 

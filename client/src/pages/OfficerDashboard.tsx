@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { api } from '../api';
-import type { RecyclingPoint, WasteReport, CollectionTask, AppUser } from '../api';
+import type { RecyclingPoint, WasteReport, CollectionTask } from '../api';
 
 const WASTE_TYPES = ['PAPER', 'PLASTIC', 'METAL', 'GLASS', 'EWASTE', 'GENERAL'];
 
@@ -17,7 +17,7 @@ export function OfficerDashboard() {
   const [points, setPoints] = useState<RecyclingPoint[]>([]);
   const [reports, setReports] = useState<WasteReport[]>([]);
   const [tasks, setTasks] = useState<CollectionTask[]>([]);
-  const [workers, setWorkers] = useState<AppUser[]>([]);
+  const [workers, setWorkers] = useState<{ user_id: number; name: string }[]>([]);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,9 +40,9 @@ export function OfficerDashboard() {
   useEffect(() => {
     refresh().catch((err) => setError(err.message));
     api
-      .getUsers()
-      .then((users) => setWorkers(users.filter((u) => u.role === 'WORKER')))
-      .catch(() => undefined); // only ADMIN can list users; OFFICER falls back to entering worker IDs manually
+      .getWorkers()
+      .then(setWorkers)
+      .catch(() => undefined);
   }, []);
 
   async function handleCreatePoint(e: FormEvent) {
