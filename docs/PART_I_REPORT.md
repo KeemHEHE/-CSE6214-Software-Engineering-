@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G[xx]
 - **Submission week:** Week 7
-- **Version:** 0.5 (draft) / 18/11/2026
+- **Version:** 0.6 (draft) / 09/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -48,6 +48,7 @@
 | 0.3 | 18/11/2026 | Adam | Rebalanced work: M5 split (notifications to Adam, dashboard/export to Member 2); report sections assigned per member. |
 | 0.4 | 18/11/2026 | Adam | Checked against the official template and project description. Added route optimisation (OPT-04) so all four Level 5 features from the brief are covered, one per member. Use case headings numbered 3.2.x as in the template. |
 | 0.5 | 18/11/2026 | Adam | Made the whole report consistent with the work split: Level 5 features added to task breakdown, Gantt chart, system overview, ERD (REWARD_TRANSACTION), architecture, navigation flow, screen list and traceability. |
+| 0.6 | 09/12/2026 | Hafiy | Full use case descriptions for UC-09 and UC-11 in the same format as the others. Gantt chart and risk register updated for Week 5 (new risks R7, R8). Database changed from MySQL to SQLite to match the project code. Wireframes redrawn as annotated SVG images, plus two new ones for Schedules (UC-09) and Task Assignment (UC-10). Week 3 and Week 5 AI tracker entries for Hafiy. |
 
 ---
 
@@ -83,7 +84,7 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 - Recycling rewards and points-based recognition for resolved reports (OPT-01, Member 3)
 - Interactive recycling location map and collection status tracking (OPT-02, Adam)
 - Waste generation trend analysis by week and month (OPT-03, Member 2)
-- Collection route optimisation: suggested visiting order for a worker's tasks based on bin locations (OPT-04, Member 4)
+- Collection route optimisation: suggested visiting order for a worker's tasks based on bin locations (OPT-04, Hafiy)
 
 **Excluded**
 - Real IoT fill-level sensors. Fill status is updated manually by workers and through reports.
@@ -114,15 +115,15 @@ Reasons for this choice:
 | 1.5 | Use case diagram and use case descriptions | Member 3 (diagram, Section 2), each member (own UCs) | 3–4 |
 | 1.6 | ERD and data dictionary | Member 2 | 4–5 |
 | 1.7 | System architecture | Adam | 5 |
-| 1.8 | Wireframes and navigation flow | Member 4 | 5–6 |
+| 1.8 | Wireframes and navigation flow | Hafiy | 5–6 |
 | 1.9 | Traceability table and consistency check | Adam | 6 |
-| 1.9a | Gantt chart and risk register (kept updated weekly) | Member 4 | 2–7 |
+| 1.9a | Gantt chart and risk register (kept updated weekly) | Hafiy | 2–7 |
 | 1.9b | References and citation check | Member 3 | 6 |
 | 1.10 | Final review, PDF export, submission | All | 7 |
 | 2.1 | Project setup, M1 authentication and role guard | Adam | 8 |
 | 2.1a | Database schema script (from ERD) and seed data | Member 2 | 8 |
-| 2.2 | Module implementation: M2 + M5 reporting (Member 2), M3 (Member 3), M4 (Member 4), M5 notifications (Adam) | Module owners | 8–11 |
-| 2.2a | Level 5 features: OPT-01 rewards (Member 3), OPT-02 map and status tracking (Adam), OPT-03 trend analysis (Member 2), OPT-04 route optimisation (Member 4) | Feature owners | 10–11 |
+| 2.2 | Module implementation: M2 + M5 reporting (Member 2), M3 (Member 3), M4 (Hafiy), M5 notifications (Adam) | Module owners | 8–11 |
+| 2.2a | Level 5 features: OPT-01 rewards (Member 3), OPT-02 map and status tracking (Adam), OPT-03 trend analysis (Member 2), OPT-04 route optimisation (Hafiy) | Feature owners | 10–11 |
 | 2.3 | Integration and testing | All | 11–12 |
 | 2.4 | Individual reports and oral defence prep | Each member | 12–13 |
 
@@ -142,19 +143,19 @@ Reasons for this choice:
 
 ```mermaid
 gantt
-    title EcoBin MMU project schedule (Nov 2026 to Feb 2027)
+    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 09/12/2026 (Week 5)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     section Part I
     Group formation              :done,   p1, 2026-11-10, 2026-11-20
-    Background and scope         :active, p2, 2026-11-16, 7d
-    Requirements elicitation     :        p3, 2026-11-16, 14d
-    FR/NFR and prioritisation    :        p4, 2026-11-23, 7d
-    Use case model               :        p5, 2026-11-23, 14d
-    MS2 requirements baseline    :milestone, m2, 2026-12-06, 0d
-    ERD and data dictionary      :        p6, 2026-11-30, 14d
-    Architecture                 :        p7, 2026-12-07, 7d
-    Wireframes                   :        p8, 2026-12-07, 14d
+    Background and scope         :done,   p2, 2026-11-16, 7d
+    Requirements elicitation     :crit, active, p3, 2026-11-16, 2026-12-13
+    FR/NFR and prioritisation    :done,   p4, 2026-11-23, 7d
+    Use case model               :done,   p5, 2026-11-23, 14d
+    MS2 requirements baseline    :done, milestone, m2, 2026-12-06, 0d
+    ERD and data dictionary      :active, p6, 2026-11-30, 14d
+    Architecture                 :active, p7, 2026-12-07, 7d
+    Wireframes                   :active, p8, 2026-12-07, 14d
     Traceability and review      :        p9, 2026-12-14, 7d
     Final review and submit      :        p10, 2026-12-21, 7d
     MS4 Part I submitted         :milestone, m4, 2026-12-27, 0d
@@ -167,16 +168,20 @@ gantt
     Oral defence                 :        q4, 2027-02-01, 5d
 ```
 
+**Progress at Week 5 (09/12/2026).** Group formation, background and scope, FR/NFR list and the use case model are done (greyed out). Requirements elicitation is behind schedule (shown in red): the student survey was planned for Weeks 2–3 and is now due by 13/12/2026 (see R7). ERD, architecture and wireframes are in progress; their first drafts are in Sections 4 to 6, and the wireframes are being redrawn as proper images. The chart and the risk register below are reviewed every week by Hafiy.
+
 **Project risks**
 
-| ID | Risk | Likelihood | Impact | Mitigation |
-|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history |
-| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only |
-| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History |
-| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member |
-| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing |
-| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, MySQL); Adam sets up the project skeleton in Week 8 |
+| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 5) |
+|---|---|---|---|---|---|
+| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active. |
+| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Open. Design drafts are already in the report, so Week 6 is mainly redrawing diagrams. |
+| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Open. Changes since MS2 are logged in the Revision History. |
+| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. |
+| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. |
+| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and already runs locally. |
+| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | New in Week 5. Survey is behind schedule. |
+| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | New in Week 5. Fixed on Hafiy's laptop. |
 
 ---
 
@@ -211,7 +216,7 @@ On top of these core processes, the system adds the four Level 5 features from t
 - **A5.** Users access the system from a modern browser (Chrome, Safari, Edge, Firefox) on a laptop or phone with internet access.
 - **A6.** Collections happen during working hours (8 am to 6 pm, Monday to Saturday). Tasks are generated each day at 6 am.
 - **D1.** The system depends on an SMTP email service (for example Gmail SMTP or a free transactional email tier) for email notifications and password reset.
-- **D2.** Built with permitted technologies: React (frontend), Node.js with Express (backend), MySQL (database).
+- **D2.** Built with permitted technologies: React (frontend), Node.js with Express (backend), SQLite (database).
 - **D3.** Photo uploads are stored on the server file system for the prototype. A production version would need cloud storage.
 
 ---
@@ -389,21 +394,31 @@ flowchart LR
 | Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task goes back to the officer's unassigned list for the next day.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09, NFR-10 |
 
-#### 3.2.6 Other use cases (brief)
+#### 3.2.6 Use Case 6: Manage Collection Schedules
 
-| ID | Name | Actor | Summary |
-|---|---|---|---|
-| UC-02 | Register Account | Student/Staff | Fill in registration form with MMU email; system sends verification email (FR-01, FR-02). |
-| UC-03 | Manage Own Profile | All | View and update name, phone, password, email notification setting (FR-06). |
-| UC-04 | Manage User Accounts | Administrator | Search users, create worker/officer accounts, change role, activate/deactivate (FR-07). |
-| UC-05 | Manage Recycling Points | Officer | Add, edit, deactivate points (FR-09, FR-12). |
-| UC-06 | Manage Bins | Officer | Add, edit, deactivate bins, print QR codes (FR-10, FR-11). |
-| UC-08 | Track Report Status | Student/Staff | View own reports and status history (FR-14, FR-15). |
-| UC-09 | Manage Collection Schedules | Officer | Create, edit, deactivate recurring schedules (FR-19, FR-20). |
-| UC-11 | View Assigned Tasks | Worker | See today's and upcoming tasks (FR-22). |
-| UC-14 | View Performance Dashboard | Officer, Admin | Weight by type/point, open reports, overdue tasks, response time (FR-26, FR-27). |
-| UC-15 | Generate Performance Report | Officer | Export monthly report as PDF/CSV (FR-28). |
-| UC-16 | View Notifications | All | List and mark notifications as read (FR-29, FR-30). |
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-09** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens **Schedules** from the dashboard. |
+| Preconditions | | Officer is logged in (UC-01). At least one active recycling point exists, with an active bin of the waste type to be scheduled. |
+| Normal Flow | Description | 1. System lists the existing schedules with point, waste type, days, time slot and status.<br>2. Officer clicks **Add Schedule**.<br>3. Officer selects a recycling point and a waste type.<br>4. Officer selects one or more days of the week and a time slot.<br>5. Officer clicks **Save**.<br>6. System validates the input, saves the schedule and its days, and shows it in the list as Active.<br>7. System generates collection tasks from the schedule on the chosen days (FR-20). |
+| | Postconditions | An active schedule exists, and collection tasks for it are generated automatically on the chosen days. |
+| Alternative flows and exceptions | | **A1 Edit:** officer selects a schedule and changes the days, time slot or waste type. The change applies to tasks not yet generated, not to existing ones.<br>**A2 Deactivate:** officer deactivates a schedule. No new tasks are generated from it, but existing tasks and records are kept. Schedules are deactivated, not deleted.<br>**E1 No day selected:** system highlights the field and does not save.<br>**E2 Duplicate schedule:** if the same point, waste type, day and time already exist, the system rejects it and shows a message.<br>**E3 Point inactive or no bin of that waste type:** system shows an error and does not save. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.7 Use Case 7: View Assigned Tasks
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-11** |
+| Actors | | Collection Worker |
+| Trigger | | Worker logs in (**Today's Tasks** is the worker's home page) or opens **Upcoming Tasks**. |
+| Preconditions | | Worker is logged in (UC-01) and has an active account. |
+| Normal Flow | Description | 1. System shows the worker's assigned tasks for today, sorted by time slot and then priority.<br>2. Each task shows the recycling point, waste type, time slot, source (scheduled, or from a report), priority and current status.<br>3. Worker selects a task.<br>4. System opens the task details, where the worker can update the task and record the collection (UC-12). |
+| | Postconditions | The worker has seen their assigned tasks. No data is changed. |
+| Alternative flows and exceptions | | **A1 No tasks:** system shows a message that no tasks are assigned for today.<br>**A2 Upcoming tasks:** worker opens **Upcoming Tasks** and sees tasks assigned for the next 7 days (FR-22).<br>**A3 Suggested order (OPT-04):** worker taps **Suggest visiting order** and the system lists today's open tasks in a suggested order based on the recycling points' locations. The order is only a suggestion and does not change any task.<br>**E1 Task reassigned or changed meanwhile:** when the worker refreshes, the system shows the latest list, and a task reassigned to someone else no longer appears. |
+| Non-functional requirements | | NFR-05, NFR-06, NFR-08 |
 
 ---
 
@@ -575,7 +590,7 @@ erDiagram
 
 ## 5 High-level System Architecture
 
-EcoBin MMU uses a three-tier architecture: a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a MySQL database.
+EcoBin MMU uses a three-tier architecture: a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a SQLite database.
 
 ```mermaid
 flowchart TB
@@ -603,7 +618,7 @@ flowchart TB
 
     subgraph D["Data tier"]
         direction LR
-        DB[("MySQL database")]
+        DB[("SQLite database")]
         FS[("Photo storage<br/>server file system")]
     end
 
@@ -629,13 +644,13 @@ flowchart TB
 | M1 User Management | Adam | Login, token issue and check, role guard used by all other modules | Email service |
 | M2 Recycling Point and Bin Management | Member 2 | Point and bin data, QR codes, bin status updates | M1 (auth) |
 | M3 Waste Reporting | Member 3 | Report create/review/close; "create task from report" call to M4 | M1, M2 (point/bin lookup), M4, M5 notifications |
-| M4 Collection Scheduling and Assignment | Member 4 | Schedules, task generation, assignment, collection records; "resolve report" call to M3 | M1, M2 (bin list, fill status), M3, M5 notifications |
+| M4 Collection Scheduling and Assignment | Hafiy | Schedules, task generation, assignment, collection records; "resolve report" call to M3 | M1, M2 (bin list, fill status), M3, M5 notifications |
 | M5 Reporting (dashboard and export) | Member 2 | Dashboard queries, PDF/CSV export | Reads data from M2 to M4 |
 | M5 Notifications | Adam | Notification creation, in-app list, email sending, 4-hour escalation job | Events from M3 and M4; email service |
 | Level 5: OPT-01 Rewards | Member 3 | Award points when a report is resolved, leaderboard | M3 events |
 | Level 5: OPT-02 Campus Map and Status Tracking | Adam | Map page with points, bin fill status and today's collection status | Reads M2 (points, bins) and M4 (tasks) |
 | Level 5: OPT-03 Trend Analysis | Member 2 | Weekly/monthly trend charts, spike flags | Reads collection records (M4) |
-| Level 5: OPT-04 Route Optimisation | Member 4 | Suggested visiting order for a worker's daily tasks | Point coordinates (M2), tasks (M4) |
+| Level 5: OPT-04 Route Optimisation | Hafiy | Suggested visiting order for a worker's daily tasks | Point coordinates (M2), tasks (M4) |
 
 **Design rationale**
 - **Three tiers** keep the UI separate from business rules and data, so each member can work on their module's API and pages without touching other modules' code.
@@ -643,7 +658,7 @@ flowchart TB
 - **REST with JSON** is simple to test with Postman and to call from React.
 - **Notifications go through M5 only.** Other modules raise an event (for example `report.statusChanged`) and M5 decides who to notify, so notification logic is in one place.
 - **Shared data access layer** enforces parameterised queries (NFR-03) and lets the transaction for task completion (NFR-10) be handled in one place.
-- **Stack choice** (React, Express, MySQL) is from the permitted list and is the stack most of the group already knows.
+- **Stack choice** (React, Express, SQLite) is from the permitted list. SQLite stores the whole database in one file with no separate server to install, so every member can run the project on their own laptop.
 
 ---
 
@@ -681,90 +696,31 @@ flowchart LR
     S1 & W1 & O1 --> PR[Profile]
 ```
 
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design.
+
 **Wireframe 1: Report a Problem (UC-07, Student/Staff, mobile)**
 
-```
-┌──────────────────────────────┐
-│ ☰  EcoBin MMU          🔔 2  │
-├──────────────────────────────┤
-│ Report a Problem             │
-│                              │
-│ Recycling point *            │
-│ [ FCI Building Lobby     ▼ ] │ ← pre-filled when opened from QR code
-│ Bin (optional)               │
-│ [ Plastic - B-014        ▼ ] │
-│ Category *                   │
-│ ( ) Full bin  (•) Overflow   │
-│ ( ) Damaged   ( ) Dumping    │
-│ ( ) Contamination ( ) Other  │
-│ Description                  │
-│ [ Bags piled next to bin...] │ ← max 500 characters
-│ Photo                        │
-│ [ 📷 Take / upload photo ]   │ ← JPG/PNG, max 5 MB
-│                              │
-│ [        SUBMIT REPORT     ] │
-└──────────────────────────────┘
- After submit: "Report #R-1042 submitted" + link to My Reports
-```
+![Wireframe 1: Report a Problem](wireframes/wf1-report-a-problem.svg)
 
 **Wireframe 2: Reports Queue and Review (UC-13, Officer, desktop)**
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ EcoBin MMU  | Dashboard | Reports | Tasks | Points & Bins | Schedules │
-├──────────────────────────────────────────────────────────────────────┤
-│ Reports queue   Filter: [Open ▼] [All points ▼] [Priority ▼]  🔍     │
-│ ┌────┬──────────────┬───────────┬──────────┬─────────┬────────────┐ │
-│ │ ID │ Point        │ Category  │ Priority │ Status  │ Submitted  │ │
-│ ├────┼──────────────┼───────────┼──────────┼─────────┼────────────┤ │
-│ │1042│ FCI Lobby    │ Overflow  │  HIGH ●  │Submitted│ 10:12 today│ │
-│ │1041│ Library L1   │ Full bin  │  MED  ●  │Review   │ 09:40 today│ │
-│ └────┴──────────────┴───────────┴──────────┴─────────┴────────────┘ │
-│ ── Report #1042 ───────────────────────────────────────────────────  │
-│ [ photo ]  Reporter: Ali (student)   Bin: B-014 Plastic              │
-│            "Bags piled next to bin..."                               │
-│ Priority: [High ▼]                                                   │
-│ [Create collection task] [Resolve] [Mark duplicate of #__] [Reject]  │
-│ Status history: Submitted 10:12 → Under Review 10:20 (Officer Siti)  │
-└──────────────────────────────────────────────────────────────────────┘
-```
+![Wireframe 2: Reports Queue and Review](wireframes/wf2-reports-queue.svg)
 
-**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, Worker, mobile)**
+**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker, mobile)**
 
-```
-┌──────────────────────────────┐   ┌──────────────────────────────┐
-│ Today's Tasks   Wed 13 Jan   │   │ ← Task T-311  IN PROGRESS    │
-├──────────────────────────────┤   ├──────────────────────────────┤
-│ 🔴 HIGH  FCI Lobby           │   │ FCI Building Lobby           │
-│    From report #1042  10:30  │──▶│ Bin B-014 Plastic            │
-│    [ Start ]                 │   │  Weight (kg) [ 6.4 ]         │
-│ ⚪ Library L1 - Paper 11:00  │   │  Status after [ Empty ▼ ]    │
-│    Scheduled   [ Start ]     │   │ Bin B-015 Paper              │
-│ ⚪ Cafeteria - General 14:00 │   │  Weight (kg) [ 3.1 ]         │
-│    Scheduled   [ Start ]     │   │  Status after [ Empty ▼ ]    │
-│                              │   │ Remarks [               ]    │
-│ 3 tasks · 0 completed        │   │ [ Missed ]   [ COMPLETE ]    │
-└──────────────────────────────┘   └──────────────────────────────┘
-```
+![Wireframe 3: Today's Tasks and Record Collection](wireframes/wf3-todays-tasks.svg)
 
-**Wireframe 4: Performance Dashboard (UC-14, Officer/Admin, desktop)**
+**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer/Admin, desktop)**
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ Dashboard        Date range: [01/01/2027] – [31/01/2027]  [Export ▼] │
-├───────────────┬───────────────┬───────────────┬──────────────────────┤
-│ Collected     │ Open reports  │ Overdue tasks │ Avg resolution time  │
-│ 1,284.5 kg    │ 12            │ 3             │ 5.2 hours            │
-├───────────────┴───────────────┴───────────────┴──────────────────────┤
-│ Weight by waste type (bar)        │ Top 5 points by weight (table)   │
-│ Paper   ████████████ 520 kg       │ 1. Library L1       310 kg       │
-│ Plastic ████████ 360 kg           │ 2. FCI Lobby        205 kg       │
-│ Metal   ███ 120 kg                │ 3. Cafeteria        190 kg       │
-│ Glass   ██ 84 kg                  │ ...                              │
-│ General ████ 200 kg               │                                  │
-└───────────────────────────────────┴──────────────────────────────────┘
- Export ▼ → Monthly report (PDF) / Raw data (CSV)   (UC-15)
-```
+![Wireframe 4: Performance Dashboard](wireframes/wf4-dashboard.svg)
+
+**Wireframe 5: Collection Schedules (UC-09, Officer, desktop)**
+
+![Wireframe 5: Collection Schedules](wireframes/wf5-schedules.svg)
+
+**Wireframe 6: Task Assignment (UC-10, Officer, desktop)**
+
+![Wireframe 6: Task Assignment](wireframes/wf6-task-assignment.svg)
 
 | Screen | Use cases | Owner |
 |---|---|---|
@@ -772,15 +728,15 @@ flowchart LR
 | User Management | UC-04 | Adam |
 | Points and Bins, Recycling Points list | UC-05, UC-06 | Member 2 |
 | Report a Problem, My Reports, Report Detail, Reports Queue, Report Review | UC-07, UC-08, UC-13 | Member 3 |
-| Schedules, Task Assignment, Today's Tasks, Task Detail | UC-09 to UC-12 | Member 4 |
+| Schedules, Task Assignment, Today's Tasks, Task Detail | UC-09 to UC-12 | Hafiy |
 | Dashboard, Export | UC-14, UC-15 | Member 2 |
 | Notifications | UC-16 | Adam |
 | Campus Map (OPT-02) | Recycling Points list, UC-11 | Adam |
 | Trend charts on Dashboard (OPT-03) | UC-14 | Member 2 |
 | Leaderboard, points on My Reports (OPT-01) | UC-08 | Member 3 |
-| Suggested order on Today's Tasks (OPT-04) | UC-11 | Member 4 |
+| Suggested order on Today's Tasks (OPT-04) | UC-11 | Hafiy |
 
-> Note for the final PDF: these text wireframes are placeholders. Redraw them in Figma or draw.io and keep the annotations.
+> The wireframe source files are in `docs/wireframes/` as SVG. They can be dragged into Figma, where every box and label becomes an editable layer, and are regenerated with `python docs/wireframes/generate.py docs/wireframes`.
 
 ---
 
@@ -869,6 +825,76 @@ uml-diagrams.org (n.d.) *UML Use Case Diagrams*. Available at: https://www.uml-d
 
 **5. What did you do with the output?**
 > \<To fill in: which parts the group kept, revised or rewrote.\>
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+>
+
+### AI Thought Partner Tracker — Week 3 (Muhammad Hafiy Al-Hafiizh bin Johari)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G[xx] | 25/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Connect my laptop to the group's GitHub repository and learn the team workflow: pulling the latest changes, pushing my own work, and opening merge (pull) requests from my feature branch. I used AI because I had not used Git and GitHub together in a team before, and wanted to avoid breaking the shared repository.
+
+**2. What prompt(s) did you use?**
+> (Paraphrased) Asked the AI to connect my local folder to our GitHub repository, then to pull the latest changes, push my updates, and create a merge request from my branch.
+
+**3. What did the AI tool say?**
+> It connected the local repository to GitHub and ran the pull and push commands for me, explaining each step. It created my feature branch and opened a merge request so another member could review my changes before they go into `main`.
+
+**4. What did you think of the output?**
+> \<To fill in: what was useful, what was confusing, anything that went wrong.\>
+
+**5. What did you do with the output?**
+> \<To fill in: e.g. which Git commands you now run yourself, and how the group uses merge requests.\>
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+>
+
+### AI Thought Partner Tracker — Week 5 (Muhammad Hafiy Al-Hafiizh bin Johari)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G[xx] | 09/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Three tasks. (a) Get the project code running on my laptop: the server would not install. (b) Check my own Part I progress against my assigned sections, use cases and diagrams. (c) Finish my Part I parts: the UC-09 and UC-11 descriptions, the Week 5 Gantt chart and risk update, and proper wireframes. I used AI because the install error was a Windows build problem I had not seen before, and to get a quick, complete check of the report against the work split.
+
+**2. What prompt(s) did you use?**
+> "Can you install what is needed to run this software smoothly?"<br>
+> "As member number 4, can you do a checklist of what I have already done and what has not been done yet, so that I know my progress for Part I?"<br>
+> "Just do mine, UC-09 to UC-12. Match the table format of the other use cases, update the Gantt chart and risks, fix the database name, update my weekly tracker and redraw the wireframes."
+
+**3. What did the AI tool say?**
+> (a) The server package `better-sqlite3` has no ready-made Windows build for our version, so it needs a C++ compiler. It offered two fixes (downgrade the package, or install Visual Studio Build Tools); I chose the Build Tools so the shared package version stays the same. It also explained two PowerShell errors (`&&` is not supported in Windows PowerShell 5.1, and the script execution policy blocks `npm`).<br>
+> (b) A checklist showing my 1.6 schedule, M4 FRs, UC-10 and UC-12, navigation flow and wireframes were done, and listing what was left: commit my work, match the use case table format, update the Gantt chart and risks, fix the MySQL/SQLite mismatch, redraw the wireframes and write my own tracker entries.<br>
+> (c) It reformatted UC-09 and UC-11, marked progress on the Gantt chart, added a status column and two new risks (R7 late survey, R8 Windows build tools), changed MySQL to SQLite across the report, and drew six annotated wireframes as SVG files, including two new ones for my Schedules and Task Assignment screens.
+
+**4. What did you think of the output?**
+> \<To fill in: what was useful, what was wrong or too generic, what you changed.\>
+
+**5. What did you do with the output?**
+> \<To fill in: what you kept, checked with the group (e.g. the SQLite change with Adam, the survey status with Member 3) or rewrote.\>
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.

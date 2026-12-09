@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="700" viewBox="0 0 1500 700">
+<rect x="0" y="0" width="1500" height="700" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 6: Task Assignment</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-10 · Sustainability Officer · desktop · Owner: Hafiy</text>
+<rect x="30" y="100" width="1060" height="570" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="30" y="100" width="1060" height="30" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="48" cy="115" r="5" fill="#f87171" stroke="none"/>
+<circle cx="64" cy="115" r="5" fill="#fbbf24" stroke="none"/>
+<circle cx="80" cy="115" r="5" fill="#34d399" stroke="none"/>
+<rect x="110" y="107" width="360" height="16" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="120" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">ecobin.mmu.edu.my</text>
+<rect x="30" y="130" width="1060" height="48" rx="0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="50" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#15803d" text-anchor="start">♻ EcoBin MMU</text>
+<text x="200" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Dashboard</text>
+<text x="302" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Reports</text>
+<text x="388" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Tasks</text>
+<line x1="388" y1="176" x2="425.5" y2="176" stroke="#15803d" stroke-width="3"/>
+<text x="458" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Schedules</text>
+<text x="560" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Points &amp; Bins</text>
+<text x="694" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Map</text>
+<text x="748" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Users</text>
+<text x="970" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">🔔  Siti (Officer) ▾</text>
+<text x="54" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Task assignment</text>
+<rect x="354" y="200" width="170" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="364" y="222.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Wed 13/01/2027</text>
+<text x="508" y="222.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<circle cx="536" cy="217" r="11" fill="#2563eb" stroke="none"/>
+<text x="536" y="221" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="54" y="260" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Unassigned tasks (4)</text>
+<rect x="54" y="274" width="640" height="180" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="54" y="274" width="640" height="36" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="297" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start"></text>
+<text x="104" y="297" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Task</text>
+<text x="174" y="297" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Point</text>
+<text x="344" y="297" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Waste</text>
+<text x="424" y="297" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Time</text>
+<text x="484" y="297" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Source</text>
+<text x="604" y="297" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Priority</text>
+<rect x="55" y="310" width="638" height="36" rx="0" fill="#ecfdf5" stroke="none" stroke-width="1"/>
+<line x1="54" y1="310" x2="694" y2="310" stroke="#9ca3af" stroke-width="1"/>
+<rect x="66" y="322" width="14" height="14" rx="3" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="73" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="88" y="334" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start"></text>
+<text x="104" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">T-311</text>
+<text x="174" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">FCI Building Lobby</text>
+<text x="344" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">All</text>
+<text x="424" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">10:30</text>
+<text x="484" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Report #1042</text>
+<rect x="604" y="319" width="48" height="20" rx="10" fill="#dc262622" stroke="#dc2626" stroke-width="1"/>
+<text x="628.0" y="334" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">HIGH</text>
+<line x1="54" y1="346" x2="694" y2="346" stroke="#9ca3af" stroke-width="1"/>
+<rect x="66" y="358" width="14" height="14" rx="3" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="73" y="369" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+<text x="88" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start"></text>
+<text x="104" y="369" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">T-312</text>
+<text x="174" y="369" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Library Level 1</text>
+<text x="344" y="369" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Paper</text>
+<text x="424" y="369" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">11:00</text>
+<text x="484" y="369" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Schedule</text>
+<rect x="604" y="355" width="64" height="20" rx="10" fill="#d9770622" stroke="#d97706" stroke-width="1"/>
+<text x="636.0" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">MEDIUM</text>
+<line x1="54" y1="382" x2="694" y2="382" stroke="#9ca3af" stroke-width="1"/>
+<rect x="66" y="394" width="14" height="14" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="88" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start"></text>
+<text x="104" y="405" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">T-313</text>
+<text x="174" y="405" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Cafeteria</text>
+<text x="344" y="405" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">General</text>
+<text x="424" y="405" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">14:00</text>
+<text x="484" y="405" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Schedule</text>
+<rect x="604" y="391" width="64" height="20" rx="10" fill="#d9770622" stroke="#d97706" stroke-width="1"/>
+<text x="636.0" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">MEDIUM</text>
+<line x1="54" y1="418" x2="694" y2="418" stroke="#9ca3af" stroke-width="1"/>
+<rect x="66" y="430" width="14" height="14" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="88" y="442" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start"></text>
+<text x="104" y="441" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">T-314</text>
+<text x="174" y="441" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">FOM Building</text>
+<text x="344" y="441" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Plastic</text>
+<text x="424" y="441" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">15:30</text>
+<text x="484" y="441" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Schedule</text>
+<rect x="604" y="427" width="40" height="20" rx="10" fill="#6b728022" stroke="#6b7280" stroke-width="1"/>
+<text x="624.0" y="442" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">LOW</text>
+<circle cx="706" cy="328" r="11" fill="#2563eb" stroke="none"/>
+<text x="706" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="54" y="490" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Assigned tasks</text>
+<rect x="54" y="504" width="640" height="108" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="54" y="504" width="640" height="36" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="527" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Task</text>
+<text x="134" y="527" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Point</text>
+<text x="304" y="527" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Worker</text>
+<text x="454" y="527" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Status</text>
+<text x="584" y="527" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start"></text>
+<line x1="54" y1="540" x2="694" y2="540" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="563" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">T-308</text>
+<text x="134" y="563" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Hostel Block A</text>
+<text x="304" y="563" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Rahman</text>
+<rect x="454" y="549" width="80" height="20" rx="10" fill="#2563eb22" stroke="#2563eb" stroke-width="1"/>
+<text x="494.0" y="564" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">ASSIGNED</text>
+<rect x="580" y="545" width="108" height="26" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="634.0" y="563.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Reassign</text>
+<line x1="54" y1="576" x2="694" y2="576" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="599" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">T-309</text>
+<text x="134" y="599" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Library Level 2</text>
+<text x="304" y="599" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Kumar</text>
+<rect x="454" y="585" width="104" height="20" rx="10" fill="#d9770622" stroke="#d97706" stroke-width="1"/>
+<text x="506.0" y="600" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">IN PROGRESS</text>
+<text x="584" y="599" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">🔒 Locked</text>
+<circle cx="706" cy="558" r="11" fill="#2563eb" stroke="none"/>
+<text x="706" y="562" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="754" y="252" width="310" height="350" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="772" y="282" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Active workers</text>
+<rect x="768" y="302" width="282" height="44" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="789" cy="325" r="7" fill="#ffffff" stroke="#9ca3af"/>
+<text x="802" y="329" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Rahman</text>
+<text x="1036" y="329" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">3 tasks today</text>
+<rect x="768" y="356" width="282" height="44" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="789" cy="379" r="7" fill="#ffffff" stroke="#9ca3af"/>
+<text x="802" y="383" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Kumar</text>
+<text x="1036" y="383" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">2 tasks today</text>
+<rect x="768" y="410" width="282" height="44" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="1"/>
+<circle cx="789" cy="433" r="7" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="789" cy="433" r="4" fill="#15803d" stroke="none"/>
+<text x="802" y="437" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Mei Ling</text>
+<text x="1036" y="437" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">1 task today</text>
+<rect x="768" y="464" width="282" height="44" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="789" cy="487" r="7" fill="#ffffff" stroke="#9ca3af"/>
+<text x="802" y="491" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Faizal</text>
+<text x="1036" y="491" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">0 tasks today</text>
+<circle cx="1060" cy="362" r="11" fill="#2563eb" stroke="none"/>
+<text x="1060" y="366" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="768" y="532" width="282" height="42" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="909.0" y="558.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Assign 2 tasks to Mei Ling</text>
+<circle cx="1060" cy="553" r="11" fill="#2563eb" stroke="none"/>
+<text x="1060" y="557" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1120" y="130" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="1131" cy="156" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1152" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Officer picks the date; the list shows tasks for</text>
+<text x="1152" y="178" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">that day.</text>
+<circle cx="1131" cy="206" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1152" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Tasks come from schedules (FR-20) or from</text>
+<text x="1152" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">reports (UC-13). Several can be ticked and</text>
+<text x="1152" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">assigned at once.</text>
+<circle cx="1131" cy="274" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1152" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Reassign is allowed only before the task starts;</text>
+<text x="1152" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">In Progress or Completed tasks are locked (A1,</text>
+<text x="1152" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">E1). Both workers are notified.</text>
+<circle cx="1131" cy="342" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1152" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only active workers are listed, with their task</text>
+<text x="1152" y="364" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">count for the day, so work can be balanced (E2).</text>
+<circle cx="1131" cy="392" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1152" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Assign sets the tasks to Assigned, logs the</text>
+<text x="1152" y="414" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">change and notifies the worker (FR-21, FR-29).</text>
+</svg>
