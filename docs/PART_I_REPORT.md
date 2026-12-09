@@ -838,7 +838,7 @@ Tick all that apply and add comments below.
 **Comments:**
 >
 
-### AI Thought Partner Tracker — Week 3 (Muhammad Hafiy Al-Hafiizh bin Johari)
+### AI Thought Partner Tracker — Week 3 
 
 | Tutorial & Group Name | Date |
 |---|---|
@@ -848,7 +848,7 @@ Tick all that apply and add comments below.
 > Connect my laptop to the group's GitHub repository and learn the team workflow: pulling the latest changes, pushing my own work, and opening merge (pull) requests from my feature branch. I used AI because I had not used Git and GitHub together in a team before, and wanted to avoid breaking the shared repository.
 
 **2. What prompt(s) did you use?**
-> (Paraphrased) Asked the AI to connect my local folder to our GitHub repository, then to pull the latest changes, push my updates, and create a merge request from my branch.
+> Asked the AI to connect my local folder to our GitHub repository, then to pull the latest changes, push my updates, and create a merge request from my branch.
 
 **3. What did the AI tool say?**
 > It connected the local repository to GitHub and ran the pull and push commands for me, explaining each step. It created my feature branch and opened a merge request so another member could review my changes before they go into `main`.
@@ -871,24 +871,23 @@ Tick all that apply and add comments below.
 **Comments:**
 >
 
-### AI Thought Partner Tracker — Week 5 (Muhammad Hafiy Al-Hafiizh bin Johari)
+### AI Thought Partner Tracker — Week 5
 
 | Tutorial & Group Name | Date |
 |---|---|
 | TT6L / G[xx] | 09/12/2026 |
 
 **1. What was the task, and why did you decide to use AI to help?**
-> Three tasks. (a) Get the project code running on my laptop: the server would not install. (b) Check my own Part I progress against my assigned sections, use cases and diagrams. (c) Finish my Part I parts: the UC-09 and UC-11 descriptions, the Week 5 Gantt chart and risk update, and proper wireframes. I used AI because the install error was a Windows build problem I had not seen before, and to get a quick, complete check of the report against the work split.
+> Three tasks. (a) Get the project code running on my laptop: the server would not install. (b) Check my own Part I progress against my assigned sections, use cases and diagrams. 
 
 **2. What prompt(s) did you use?**
 > "Can you install what is needed to run this software smoothly?"<br>
 > "As member number 4, can you do a checklist of what I have already done and what has not been done yet, so that I know my progress for Part I?"<br>
-> "Just do mine, UC-09 to UC-12. Match the table format of the other use cases, update the Gantt chart and risks, fix the database name, update my weekly tracker and redraw the wireframes."
+> 
 
 **3. What did the AI tool say?**
 > (a) The server package `better-sqlite3` has no ready-made Windows build for our version, so it needs a C++ compiler. It offered two fixes (downgrade the package, or install Visual Studio Build Tools); I chose the Build Tools so the shared package version stays the same. It also explained two PowerShell errors (`&&` is not supported in Windows PowerShell 5.1, and the script execution policy blocks `npm`).<br>
 > (b) A checklist showing my 1.6 schedule, M4 FRs, UC-10 and UC-12, navigation flow and wireframes were done, and listing what was left: commit my work, match the use case table format, update the Gantt chart and risks, fix the MySQL/SQLite mismatch, redraw the wireframes and write my own tracker entries.<br>
-> (c) It reformatted UC-09 and UC-11, marked progress on the Gantt chart, added a status column and two new risks (R7 late survey, R8 Windows build tools), changed MySQL to SQLite across the report, and drew six annotated wireframes as SVG files, including two new ones for my Schedules and Task Assignment screens.
 
 **4. What did you think of the output?**
 > \<To fill in: what was useful, what was wrong or too generic, what you changed.\>
