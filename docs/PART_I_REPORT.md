@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.7 (draft) / 16/12/2026
+- **Version:** 0.8 (draft) / 16/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -50,6 +50,7 @@
 | 0.5 | 18/11/2026 | Adam | Made the whole report consistent with the work split: Level 5 features added to task breakdown, Gantt chart, system overview, ERD (REWARD_TRANSACTION), architecture, navigation flow, screen list and traceability. |
 | 0.6 | 09/12/2026 | Hafiy | Full use case descriptions for UC-09 and UC-11 in the same format as the others. Gantt chart and risk register updated for Week 5 (new risks R7, R8). Database changed from MySQL to SQLite to match the project code. Wireframes redrawn as annotated SVG images, plus two new ones for Schedules (UC-09) and Task Assignment (UC-10). Week 3 and Week 5 AI tracker entries for Hafiy. |
 | 0.7 | 16/12/2026 | Adam | Cover page completed (group G03, Wong Tian Yang as Member 2) and draft note removed. Placeholder names "Member 2" and "Member 3" replaced with Tian Yang and Aidan in the scope, work breakdown, architecture ownership and screen tables. Adam's AI tracker entries for Weeks 2, 3 and 6 added; tracker entries labelled by member. |
+| 0.8 | 16/12/2026 | Adam | Gantt chart updated to Week 6: done, in-progress and late tasks marked, task dependencies added, new tasks for the remaining use case descriptions and for redrawing diagrams as images, MS3 and MS5 milestones shown. Progress note rewritten for Week 6. |
 
 ---
 
@@ -144,32 +145,38 @@ Reasons for this choice:
 
 ```mermaid
 gantt
-    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 09/12/2026 (Week 5)
+    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 16/12/2026 (Week 6)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
+    todayMarker off
     section Part I
-    Group formation              :done,   p1, 2026-11-10, 2026-11-20
-    Background and scope         :done,   p2, 2026-11-16, 7d
-    Requirements elicitation     :crit, active, p3, 2026-11-16, 2026-12-13
-    FR/NFR and prioritisation    :done,   p4, 2026-11-23, 7d
-    Use case model               :done,   p5, 2026-11-23, 14d
-    MS2 requirements baseline    :done, milestone, m2, 2026-12-06, 0d
-    ERD and data dictionary      :active, p6, 2026-11-30, 14d
-    Architecture                 :active, p7, 2026-12-07, 7d
-    Wireframes                   :active, p8, 2026-12-07, 14d
-    Traceability and review      :        p9, 2026-12-14, 7d
-    Final review and submit      :        p10, 2026-12-21, 7d
-    MS4 Part I submitted         :milestone, m4, 2026-12-27, 0d
+    Group formation                      :done,   p1, 2026-11-10, 2026-11-20
+    Background and scope                 :done,   p2, 2026-11-16, 7d
+    Requirements elicitation (survey)    :crit, active, p3, 2026-11-16, 2026-12-20
+    FR/NFR and prioritisation            :done,   p4, after p2, 7d
+    Use case diagram and principal UCs   :done,   p5, after p2, 14d
+    MS2 requirements baseline            :done, milestone, m2, 2026-12-06, 0d
+    Remaining use case descriptions      :crit, active, p5b, 2026-12-14, 2026-12-20
+    ERD and data dictionary              :done,   p6, after p4, 14d
+    Architecture                         :done,   p7, 2026-12-07, 7d
+    Wireframes                           :active, p8, 2026-12-07, 2026-12-20
+    Traceability and review              :active, p9, 2026-12-14, 2026-12-20
+    MS3 design complete                  :milestone, m3, 2026-12-20, 0d
+    Diagrams redrawn as images           :active, p11, 2026-12-14, 2026-12-22
+    Final review, PDF export and submit  :        p10, after p9, 7d
+    MS4 Part I submitted                 :milestone, m4, 2026-12-27, 0d
     section Part II
-    Setup and M1 authentication  :        q1, 2026-12-28, 7d
-    M2 to M5 implementation      :        q2, 2027-01-04, 21d
-    Level 5 features             :        q5, 2027-01-11, 14d
-    Integration and testing      :        q3, 2027-01-18, 14d
-    MS6 Part II submitted        :milestone, m6, 2027-01-31, 0d
-    Oral defence                 :        q4, 2027-02-01, 5d
+    Project skeleton (set up early)      :done,   q0, 2026-11-23, 7d
+    Setup and M1 authentication          :        q1, after p10, 7d
+    M2 to M5 implementation              :        q2, after q1, 21d
+    Level 5 features                     :        q5, 2027-01-11, 14d
+    MS5 core modules integrated          :milestone, m5, 2027-01-24, 0d
+    Integration and testing              :        q3, 2027-01-18, 14d
+    MS6 Part II submitted                :milestone, m6, 2027-01-31, 0d
+    Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 5 (09/12/2026).** Group formation, background and scope, FR/NFR list and the use case model are done (greyed out). Requirements elicitation is behind schedule (shown in red): the student survey was planned for Weeks 2–3 and is now due by 13/12/2026 (see R7). ERD, architecture and wireframes are in progress; their first drafts are in Sections 4 to 6, and the wireframes are being redrawn as proper images. The chart and the risk register below are reviewed every week by Hafiy.
+**Progress at Week 6 (16/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram with the principal use case descriptions, the ERD and the architecture are done, and the project skeleton for Part II was set up early in Week 3. Two items are behind: the student survey (planned for Weeks 2–3, missed the 13/12/2026 target in R7) and descriptions for the remaining use cases; both are now due by MS3 on 20/12/2026. Wireframes for the Campus Map and User Management screens, the traceability review and redrawing the diagrams as images run this week. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
