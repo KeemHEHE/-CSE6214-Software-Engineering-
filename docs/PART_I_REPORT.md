@@ -805,26 +805,96 @@ uml-diagrams.org (n.d.) *UML Use Case Diagrams*. Available at: https://www.uml-d
 
 ## 9 Weekly Progress Monitoring
 
-### AI Thought Partner Tracker — Week 2
+### AI Thought Partner Tracker — Week 2 (Adam)
 
 | Tutorial & Group Name | Date |
 |---|---|
-| TT6L / G[xx] | 18/11/2026 |
+| TT6L / G03 | 18/11/2026 |
 
 **1. What was the task, and why did you decide to use AI to help?**
-> Produce a first full draft of the Part I report for the TT6L project so the group has a starting structure to review and divide up.
+> Produce a first full draft of the Part I report for the TT6L project so the group has a starting structure to review and divide up. The group had not been formed yet, and I wanted something concrete to show the others instead of an empty template.
 
 **2. What prompt(s) did you use?**
-> "Draft me a report and push to GitHub as md file" (asked Claude to fill the Part I template for the TT6L Campus Recycling and Waste Collection Management System).
+> "Draft me a report and push to GitHub as md file" (asked Claude to fill the Part I template for the TT6L Campus Recycling and Waste Collection Management System).<br>
+> Follow-ups on the same day asked it to check the draft against the official template and project description, fix the ERD, and divide the work among four members.
 
 **3. What did the AI tool say?**
-> It produced a full draft covering scope, schedule, requirements, use cases, ERD, architecture, wireframes and traceability, with placeholder group members.
+> It produced a full draft covering scope, schedule, requirements, use cases, ERD, architecture, wireframes and traceability, with placeholder group members. When asked to check it, it found problems in its own draft: wrong ERD cardinalities, schedule days stored in one column (not 1NF), missing columns, and only three of the four Level 5 features from the brief.
 
 **4. What did you think of the output?**
-> \<To fill in: what was useful, what was wrong or too generic, what the group changed.\>
+> The structure was useful because it followed the template section by section, so we could see the whole report at once. But the first version was not correct. The ERD had cardinality mistakes and a column that broke first normal form, and one Level 5 feature from the brief was missing. Some parts, like the background on how MMU handles bins today, are assumptions that still need checking with real users.
 
 **5. What did you do with the output?**
-> \<To fill in: which parts the group kept, revised or rewrote.\>
+> I kept the structure and used it to split the report and the modules between the four members, one actor and one Level 5 feature each. I fixed the ERD (SCHEDULE_DAY table, optional worker on a task, real foreign keys in STATUS_LOG) and added route optimisation (OPT-04). Every change is logged in the Revision History (versions 0.1 to 0.5). The background assumptions are listed in 2.3 and will be checked by the student survey.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [x] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The first draft looked finished, but it had mistakes I only found because I asked the AI to check it against the official documents. Next time I will give it the template and the brief at the start, not after.
+
+### AI Thought Partner Tracker — Week 3 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 25/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Pick the programming language and framework for the project, and set up a team Git workflow now that the group was formed. I used AI because the brief allows five different stacks and I wanted the trade-offs laid out before the group committed to one, and because I had not run pull requests in a team before.
+
+**2. What prompt(s) did you use?**
+> "What language should I use"<br>
+> "What language and framework suitable for this project"<br>
+> "What does it mean by open a pull request when ready in GitHub"
+
+**3. What did the AI tool say?**
+> It compared the five permitted stacks for our project and suggested Node.js with Express and React, because I already know React and SQL and one language for front and back end makes the modules easier to split. It said the group's skills matter more than which framework is "best", since everyone defends their own code in Week 13. For pull requests, it explained the branch, push, pull request, review and merge steps, and why this protects `main`.
+
+**4. What did you think of the output?**
+> The comparison table was clear and the advice to check the group's skills first was fair. It suggested MySQL or PostgreSQL for the database; the project ended up on SQLite instead, so every member can run it without installing a database server. The pull request explanation was easy to follow.
+
+**5. What did you do with the output?**
+> We chose React, Node.js with Express and SQLite (assumption D2 in 2.3). I set up the project skeleton early, in Week 3 instead of Week 8, and added an onboarding section to the README that tells each member to work on a branch named after them and their module and open a pull request into `main`. Hafiy's Part I update came in that way as PR #5.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The AI gave options, but the final choice depended on what my teammates could build and defend, which only the group could decide.
+
+### AI Thought Partner Tracker — Week 6 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 16/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Check how much of Part I is finished, eleven days before the deadline. The report is over 900 lines with four people editing it, and I wanted a full check against the template and rubric instead of skimming it myself.
+
+**2. What prompt(s) did you use?**
+> "Checkup whats done in this project. Part 1 due next week"<br>
+> "Are the report done"
+
+**3. What did the AI tool say?**
+> It listed what is done (all sections written, 7 full use case descriptions, ERD, architecture, wireframes) and what is missing: nine use cases with no description after an earlier merge removed the brief table, no requirements survey, no citation in 1.1, placeholders on the cover page, blank tracker entries, and diagrams that still need redrawing as images. It also warned that two open pull requests were based on old copies of the report and would undo newer work if merged as they are.
+
+**4. What did you think of the output?**
+> The check was useful. I had not noticed that the brief use case table had been lost in a merge, and that one gap affects the requirements marks. The warning about the old pull requests stopped me from merging them. It could only see what was on GitHub, so it could not tell me about work my teammates had not pushed yet.
+
+**5. What did you do with the output?**
+> I am using its list as the group's finishing plan, with an owner and date for each item before the 27/12/2026 deadline. I started with my own parts: this tracker, then the cover page and the brief use case table.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
@@ -836,9 +906,9 @@ Tick all that apply and add comments below.
 - [ ] I relied too much on the AI
 
 **Comments:**
->
+> A full check of a long report took minutes, but I still had to decide which gaps cost the most marks and who should fix them.
 
-### AI Thought Partner Tracker — Week 3 
+### AI Thought Partner Tracker — Week 3 (Hafiy)
 
 | Tutorial & Group Name | Date |
 |---|---|
@@ -871,7 +941,7 @@ Tick all that apply and add comments below.
 **Comments:**
 >
 
-### AI Thought Partner Tracker — Week 5
+### AI Thought Partner Tracker — Week 5 (Hafiy)
 
 | Tutorial & Group Name | Date |
 |---|---|
