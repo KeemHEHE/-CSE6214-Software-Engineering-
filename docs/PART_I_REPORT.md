@@ -51,6 +51,7 @@
 | 0.6 | 09/12/2026 | Hafiy | Full use case descriptions for UC-09 and UC-11 in the same format as the others. Gantt chart and risk register updated for Week 5 (new risks R7, R8). Database changed from MySQL to SQLite to match the project code. Wireframes redrawn as annotated SVG images, plus two new ones for Schedules (UC-09) and Task Assignment (UC-10). Week 3 and Week 5 AI tracker entries for Hafiy. |
 | 0.7 | 16/12/2026 | Adam | Cover page completed (group G03, Wong Tian Yang as Member 2) and draft note removed. Placeholder names "Member 2" and "Member 3" replaced with Tian Yang and Aidan in the scope, work breakdown, architecture ownership and screen tables. Adam's AI tracker entries for Weeks 2, 3 and 6 added; tracker entries labelled by member. |
 | 0.8 | 16/12/2026 | Adam | Gantt chart updated to Week 6: done, in-progress and late tasks marked, task dependencies added, new tasks for the remaining use case descriptions and for redrawing diagrams as images, MS3 and MS5 milestones shown. Progress note rewritten for Week 6. |
+| 0.9 | 16/12/2026 | Aidan | Full use case description for UC-08 Track Report Status added (3.2.8). In-text citations added in Sections 1.4, 1.5, 3, 3.2 and 5; references checked and two added (Agile Business Consortium, Mermaid). Email Service row in 2.2 corrected to match the use case diagram. Aidan's AI tracker entries for Weeks 2 to 6 added. |
 
 ---
 
@@ -214,7 +215,7 @@ On top of these core processes, the system adds the four Level 5 features from t
 | Collection Worker | UC-01 Log In, UC-03 Manage Own Profile, UC-11 View Assigned Tasks, UC-12 Update Task and Record Collection, UC-16 View Notifications |
 | Sustainability Officer | UC-01 Log In, UC-03 Manage Own Profile, UC-05 Manage Recycling Points, UC-06 Manage Bins, UC-13 Review and Resolve Reports, UC-09 Manage Collection Schedules, UC-10 Assign Collection Tasks, UC-14 View Performance Dashboard, UC-15 Generate Performance Report, UC-16 View Notifications |
 | Administrator | UC-01 Log In, UC-04 Manage User Accounts, UC-14 View Performance Dashboard, plus all officer use cases if needed |
-| Email Service (external system) | Sends emails triggered by UC-02, UC-08, UC-10 and UC-13 |
+| Email Service (external system) | Sends emails triggered by UC-02, UC-10, UC-12 and UC-13 |
 
 ### 2.3 Assumptions and Dependencies
 - **A1.** The system covers one campus (MMU Cyberjaya) with up to 30 recycling points, 150 bins, 10 collection workers, 5 officers and around 5,000 registered users.
