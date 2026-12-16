@@ -82,7 +82,7 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 | M4 Collection Scheduling and Assignment | Create recurring collection schedules per point and waste type; generate daily collection tasks; assign tasks to workers; workers update task status and record collected weight |
 | M5 Recycling Performance Reporting and Notifications | Dashboard and reports on collected weight by waste type, point and period; report response times; in-app and email notifications for status changes and assignments |
 
-**Level 5 extensions (the four listed in the project brief; one per member, started after that member's core FRs pass testing)**
+**Level 5 extensions (the four listed in the project brief (Multimedia University, 2026); one per member, started after that member's core FRs pass testing)**
 - Recycling rewards and points-based recognition for resolved reports (OPT-01, Aidan)
 - Interactive recycling location map and collection status tracking (OPT-02, Adam)
 - Waste generation trend analysis by week and month (OPT-03, Tian Yang)
@@ -96,7 +96,7 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 - Integration with MMU's real student information system or CAMSYS login. Registration uses MMU email addresses only.
 
 ### 1.5 Development Process
-We will use an **incremental model with weekly iterations**, run in a light Scrum style (weekly planning on Monday, a short check-in mid-week, a review with the tutor during the tutorial).
+We will use an **incremental model with weekly iterations**, run in a light Scrum style (weekly planning on Monday, a short check-in mid-week, a review with the tutor during the tutorial). Both are process models described by Pressman and Maxim (2020).
 
 Reasons for this choice:
 - The project has two hard submission points. Part I (Week 7) needs stable requirements and design, and Part II (Week 12) needs working software. An incremental model lets us fix the requirements baseline in Part I and then build and test one module increment at a time in Part II.
@@ -231,7 +231,9 @@ On top of these core processes, the system adds the four Level 5 features from t
 
 ## 3 Requirements Specification
 
-Priority uses MoSCoW: **M** = Must, **S** = Should, **C** = Could.
+The requirements are organised following the IEEE recommended practice for software requirements specifications (IEEE, 1998). Functional requirements state what the system must do, and non-functional requirements state constraints on how well it does it, such as performance, security and usability (Sommerville, 2016).
+
+Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must, **S** = Should, **C** = Could.
 
 ### 3.1 Functional and Non-Functional Requirements
 
@@ -294,6 +296,8 @@ Priority uses MoSCoW: **M** = Must, **S** = Should, **C** = Could.
 ### 3.2 Use Case Model
 
 **Use case diagram**
+
+The diagram uses standard UML use case notation: actors, use cases, a system boundary, and «include» and «extend» relationships (uml-diagrams.org, n.d.). It is drawn with Mermaid (Mermaid, n.d.).
 
 ```mermaid
 flowchart LR
@@ -611,7 +615,7 @@ erDiagram
 
 ## 5 High-level System Architecture
 
-EcoBin MMU uses a three-tier architecture: a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a SQLite database.
+EcoBin MMU uses a three-tier architecture, a form of the layered architectural style (Pressman and Maxim, 2020): a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a SQLite database.
 
 ```mermaid
 flowchart TB
@@ -810,7 +814,11 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ## 8 References
 
+Agile Business Consortium (n.d.) *DSDM Agile Project Framework Handbook*. Available at: https://www.agilebusiness.org/wp-content/uploads/2026/05/DSDM-Agile-Project-Framework-Handbook.pdf (Accessed: 16 December 2026).
+
 IEEE (1998) *IEEE Recommended Practice for Software Requirements Specifications* (IEEE Std 830-1998). New York: IEEE.
+
+Mermaid (n.d.) *Mermaid: diagramming and charting tool*. Available at: https://mermaid.js.org/ (Accessed: 16 December 2026).
 
 Multimedia University (2026) *CSE6214 Software Engineering Fundamentals: Project Description, November 2026 (Term 2630)*. Cyberjaya: Multimedia University.
 
