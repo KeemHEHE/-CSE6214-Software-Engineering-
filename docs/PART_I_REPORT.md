@@ -1005,3 +1005,176 @@ Tick all that apply and add comments below.
 
 **Comments:**
 >
+
+### AI Thought Partner Tracker — Week 2 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 18/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Understand my assigned role in the project (Student/Staff actor, M3 Waste Reporting, OPT-01 rewards) and start planning the requirements survey. Terms like "actor", "use case" and "module" were new to me, and I wanted to know what my part actually involved before starting.
+
+**2. What prompt(s) did you use?**
+> "Explain what an actor and a use case are, using our recycling system as the example."<br>
+> "What should a short survey of students ask to find requirements for a campus waste reporting system?"
+
+**3. What did the AI tool say?**
+> It explained that an actor is a role outside the system (Student/Staff, Collection Worker, Sustainability Officer, Administrator) and a use case is one goal the actor achieves, such as Submit Waste Report. For the survey it suggested asking how often students see full or damaged bins, whether they would report problems from their phone, what would stop them reporting, and whether reward points would motivate them.
+
+**4. What did you think of the output?**
+> The explanations matched Lecture 03 and made my role much clearer. The survey ideas were useful as a starting point, but some questions were too long or leading (for example "Would rewards motivate you?" pushes students to say yes), so they need rewording.
+
+**5. What did you do with the output?**
+> I used the explanations to read my use cases (UC-07, UC-08, UC-13) in the report draft. I kept the survey topics as a draft list to turn into a short form with neutral wording.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Asking for examples from our own system worked better than asking for general definitions.
+
+### AI Thought Partner Tracker — Week 3 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 25/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Review the use case diagram, which is assigned to me. I was not sure about the difference between «include» and «extend», or which way the arrows should point.
+
+**2. What prompt(s) did you use?**
+> "What is the difference between include and extend in a use case diagram? Give an example of each."<br>
+> "Check our use case diagram against the actor table in Section 2.2. Is anything missing?"
+
+**3. What did the AI tool say?**
+> It explained that «include» means the base use case always performs the other one (arrow from the base to the included use case), and «extend» means the other use case is optional and only happens under a condition (arrow from the extending use case to the base).
+
+**4. What did you think of the output?**
+> The include/extend explanation matched the Sample Use Case Diagram from Dr. Mohana (Compose Post includes Add Image; Select Seat extends Book Flight), so I trusted it. I still had to check the arrow directions myself against the sample, because this is an easy mistake to make.
+
+**5. What did you do with the output?**
+> I used it to check the relationships in our diagram, for example that UC-15 Generate Performance Report correctly extends UC-14 View Performance Dashboard.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Comparing the AI's answer with the lecturer's sample diagram was the best way to be sure it was right.
+
+### AI Thought Partner Tracker — Week 4 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 02/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Make my first change to the group report on GitHub: adding my name and student ID to the cover table. I had never edited a shared repository before and did not want to break anyone else's work.
+
+**2. What prompt(s) did you use?**
+> "How do I edit a Markdown file on GitHub and commit the change?"<br>
+> "What does a commit message do, and what should I write?"
+
+**3. What did the AI tool say?**
+> It explained how to open the file on GitHub, edit it, and commit with a short message that says what changed. It explained that each commit is a saved snapshot with the author's name, so the group can see who changed what.
+
+**4. What did you think of the output?**
+> Clear and easy to follow. It did not mention that the group prefers working on branches and pull requests instead of committing straight to `main`, so I learned that later from Adam's README.
+
+**5. What did you do with the output?**
+> I added my name and ID to the cover table and committed it (2 Dec). Later I set up my own branch so my future changes go through a pull request.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [x] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The AI answered exactly what I asked but not what I should have asked. I need to give it more context about how my team works.
+
+### AI Thought Partner Tracker — Week 5 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 09/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Understand the functional requirements for my module (FR-13 to FR-18 and OPT-01) well enough to explain them, since I will have to implement and defend M3 in Part II.
+
+**2. What prompt(s) did you use?**
+> "Explain FR-13 to FR-18 one by one in simple words, and tell me what MoSCoW priority means."<br>
+> "Are these requirements testable? How would I test FR-18?"
+
+**3. What did the AI tool say?**
+> It explained each requirement (submit a report, report statuses, list own reports, officer review, no deleting reports, duplicate warning) and that MoSCoW means Must, Should, Could, Won't. For FR-18 it suggested a test: submit two reports for the same bin and category within 24 hours and check that the second one shows a warning.
+
+**4. What did you think of the output?**
+> Useful. Thinking about how to test each requirement helped me see why requirements must be specific; for example "within 24 hours" in FR-18 makes it testable. I noticed the explanation of OPT-01 did not say how many points a report earns; the report lists this as an open issue to confirm with the tutor.
+
+**5. What did you do with the output?**
+> I used it to understand my module before checking the UC-07 and UC-13 descriptions, and noted the OPT-01 points question as something to confirm.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Asking "how would I test this?" taught me more than asking "what does this mean?".
+
+### AI Thought Partner Tracker — Week 6 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 16/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Find out exactly what my part of Part I still needed before the 27/12 deadline, set up Git properly on my laptop, add the missing UC-08 description to the report, and fix the references, which were listed in Section 8 but never cited in the text. I used AI because the rubric has two parts (technical and documentation) and I wanted to see which template sections each mark comes from, and because I had not set up a Git branch or pull request on my own before.
+
+**2. What prompt(s) did you use?**
+> "Break down the Project Part I rubric and report template so I know exactly what my part needs."<br>
+> "Go through our GitHub repo and explain my role and my groupmates' roles."<br>
+> "Guide me on how to clone the repo, create my own branch and never commit to main."<br>
+> "Check my Tutorial 3 submission. I'm pretty sure the use case specifications for my parts are there."<br>
+> "Add in-text citations, but make sure to check the sources and make sure they're actually legit."
+
+**3. What did the AI tool say?**
+> It mapped each template section to the rubric marks (for example Section 3 links to Requirements analysis 6, Requirements modelling 3 and SRS 6) and to the lecture that teaches it, and summarised my role from the cover table. It walked me through `git clone`, `git checkout -b aidan/m3-waste-reports`, `git push` and opening a pull request. It found that my Tutorial 3 already had a full UC-08 description, so it added my own version to the report as Section 3.2.8 instead of writing a new one. For the references, it checked each source, added in-text citations in Sections 1.4, 1.5, 3, 3.2 and 5, and replaced Sommerville as the source for MoSCoW with the DSDM handbook, because it could not confirm that Sommerville covers MoSCoW.
+
+**4. What did you think of the output?**
+> Very useful. The rubric table showed that requirements and design carry most of the marks. It also made mistakes I had to correct: it suggested redrawing the use case diagram, but our lecturer had already approved it, and it first drafted its own UC-08 when I had already written one in Tutorial 3. Checking with Adam and my own tutorial work stopped me from doing unnecessary work.
+
+**5. What did you do with the output?**
+> I set up my branch, added UC-08 and the citations, and opened PR #6 for Adam to review instead of merging it myself. I asked Adam about the student survey, which the AI listed as my task; we found it comes from our own work breakdown, not the project brief, and it is on hold while Adam decides.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [x] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The AI does not know what the lecturer or my group has already decided, so I have to tell it. Asking it to check sources made me trust the references more.
