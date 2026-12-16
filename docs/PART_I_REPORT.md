@@ -428,6 +428,19 @@ flowchart LR
 | Alternative flows and exceptions | | **A1 No tasks:** system shows a message that no tasks are assigned for today.<br>**A2 Upcoming tasks:** worker opens **Upcoming Tasks** and sees tasks assigned for the next 7 days (FR-22).<br>**A3 Suggested order (OPT-04):** worker taps **Suggest visiting order** and the system lists today's open tasks in a suggested order based on the recycling points' locations. The order is only a suggestion and does not change any task.<br>**E1 Task reassigned or changed meanwhile:** when the worker refreshes, the system shows the latest list, and a task reassigned to someone else no longer appears. |
 | Non-functional requirements | | NFR-05, NFR-06, NFR-08 |
 
+#### 3.2.8 Use Case 8: Track Report Status
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-08** |
+| Actors | | Student/Staff |
+| Trigger | | User clicks **My Reports** from the main menu, or clicks a report status notification. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. User opens the **My Reports** page.<br>2. System retrieves and displays all reports submitted by the logged-in user, sorted by submission date (newest first).<br>3. User selects a report to view detailed information.<br>4. System displays the report details, category, optional photo, current status, officer assignment, and complete status transition timeline (STATUS_LOG).<br>5. System displays total reward points earned by the user and current leaderboard standing (OPT-01). |
+| | Postconditions | User has viewed report status, history, and reward points progress. |
+| Alternative flows and exceptions | | **A1 No reports submitted:** at step 2, if the user has no submitted reports, the system displays an empty state with a shortcut button to **Report a Problem**.<br>**E1 Unauthorized access:** at step 3, if a user attempts to access a report belonging to another user, the system denies access and shows an error message. |
+| Non-functional requirements | | NFR-05, NFR-08, NFR-09 |
+
 ---
 
 ## 4 Logical Database Design
