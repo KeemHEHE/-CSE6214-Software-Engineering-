@@ -124,6 +124,7 @@ export const api = {
 
   // M1 admin
   getUsers: () => request<AppUser[]>('/users'),
+  getWorkers: () => request<{ user_id: number; name: string }[]>('/users/workers'),
 
   createUser: (data: { name: string; email: string; password: string; role: Role; phone?: string }) =>
     request<{ userId: number }>('/users', { method: 'POST', body: JSON.stringify(data) }),
