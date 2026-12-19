@@ -1,5 +1,6 @@
 """Generate low-fidelity wireframe SVGs for the EcoBin MMU Part I report.
-Usage: python wireframes.py <output_dir>
+Usage: python generate.py <output_dir>
+Each wireframe is drawn twice: a laptop browser version and an iPhone (390 x 844) version.
 SVGs can be dragged into Figma, where they become editable layers."""
 import os, sys
 from xml.sax.saxutils import escape
@@ -8,6 +9,9 @@ OUT = sys.argv[1]
 FONT = "Inter, Segoe UI, Arial, sans-serif"
 INK, MUTED, LINE, FILL, PANEL = "#1f2937", "#6b7280", "#9ca3af", "#f3f4f6", "#ffffff"
 ACCENT, NOTE, HIGH, MED = "#15803d", "#2563eb", "#dc2626", "#d97706"
+OFFICER_NAV = ("Dashboard", "Reports", "Tasks", "Schedules", "Points & Bins", "Map", "Users")
+STUDENT_NAV = ("My Reports", "Report a Problem", "Recycling Points", "Map", "Leaderboard")
+WORKER_NAV = ("Today's Tasks", "Upcoming", "Map", "Profile")
 
 
 class Svg:
@@ -90,21 +94,29 @@ class Svg:
 
     # --- frames ---
     def phone(self, x, y, title, bell=True):
-        w, h = 360, 700
-        self.rect(x - 10, y - 10, w + 20, h + 20, "#e5e7eb", "#d1d5db", 28)
-        self.rect(x, y, w, h, PANEL, LINE, 18)
-        self.rect(x, y, w, 52, FILL, LINE, 18)
-        self.rect(x, y + 30, w, 22, FILL, "none")
-        self.line(x, y + 52, x + w, y + 52)
-        self.text(x + 16, y + 32, "☰", 18, 400)
-        self.text(x + 44, y + 32, title, 15, 700)
+        """iPhone 15-size frame (390 x 844 pt). Returns the content origin; callers add 16 for padding."""
+        w, h = 390, 844
+        self.rect(x - 10, y - 10, w + 20, h + 20, "#1f2937", "#111827", 58)
+        self.rect(x, y, w, h, PANEL, "none", 48)
+        self.rect(x + w / 2 - 62, y + 11, 124, 36, "#111827", "none", 18)           # Dynamic Island
+        self.text(x + 50, y + 34, "9:41", 15, 600)
+        for k in range(4):                                                          # signal bars
+            self.rect(x + w - 92 + k * 6, y + 30 - k * 3, 4, 6 + k * 3, INK, "none", 1)
+        self.rect(x + w - 60, y + 22, 26, 13, PANEL, INK, 4)                        # battery
+        self.rect(x + w - 58, y + 24, 19, 9, INK, "none", 2)
+        self.rect(x, y + 54, w, 52, FILL, "none")
+        self.line(x, y + 106, x + w, y + 106)
+        for k in range(3):                                                          # menu icon
+            self.rect(x + 22, y + 72 + k * 6, 18, 2, INK, "none", 1)
+        self.text(x + 54, y + 86, title, 16, 700)
         if bell:
-            self.text(x + w - 40, y + 32, "🔔", 15)
-            self.circle(x + w - 22, y + 18, 8, HIGH)
-            self.text(x + w - 22, y + 22, "2", 10, 700, "#fff", "middle")
-        return x, y + 52
+            self.text(x + w - 46, y + 86, "🔔", 15)
+            self.circle(x + w - 28, y + 72, 8, HIGH)
+            self.text(x + w - 28, y + 76, "2", 10, 700, "#fff", "middle")
+        self.rect(x + w / 2 - 67, y + h - 14, 134, 5, INK, "none", 3)               # home indicator
+        return x + 15, y + 106
 
-    def browser(self, x, y, w, h, active):
+    def browser(self, x, y, w, h, active, nav=None, user="Siti (Officer)"):
         self.rect(x, y, w, h, PANEL, LINE, 8)
         self.rect(x, y, w, 30, "#e5e7eb", LINE, 8)
         for i, c in enumerate(("#f87171", "#fbbf24", "#34d399")):
@@ -114,13 +126,13 @@ class Svg:
         self.rect(x, y + 30, w, 48, FILL, LINE)
         self.text(x + 20, y + 60, "♻ EcoBin MMU", 16, 700, ACCENT)
         nx = x + 170
-        for item in ("Dashboard", "Reports", "Tasks", "Schedules", "Points & Bins", "Map", "Users"):
+        for item in (nav or OFFICER_NAV):
             weight, color = (700, INK) if item == active else (400, MUTED)
             self.text(nx, y + 60, item, 13, weight, color)
             if item == active:
                 self.line(nx, y + 76, nx + 7.5 * len(item), y + 76, ACCENT, 3)
             nx += 8 * len(item) + 30
-        self.text(x + w - 120, y + 60, "🔔  Siti (Officer) ▾", 12, 400, MUTED)
+        self.text(x + w - 20, y + 60, f"🔔  {user} ▾", 12, 400, MUTED, "end")
         return x, y + 78
 
     # --- annotations ---
@@ -161,8 +173,8 @@ def wrap(s, n):
 
 
 # ---------------------------------------------------------------- WF1
-def wf1():
-    s = Svg(900, 860, "Wireframe 1: Report a Problem", "UC-07 · Student/Staff · mobile (360 px) · Owner: Member 3")
+def wf1_iphone():
+    s = Svg(900, 1000, "Wireframe 1: Report a Problem (iPhone)", "UC-07 · Student/Staff · iPhone (390 × 844) · Owner: Aidan")
     x, y = s.phone(40, 110, "Report a Problem")
     x += 20; y += 40
     s.field(x, y, 320, "Recycling point *", "FCI Building Lobby", True); s.mark(x + 332, y + 17, "Point and bin are pre-filled when the form is opened by scanning a bin's QR code (FR-11).")
@@ -184,13 +196,13 @@ def wf1():
     s.button(x, y, 320, "SUBMIT REPORT", True, 44); s.mark(x + 332, y + 22, "If an open report for the same bin and category exists from the last 24 hours, a dialog asks 'Submit anyway?' (FR-18).")
     y += 70
     s.text(x + 160, y, "After submit: “Report #R-1042 submitted” → My Reports", 11, 400, MUTED, "middle")
-    s.notes_panel(470, 140, 400)
-    s.save("wf1-report-a-problem.svg")
+    s.notes_panel(500, 140, 370)
+    s.save("wf1-report-a-problem-iphone.svg")
 
 
 # ---------------------------------------------------------------- WF2
-def wf2():
-    s = Svg(1500, 820, "Wireframe 2: Reports Queue and Review", "UC-13 · Sustainability Officer · desktop · Owner: Member 3")
+def wf2_laptop():
+    s = Svg(1500, 820, "Wireframe 2: Reports Queue and Review (Laptop)", "UC-13 · Sustainability Officer · laptop browser · Owner: Aidan")
     x, y = s.browser(30, 100, 1060, 690, "Reports")
     x += 24; y += 30
     s.text(x, y + 10, "Reports queue", 18, 700)
@@ -217,12 +229,12 @@ def wf2():
     s.text(x + 20, y + 270, "Status history:  Submitted 10:12  →  Under Review 10:20 (Officer Siti)", 12, 400, MUTED)
     s.mark(x + 450, y + 266, "Every status change is shown with who made it and when (NFR-09).")
     s.notes_panel(1120, 130, 350)
-    s.save("wf2-reports-queue.svg")
+    s.save("wf2-reports-queue-laptop.svg")
 
 
 # ---------------------------------------------------------------- WF3
-def wf3():
-    s = Svg(1280, 860, "Wireframe 3: Today's Tasks and Record Collection", "UC-11, UC-12, OPT-04 · Collection Worker · mobile (360 px) · Owner: Hafiy")
+def wf3_iphone():
+    s = Svg(1320, 1000, "Wireframe 3: Today's Tasks and Record Collection (iPhone)", "UC-11, UC-12, OPT-04 · Collection Worker · iPhone (390 × 844) · Owner: Hafiy")
     x, y = s.phone(40, 110, "Today's Tasks")
     x += 16; y += 16
     s.rect(x, y, 328, 34, FILL, LINE, 17)
@@ -250,7 +262,7 @@ def wf3():
         y += 112
     s.text(x + 164, y + 10, "3 tasks · 0 completed", 12, 400, MUTED, "middle")
 
-    x, y = s.phone(460, 110, "Task T-311", bell=False)
+    x, y = s.phone(490, 110, "Task T-311", bell=False)
     x += 16; y += 16
     s.pill(x, y + 14, "IN PROGRESS", MED)
     s.text(x, y + 46, "FCI Building Lobby", 16, 700); s.text(x, y + 66, "Started 10:34 · from report #1042", 12, 400, MUTED)
@@ -267,13 +279,13 @@ def wf3():
     y += 76
     s.button(x, y, 120, "Missed"); s.button(x + 132, y, 196, "COMPLETE", True)
     s.mark(x + 340, y + 17, "Complete saves all weights and bin updates in one transaction and resolves the linked report (FR-25, NFR-10). Missed needs a reason.")
-    s.notes_panel(880, 140, 370)
-    s.save("wf3-todays-tasks.svg")
+    s.notes_panel(930, 140, 370)
+    s.save("wf3-todays-tasks-iphone.svg")
 
 
 # ---------------------------------------------------------------- WF4
-def wf4():
-    s = Svg(1500, 820, "Wireframe 4: Performance Dashboard", "UC-14, UC-15, OPT-03 · Sustainability Officer / Administrator · desktop · Owner: Member 2")
+def wf4_laptop():
+    s = Svg(1500, 820, "Wireframe 4: Performance Dashboard (Laptop)", "UC-14, UC-15, OPT-03 · Sustainability Officer / Administrator · laptop browser · Owner: Tian Yang")
     x, y = s.browser(30, 100, 1060, 690, "Dashboard")
     x += 24; y += 30
     s.text(x, y + 10, "Dashboard", 18, 700)
@@ -307,12 +319,12 @@ def wf4():
     s.pill(x + 860, y + 30, "⚠ Cafeteria +42%", HIGH)
     s.mark(x + 1022, y + 75, "Weekly and monthly trend; points whose weekly weight is more than 30% above their 4-week average are flagged.")
     s.notes_panel(1120, 130, 350)
-    s.save("wf4-dashboard.svg")
+    s.save("wf4-dashboard-laptop.svg")
 
 
 # ---------------------------------------------------------------- WF5 (Hafiy)
-def wf5():
-    s = Svg(1500, 820, "Wireframe 5: Collection Schedules", "UC-09 · Sustainability Officer · desktop · Owner: Hafiy")
+def wf5_laptop():
+    s = Svg(1500, 820, "Wireframe 5: Collection Schedules (Laptop)", "UC-09 · Sustainability Officer · laptop browser · Owner: Hafiy")
     x, y = s.browser(30, 100, 1060, 690, "Schedules")
     x += 24; y += 30
     s.text(x, y + 10, "Collection schedules", 18, 700)
@@ -345,12 +357,12 @@ def wf5():
     s.button(fx + 20, fy + 450, 120, "Cancel"); s.button(fx + 270, fy + 450, 120, "Save", True)
     s.mark(fx + 400, fy + 467, "Save validates and stores the schedule as Active; tasks are then generated on the chosen days at 06:00 (FR-20). Edits only affect tasks not yet generated (A1).")
     s.notes_panel(1120, 130, 350)
-    s.save("wf5-schedules.svg")
+    s.save("wf5-schedules-laptop.svg")
 
 
 # ---------------------------------------------------------------- WF6 (Hafiy)
-def wf6():
-    s = Svg(1500, 700, "Wireframe 6: Task Assignment", "UC-10 · Sustainability Officer · desktop · Owner: Hafiy")
+def wf6_laptop():
+    s = Svg(1500, 700, "Wireframe 6: Task Assignment (Laptop)", "UC-10 · Sustainability Officer · laptop browser · Owner: Hafiy")
     x, y = s.browser(30, 100, 1060, 570, "Tasks")
     x += 24; y += 30
     s.text(x, y + 10, "Task assignment", 18, 700)
@@ -385,10 +397,469 @@ def wf6():
     s.button(wx + 14, wy + 280, 282, "Assign 2 tasks to Mei Ling", True, 42)
     s.mark(wx + 306, wy + 301, "Assign sets the tasks to Assigned, logs the change and notifies the worker (FR-21, FR-29).")
     s.notes_panel(1120, 130, 350)
-    s.save("wf6-task-assignment.svg")
+    s.save("wf6-task-assignment-laptop.svg")
 
+
+# ---------------------------------------------------------------- WF7 (Aidan)
+def wf7_iphone():
+    s = Svg(1320, 1000, "Wireframe 7: My Reports and Report Detail (iPhone)", "UC-08, OPT-01 · Student/Staff · iPhone (390 × 844) · Owner: Aidan")
+    x, y = s.phone(40, 110, "My Reports")
+    x += 16; y += 16
+    s.rect(x, y, 328, 60, "#ecfdf5", ACCENT, 8)
+    s.text(x + 16, y + 26, "⭐ 30 reward points", 15, 700, ACCENT)
+    s.text(x + 16, y + 46, "Rank #4 on campus · View leaderboard ›", 12, 400, MUTED)
+    s.mark(x + 340, y + 30, "OPT-01: the reporter's total points and rank, linking to the Leaderboard (Wireframe 8).")
+    y += 76
+    s.button(x, y, 328, "+ Report a Problem", True, 40)
+    s.mark(x + 340, y + 20, "Opens the report form (Wireframe 1, UC-07).")
+    y += 54
+    s.field(x, y, 160, "", "All statuses", True)
+    s.mark(x + 172, y + 17, "Filter by status: open (Submitted, Under Review, Assigned) or closed (Resolved, Rejected, Duplicate).")
+    y += 48
+    reports = [("#R-1042", "FCI Building Lobby", "Overflow · 10:12 today", "SUBMITTED", NOTE, ""),
+               ("#R-1031", "Library Level 1", "Full bin · 2 days ago", "ASSIGNED", MED, ""),
+               ("#R-1019", "Cafeteria", "Contamination · 5 days ago", "RESOLVED", ACCENT, "+10 pts"),
+               ("#R-1007", "FOM Building", "Full bin · 1 week ago", "DUPLICATE", MUTED, "")]
+    for i, (rid, point, sub, st, col, pts) in enumerate(reports):
+        s.rect(x, y, 328, 72, PANEL, ACCENT if i == 0 else LINE, 8, 2 if i == 0 else 1)
+        s.text(x + 14, y + 24, f"{rid} · {point}", 14, 700)
+        s.text(x + 14, y + 46, sub, 12, 400, MUTED)
+        w = 8 * len(st) + 16
+        s.pill(x + 314 - w, y + 26, st, col)
+        if pts:
+            s.text(x + 314, y + 50, pts, 12, 700, ACCENT, "end")
+        s.text(x + 314, y + 64, "›", 14, 400, MUTED, "end")
+        if i == 0:
+            s.mark(x + 340, y + 36, "Own reports only, newest first, each with its current status (FR-15). Tapping a card opens Report Detail.")
+        if i == 2:
+            s.mark(x + 340, y + 36, "Resolved reports show the points earned. Rejected and duplicate reports earn none.")
+        y += 82
+
+    x, y = s.phone(490, 110, "Report #R-1031", bell=False)
+    x += 16; y += 16
+    s.pill(x, y + 14, "ASSIGNED", MED)
+    s.text(x, y + 46, "Library Level 1 · Bin B-021 Paper", 15, 700)
+    s.text(x, y + 66, "Full bin · submitted 07/01/2027 09:15", 12, 400, MUTED)
+    y += 84
+    s.rect(x, y, 328, 110, FILL, LINE, 6); s.text(x + 164, y + 60, "[ photo ]", 13, 400, MUTED, "middle")
+    y += 122
+    s.text(x, y + 4, "“Paper bin is full and bags are left on the floor.”", 12, 400, INK)
+    y += 30
+    s.text(x, y, "Status history", 14, 700)
+    s.mark(x + 340, y - 4, "Every status change with its time and who made it, newest at the bottom (FR-14, NFR-09).")
+    hist = [("Submitted", "07/01 09:15", "You", True), ("Under Review", "07/01 10:02", "Officer Siti", True),
+            ("Assigned", "07/01 10:20", "Officer Siti · task T-298", True), ("Resolved", "", "Waiting for collection", False)]
+    y += 20
+    for i, (st, t, who, done) in enumerate(hist):
+        cy = y + i * 52
+        if i < len(hist) - 1:
+            s.line(x + 9, cy + 10, x + 9, cy + 52, ACCENT if hist[i + 1][3] else LINE, 2)
+        s.circle(x + 9, cy + 6, 7, ACCENT if done else PANEL, ACCENT if done else LINE)
+        s.text(x + 28, cy + 11, st, 13, 700, INK if done else MUTED)
+        if t:
+            s.text(x + 328, cy + 11, t, 12, 400, MUTED, "end")
+        s.text(x + 28, cy + 30, who, 12, 400, MUTED)
+    s.mark(x + 340, y + 160, "Next step shown greyed out. When the collection task is completed, the report becomes Resolved automatically (FR-25) and the reporter is notified.")
+    s.notes_panel(930, 140, 370)
+    s.save("wf7-my-reports-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF8 (Aidan)
+def wf8_iphone():
+    s = Svg(900, 1000, "Wireframe 8: Leaderboard (iPhone)", "OPT-01 · Student/Staff · iPhone (390 × 844) · Owner: Aidan")
+    x, y = s.phone(40, 110, "Leaderboard")
+    x += 16; y += 16
+    s.rect(x, y, 328, 34, FILL, LINE, 17)
+    s.rect(x + 2, y + 2, 162, 30, PANEL, LINE, 15)
+    s.text(x + 83, y + 22, "This month", 12, 700, INK, "middle")
+    s.text(x + 246, y + 22, "All time", 12, 400, MUTED, "middle")
+    s.mark(x + 340, y + 17, "Switch between points earned this month and all-time totals.")
+    y += 52
+    s.text(x, y, "10 points for every report that is resolved.", 12, 400, MUTED)
+    s.mark(x + 340, y - 4, "The rule is shown on the page. Only resolved reports earn points, not rejected or duplicate ones (OPT-01).")
+    y += 18
+    board = [("1", "Nur Aisyah", "8 reports", "80"), ("2", "Jason Lim", "6 reports", "60"),
+             ("3", "Farhan", "4 reports", "40"), ("4", "You (Dev)", "3 reports", "30"),
+             ("5", "Priya", "2 reports", "20"), ("6", "Hakim", "1 report", "10")]
+    for i, (rank, name, n, pts) in enumerate(board):
+        me = name.startswith("You")
+        s.rect(x, y, 328, 56, "#ecfdf5" if me else PANEL, ACCENT if me else LINE, 8, 2 if me else 1)
+        medal = {"1": "#f59e0b", "2": "#9ca3af", "3": "#b45309"}.get(rank)
+        s.circle(x + 26, y + 28, 15, medal if medal else FILL, "none" if medal else LINE)
+        s.text(x + 26, y + 33, rank, 13, 700, "#fff" if medal else MUTED, "middle")
+        s.text(x + 54, y + 25, name, 14, 700)
+        s.text(x + 54, y + 44, n + " resolved", 12, 400, MUTED)
+        s.text(x + 314, y + 34, pts + " pts", 14, 700, ACCENT, "end")
+        if i == 0:
+            s.mark(x + 340, y + 28, "Ranked by total points, worked out by summing REWARD_TRANSACTION (no stored total to go out of sync).")
+        if me:
+            s.mark(x + 340, y + 28, "The signed-in user's row is highlighted so they can see their own rank.")
+        y += 64
+    s.text(x + 164, y + 14, "Showing top 20 · names only, no student IDs", 11, 400, MUTED, "middle")
+    s.mark(x + 340, y + 10, "Only display names are shown, so no student ID or email is exposed to other users.")
+    s.notes_panel(500, 140, 370)
+    s.save("wf8-leaderboard-iphone.svg")
+
+
+
+# ================================================================ second device versions
+# ---------------------------------------------------------------- WF1 laptop (Aidan)
+def wf1_laptop():
+    s = Svg(1500, 820, "Wireframe 1: Report a Problem (Laptop)", "UC-07 · Student/Staff · laptop browser · Owner: Aidan")
+    x, y = s.browser(30, 100, 1060, 690, "Report a Problem", STUDENT_NAV, "Dev (Student)")
+    x += 24; y += 30
+    s.text(x, y + 10, "Report a Problem", 18, 700)
+    s.text(x, y + 34, "Tell the sustainability office about a bin or waste problem.", 13, 400, MUTED)
+    y += 76
+    s.field(x, y, 470, "Recycling point *", "FCI Building Lobby", True)
+    s.mark(x + 482, y + 17, "Point and bin are pre-filled when the form is opened by scanning a bin's QR code (FR-11).")
+    s.field(x + 520, y, 470, "Bin (optional)", "Plastic · B-014", True)
+    y += 70
+    s.text(x, y, "Category *", 12, 600, MUTED)
+    s.mark(x + 482, y + 30, "Category is required; if missing, the field is highlighted and the report is not submitted (E2).")
+    for i, c in enumerate(("Full bin", "Overflow", "Damaged bin", "Contamination", "Illegal dumping", "Other")):
+        s.radio(x + (i % 3) * 155, y + 28 + (i // 3) * 28, c, c == "Overflow")
+    y += 96
+    s.field(x, y, 470, "Description", "Bags piled next to the bin…", h=120)
+    s.text(x + 466, y + 114, "28 / 500", 11, 400, MUTED, "end")
+    s.mark(x + 482, y + 60, "Free text, maximum 500 characters, with a live counter.")
+    s.text(x + 520, y - 8, "Photo (optional)", 12, 600, MUTED)
+    s.rect(x + 520, y, 470, 120, FILL, LINE, 6, dash="6 4")
+    s.text(x + 755, y + 56, "📷  Drag a photo here or click to upload", 13, 600, MUTED, "middle")
+    s.text(x + 755, y + 78, "JPG or PNG, max 5 MB", 12, 400, MUTED, "middle")
+    s.mark(x + 1002, y + 60, "JPG or PNG only, maximum 5 MB (NFR-04). An invalid file is rejected and the other fields stay filled in (E1).")
+    y += 150
+    s.rect(x, y, 990, 56, "#fffbeb", MED, 6)
+    s.text(x + 16, y + 24, "Possible duplicate: report #R-1040 (Overflow, B-014) was submitted 2 hours ago.", 13, 600, MED)
+    s.text(x + 16, y + 44, "You can still submit if this is a different problem.", 12, 400, MED)
+    y += 76
+    s.button(x + 770, y, 220, "SUBMIT REPORT", True, 44)
+    s.button(x + 640, y, 118, "Cancel", False, 44)
+    s.mark(x + 1002, y + 22, "If an open report for the same bin and category exists from the last 24 hours, the page warns and asks 'Submit anyway?' (FR-18).")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf1-report-a-problem-laptop.svg")
+
+
+# ---------------------------------------------------------------- WF2 iPhone (Aidan)
+def wf2_iphone():
+    s = Svg(1320, 1000, "Wireframe 2: Reports Queue and Review (iPhone)", "UC-13 · Sustainability Officer · iPhone (390 × 844) · Owner: Aidan")
+    x, y = s.phone(40, 110, "Reports")
+    x += 16; y += 16
+    s.field(x, y, 100, "", "Open", True); s.field(x + 108, y, 112, "", "All points", True); s.field(x + 228, y, 100, "", "Priority", True)
+    s.mark(x + 340, y + 17, "Filters by status, point and priority; the list is sorted newest and highest priority first.")
+    y += 50
+    cards = [("#1042", "FCI Building Lobby", "Overflow · 10:12 today", "HIGH", HIGH, "SUBMITTED", NOTE),
+             ("#1041", "Library Level 1", "Full bin · 09:40 today", "MEDIUM", MED, "UNDER REVIEW", MED),
+             ("#1037", "Cafeteria", "Contamination · yesterday", "LOW", MUTED, "SUBMITTED", NOTE)]
+    for i, (rid, pt, sub, pr, pc, st, sc) in enumerate(cards):
+        s.rect(x, y, 328, 92, PANEL, ACCENT if i == 0 else LINE, 8, 2 if i == 0 else 1)
+        s.text(x + 14, y + 26, f"{rid} · {pt}", 14, 700)
+        s.text(x + 14, y + 48, sub, 12, 400, MUTED)
+        w = s.pill(x + 14, y + 76, pr, pc); s.pill(x + 22 + w, y + 76, st, sc)
+        s.text(x + 314, y + 52, "›", 16, 400, MUTED, "end")
+        y += 102
+    s.text(x + 164, y + 14, "Tap a report to review it", 12, 400, MUTED, "middle")
+
+    x, y = s.phone(490, 110, "Report #1042", bell=False)
+    x += 16; y += 16
+    w = s.pill(x, y + 14, "HIGH", HIGH); s.pill(x + w + 8, y + 14, "SUBMITTED", NOTE)
+    s.text(x, y + 46, "FCI Building Lobby · Bin B-014 Plastic", 14, 700)
+    s.text(x, y + 66, "Reporter: Ali (student) · 10:12 today", 12, 400, MUTED)
+    y += 82
+    s.rect(x, y, 328, 120, FILL, LINE, 6); s.text(x + 164, y + 64, "[ photo ]", 13, 400, MUTED, "middle")
+    y += 136
+    s.text(x, y, "“Bags piled next to the bin, overflowing", 12); s.text(x, y + 18, "onto the floor.”", 12)
+    y += 50
+    s.field(x, y, 328, "Priority", "High", True)
+    s.mark(x + 340, y + 17, "Officer sets priority (Low, Medium, High) while the report is Under Review.")
+    y += 52
+    s.button(x, y, 328, "Create collection task", True, 40)
+    y += 50
+    s.button(x, y, 160, "Resolve"); s.button(x + 168, y, 160, "Reject")
+    y += 44
+    s.button(x, y, 328, "Mark duplicate of #___")
+    s.mark(x + 340, y - 10, "Create task (goes to Task Assignment, UC-10), resolve with a note, close as duplicate, or reject with a reason. Reports are never deleted (FR-17).")
+    y += 60
+    s.text(x, y, "Status history", 13, 700)
+    s.text(x, y + 22, "Submitted 10:12 → Under Review 10:20 (Siti)", 12, 400, MUTED)
+    s.mark(x + 340, y + 12, "Every status change is shown with who made it and when (NFR-09).")
+    s.notes_panel(930, 140, 370)
+    s.save("wf2-reports-queue-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF3 laptop (Hafiy)
+def wf3_laptop():
+    s = Svg(1500, 820, "Wireframe 3: Today's Tasks and Record Collection (Laptop)", "UC-11, UC-12, OPT-04 · Collection Worker · laptop browser · Owner: Hafiy")
+    x, y = s.browser(30, 100, 1060, 690, "Today's Tasks", WORKER_NAV, "Ali (Worker)")
+    x += 24; y += 30
+    s.text(x, y + 10, "Today's tasks · Wed 13 Jan", 18, 700)
+    s.rect(x + 300, y - 8, 250, 34, FILL, LINE, 17); s.rect(x + 302, y - 6, 120, 30, PANEL, LINE, 15)
+    s.text(x + 362, y + 14, "Today", 12, 700, INK, "middle"); s.text(x + 486, y + 14, "Upcoming (7 days)", 12, 400, MUTED, "middle")
+    s.mark(x + 562, y + 9, "Today is the worker's home page; the Upcoming tab lists tasks for the next 7 days (FR-22).")
+    y += 44
+    s.button(x, y, 230, "🧭  Suggest visiting order")
+    s.mark(x + 242, y + 17, "OPT-04: re-lists today's open tasks in nearest-neighbour order from the facilities office. It is only a suggestion and changes no task.")
+    y += 50
+    cols = [("#", 34), ("Point", 160), ("Waste", 70), ("Time", 56), ("Source", 110), ("Priority", 90), ("", 80)]
+    s.table(x, y, cols, [
+        ["1", "FCI Building Lobby", "All", "10:30", "Report #1042", ("pill", "HIGH", HIGH), ("btn", "Start", True)],
+        ["2", "Library Level 1", "Paper", "11:00", "Schedule", ("pill", "MEDIUM", MED), ("btn", "Start", False)],
+        ["3", "Cafeteria", "General", "14:00", "Schedule", ("pill", "MEDIUM", MED), ("btn", "Start", False)],
+    ], row_h=40, highlight=0)
+    s.mark(x + 612, y + 60, "Each row shows point, waste type, time slot, source (schedule or report) and priority, sorted by time then priority.")
+    s.text(x + 300, y + 180, "3 tasks · 0 completed", 12, 400, MUTED, "middle")
+    px, py = x + 640, y - 94
+    s.rect(px, py, 370, 560, PANEL, ACCENT, 8, 2)
+    s.text(px + 18, py + 30, "Task T-311 · FCI Building Lobby", 15, 700)
+    s.pill(px + 18, py + 56, "IN PROGRESS", MED); s.text(px + 140, py + 57, "Started 10:34", 12, 400, MUTED)
+    s.mark(px + 382, py + 50, "Clicking Start sets the task to In Progress and records the start time (UC-12 step 1).")
+    by = py + 80
+    for bin_name, kg in (("Bin B-014 · Plastic", "6.4"), ("Bin B-015 · Paper", "3.1")):
+        s.rect(px + 18, by, 334, 104, FILL, LINE, 8)
+        s.text(px + 32, by + 24, bin_name, 14, 700)
+        s.field(px + 32, by + 54, 140, "Weight (kg)", kg); s.field(px + 188, by + 54, 150, "Status after", "Empty", True)
+        if kg == "6.4":
+            s.mark(px + 382, by + 70, "Weight per bin, 0–500 kg (E1), and fill status after collection. Choosing Damaged raises a High-priority report (A1).")
+        by += 116
+    s.field(px + 18, by + 22, 334, "Remarks", "", h=60)
+    by += 104
+    s.button(px + 18, by, 120, "Missed"); s.button(px + 150, by, 202, "COMPLETE", True)
+    s.mark(px + 382, by + 17, "Complete saves all weights and bin updates in one transaction and resolves the linked report (FR-25, NFR-10). Missed needs a reason.")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf3-todays-tasks-laptop.svg")
+
+
+# ---------------------------------------------------------------- WF4 iPhone (Tian Yang)
+def wf4_iphone():
+    s = Svg(1320, 1000, "Wireframe 4: Performance Dashboard (iPhone)", "UC-14, UC-15, OPT-03 · Sustainability Officer / Administrator · iPhone (390 × 844) · Owner: Tian Yang")
+    x, y = s.phone(40, 110, "Dashboard")
+    x += 16; y += 16
+    s.field(x, y, 328, "", "01/01/2027 – 31/01/2027", True)
+    s.mark(x + 340, y + 17, "Date range applies to every figure on the page (FR-26).")
+    y += 50
+    for i, (label, val, col) in enumerate((("Collected", "1,284.5 kg", INK), ("Open reports", "12", INK), ("Overdue tasks", "3", HIGH), ("Avg resolution", "5.2 h", INK))):
+        tx, ty = x + (i % 2) * 168, y + (i // 2) * 88
+        s.rect(tx, ty, 160, 78, PANEL, LINE, 6)
+        s.text(tx + 12, ty + 26, label, 11, 600, MUTED); s.text(tx + 12, ty + 60, val, 22, 700, col)
+    s.mark(x + 340, y + 88, "Open reports, overdue tasks (not done by end of scheduled day) and average report resolution time (FR-27).")
+    y += 186
+    s.rect(x, y, 328, 220, PANEL, LINE, 6); s.text(x + 14, y + 28, "Weight by waste type (kg)", 13, 700)
+    for i, (t, kg) in enumerate((("Paper", 520), ("Plastic", 360), ("General", 200), ("Metal", 120), ("Glass", 84))):
+        by = y + 50 + i * 32
+        s.text(x + 14, by + 14, t, 12, 400, MUTED); s.rect(x + 76, by, kg * 0.4, 20, ACCENT, "none", 3)
+        s.text(x + 84 + kg * 0.4, by + 15, f"{kg}", 12, 600)
+
+    x, y = s.phone(490, 110, "Dashboard", bell=False)
+    x += 16; y += 16
+    s.rect(x, y, 328, 210, PANEL, LINE, 6); s.text(x + 14, y + 28, "Top points by weight", 13, 700)
+    for i, (p, kg) in enumerate((("Library Level 1", "310 kg"), ("FCI Building Lobby", "205 kg"), ("Cafeteria", "190 kg"), ("Hostel Block A", "142 kg"), ("FOM Building", "118 kg"))):
+        s.text(x + 14, y + 60 + i * 32, f"{i + 1}.  {p}", 13); s.text(x + 314, y + 60 + i * 32, kg, 13, 600, INK, "end")
+    y += 226
+    s.rect(x, y, 328, 200, PANEL, LINE, 6); s.text(x + 14, y + 28, "Weekly trend (OPT-03)", 13, 700)
+    s.pill(x + 14, y + 56, "⚠ Cafeteria +42%", HIGH)
+    s.line(x + 14, y + 180, x + 314, y + 180)
+    pts = [(0, 100), (1, 110), (2, 104), (3, 112), (4, 108), (5, 150)]
+    path = " ".join(f"{'M' if i == 0 else 'L'}{x + 30 + w * 54},{y + 170 - (v - 95) * 1.5}" for i, (w, v) in enumerate(pts))
+    s.parts.append(f'<path d="{path}" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>')
+    for w, v in pts:
+        s.circle(x + 30 + w * 54, y + 170 - (v - 95) * 1.5, 4, ACCENT)
+    s.mark(x + 340, y + 100, "Weekly and monthly trend; points whose weekly weight is more than 30% above their 4-week average are flagged.")
+    y += 220
+    s.button(x, y, 328, "Export report ▾", True, 44)
+    s.mark(x + 340, y + 22, "Export the monthly report as PDF or raw data as CSV (UC-15, FR-28).")
+    s.notes_panel(930, 140, 370)
+    s.save("wf4-dashboard-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF5 iPhone (Hafiy)
+def wf5_iphone():
+    s = Svg(1320, 1000, "Wireframe 5: Collection Schedules (iPhone)", "UC-09 · Sustainability Officer · iPhone (390 × 844) · Owner: Hafiy")
+    x, y = s.phone(40, 110, "Schedules")
+    x += 16; y += 16
+    s.field(x, y, 150, "", "Active", True); s.button(x + 160, y, 168, "+ Add Schedule", True)
+    s.mark(x + 340, y + 17, "Add Schedule opens the form on its own screen.")
+    y += 50
+    rows = [("Library Level 1", "Paper", "Mon, Thu · 11:00", "ACTIVE", ACCENT), ("FCI Building Lobby", "Plastic", "Tue, Fri · 10:30", "ACTIVE", ACCENT),
+            ("Cafeteria", "General", "Mon–Sat · 14:00", "ACTIVE", ACCENT), ("Hostel Block A", "Metal", "Wed · 09:00", "INACTIVE", MUTED)]
+    for pt, wt, days, st, col in rows:
+        s.rect(x, y, 328, 76, PANEL, LINE, 8)
+        s.text(x + 14, y + 26, f"{pt} · {wt}", 14, 700)
+        s.text(x + 14, y + 50, days, 12, 400, MUTED)
+        w = 8 * len(st) + 16
+        s.pill(x + 314 - w, y + 51, st, col)
+        if st == "INACTIVE":
+            s.mark(x + 340, y + 38, "Schedules are deactivated, not deleted; existing tasks and records are kept (A2).")
+        y += 86
+
+    x, y = s.phone(490, 110, "Add schedule", bell=False)
+    x += 16; y += 30
+    s.field(x, y, 328, "Recycling point *", "Library Level 1", True)
+    y += 66
+    s.field(x, y, 328, "Waste type *", "Paper", True)
+    s.mark(x + 340, y + 17, "Only active points with an active bin of this waste type are allowed (E3).")
+    y += 62
+    s.text(x, y, "Days of the week *", 12, 600, MUTED)
+    for i, d in enumerate(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat")):
+        on = d in ("Mon", "Thu")
+        s.rect(x + i * 55, y + 12, 49, 34, ACCENT if on else PANEL, ACCENT if on else LINE, 17)
+        s.text(x + i * 55 + 24.5, y + 34, d, 12, 700 if on else 400, "#fff" if on else INK, "middle")
+    s.mark(x + 340, y + 29, "At least one day is required; with none picked the field is highlighted and nothing is saved (E1). Days are stored one row each (SCHEDULE_DAY).")
+    y += 84
+    s.field(x, y, 328, "Time slot *", "11:00", True)
+    y += 54
+    s.rect(x, y, 328, 56, "#fef2f2", HIGH, 4)
+    s.text(x + 14, y + 23, "A schedule for Library Level 1 · Paper", 12, 600, HIGH)
+    s.text(x + 14, y + 42, "on Mon 11:00 already exists.", 12, 400, HIGH)
+    s.mark(x + 340, y + 28, "Duplicate point, waste type, day and time is rejected with a message (E2).")
+    y += 80
+    s.button(x, y, 328, "Save", True, 44)
+    s.button(x, y + 54, 328, "Cancel", False, 40)
+    s.mark(x + 340, y + 22, "Save validates and stores the schedule as Active; tasks are then generated on the chosen days at 06:00 (FR-20). Edits only affect tasks not yet generated (A1).")
+    s.notes_panel(930, 140, 370)
+    s.save("wf5-schedules-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF6 iPhone (Hafiy)
+def wf6_iphone():
+    s = Svg(1320, 1000, "Wireframe 6: Task Assignment (iPhone)", "UC-10 · Sustainability Officer · iPhone (390 × 844) · Owner: Hafiy")
+    x, y = s.phone(40, 110, "Task assignment")
+    x += 16; y += 16
+    s.field(x, y, 328, "", "Wed 13/01/2027", True)
+    s.mark(x + 340, y + 17, "Officer picks the date; the list shows tasks for that day.")
+    y += 50
+    s.text(x, y + 8, "Unassigned tasks (4)", 14, 700)
+    y += 22
+    tasks = [(True, "T-311 · FCI Building Lobby", "All · 10:30 · Report #1042", "HIGH", HIGH), (True, "T-312 · Library Level 1", "Paper · 11:00 · Schedule", "MEDIUM", MED),
+             (False, "T-313 · Cafeteria", "General · 14:00 · Schedule", "MEDIUM", MED), (False, "T-314 · FOM Building", "Plastic · 15:30 · Schedule", "LOW", MUTED)]
+    for i, (on, name, sub, pr, col) in enumerate(tasks):
+        s.rect(x, y, 328, 66, "#ecfdf5" if on else PANEL, ACCENT if on else LINE, 8)
+        s.check(x + 14, y + 30, "", on)
+        s.text(x + 40, y + 28, name, 13, 700); s.text(x + 40, y + 48, sub, 12, 400, MUTED)
+        w = 8 * len(pr) + 16
+        s.pill(x + 314 - w, y + 50, pr, col)
+        if i == 0:
+            s.mark(x + 340, y + 33, "Tasks come from schedules (FR-20) or from reports (UC-13). Several can be ticked and assigned at once.")
+        y += 74
+    y += 10
+    s.button(x, y, 328, "Choose worker (2 selected)", True, 44)
+
+    x, y = s.phone(490, 110, "Assign 2 tasks", bell=False)
+    x += 16; y += 16
+    s.text(x, y + 8, "Active workers", 14, 700)
+    y += 22
+    for i, (name, n) in enumerate((("Rahman", 3), ("Kumar", 2), ("Mei Ling", 1), ("Faizal", 0))):
+        s.rect(x, y, 328, 48, "#ecfdf5" if i == 2 else PANEL, ACCENT if i == 2 else LINE, 6)
+        s.radio(x + 14, y + 29, name, i == 2)
+        s.text(x + 314, y + 29, f"{n} task{'s' if n != 1 else ''} today", 12, 400, MUTED, "end")
+        y += 56
+    s.mark(x + 340, y - 140, "Only active workers are listed, with their task count for the day, so work can be balanced (E2).")
+    y += 6
+    s.button(x, y, 328, "Assign to Mei Ling", True, 44)
+    s.mark(x + 340, y + 22, "Assign sets the tasks to Assigned, logs the change and notifies the worker (FR-21, FR-29).")
+    y += 70
+    s.text(x, y, "Already assigned", 14, 700)
+    y += 14
+    for tid, pt, wk, st, col, locked in (("T-308", "Hostel Block A", "Rahman", "ASSIGNED", NOTE, False), ("T-309", "Library Level 2", "Kumar", "IN PROGRESS", MED, True)):
+        s.rect(x, y, 328, 62, PANEL, LINE, 8)
+        s.text(x + 14, y + 26, f"{tid} · {pt}", 13, 700); s.text(x + 14, y + 47, wk, 12, 400, MUTED)
+        if locked:
+            s.text(x + 314, y + 26, "🔒 Locked", 12, 600, MUTED, "end")
+        else:
+            s.button(x + 224, y + 14, 90, "Reassign", False, 30)
+        s.pill(x + 96, y + 48, st, col)
+        y += 70
+    s.mark(x + 340, y - 70, "Reassign is allowed only before the task starts; In Progress or Completed tasks are locked (A1, E1). Both workers are notified.")
+    s.notes_panel(930, 140, 370)
+    s.save("wf6-task-assignment-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF7 laptop (Aidan)
+def wf7_laptop():
+    s = Svg(1500, 820, "Wireframe 7: My Reports and Report Detail (Laptop)", "UC-08, OPT-01 · Student/Staff · laptop browser · Owner: Aidan")
+    x, y = s.browser(30, 100, 1060, 690, "My Reports", STUDENT_NAV, "Dev (Student)")
+    x += 24; y += 30
+    s.text(x, y + 10, "My reports", 18, 700)
+    s.button(x + 400, y - 8, 190, "+ Report a Problem", True)
+    s.mark(x + 602, y + 9, "Opens the report form (Wireframe 1, UC-07).")
+    y += 40
+    s.rect(x, y, 590, 56, "#ecfdf5", ACCENT, 8)
+    s.text(x + 16, y + 25, "⭐ 30 reward points", 15, 700, ACCENT)
+    s.text(x + 16, y + 44, "Rank #4 on campus · View leaderboard ›", 12, 400, MUTED)
+    s.mark(x + 602, y + 28, "OPT-01: the reporter's total points and rank, linking to the Leaderboard (Wireframe 8).")
+    y += 72
+    s.field(x, y, 170, "", "All statuses", True)
+    s.mark(x + 182, y + 17, "Filter by status: open (Submitted, Under Review, Assigned) or closed (Resolved, Rejected, Duplicate).")
+    y += 48
+    cols = [("ID", 76), ("Point", 160), ("Category", 110), ("Status", 140), ("Points", 104)]
+    s.table(x, y, cols, [
+        ["#R-1042", "FCI Building Lobby", "Overflow", ("pill", "SUBMITTED", NOTE), "–"],
+        ["#R-1031", "Library Level 1", "Full bin", ("pill", "ASSIGNED", MED), "–"],
+        ["#R-1019", "Cafeteria", "Contamination", ("pill", "RESOLVED", ACCENT), "+10"],
+        ["#R-1007", "FOM Building", "Full bin", ("pill", "DUPLICATE", MUTED), "–"],
+    ], row_h=40, highlight=1)
+    s.mark(x + 602, y + 80, "Own reports only, newest first, each with its current status (FR-15). Clicking a row opens its detail on the right.")
+    s.mark(x + 602, y + 140, "Resolved reports show the points earned. Rejected and duplicate reports earn none.")
+    px, py = x + 640, y - 160
+    s.rect(px, py, 370, 560, PANEL, ACCENT, 8, 2)
+    s.text(px + 18, py + 30, "Report #R-1031", 15, 700); s.pill(px + 250, py + 30, "ASSIGNED", MED)
+    s.text(px + 18, py + 54, "Library Level 1 · Bin B-021 Paper · Full bin", 12, 400, MUTED)
+    s.rect(px + 18, py + 70, 334, 110, FILL, LINE, 6); s.text(px + 185, py + 130, "[ photo ]", 13, 400, MUTED, "middle")
+    s.text(px + 18, py + 204, "“Paper bin is full and bags are left on the floor.”", 12)
+    s.text(px + 18, py + 240, "Status history", 14, 700)
+    s.mark(px + 382, py + 236, "Every status change with its time and who made it, newest at the bottom (FR-14, NFR-09).")
+    hist = [("Submitted", "07/01 09:15", "You", True), ("Under Review", "07/01 10:02", "Officer Siti", True),
+            ("Assigned", "07/01 10:20", "Officer Siti · task T-298", True), ("Resolved", "", "Waiting for collection", False)]
+    hy = py + 262
+    for i, (st, t, who, done) in enumerate(hist):
+        cy = hy + i * 56
+        if i < len(hist) - 1:
+            s.line(px + 27, cy + 10, px + 27, cy + 56, ACCENT if hist[i + 1][3] else LINE, 2)
+        s.circle(px + 27, cy + 6, 7, ACCENT if done else PANEL, ACCENT if done else LINE)
+        s.text(px + 46, cy + 11, st, 13, 700, INK if done else MUTED)
+        if t:
+            s.text(px + 352, cy + 11, t, 12, 400, MUTED, "end")
+        s.text(px + 46, cy + 30, who, 12, 400, MUTED)
+    s.mark(px + 382, hy + 174, "Next step shown greyed out. When the collection task is completed, the report becomes Resolved automatically (FR-25) and the reporter is notified.")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf7-my-reports-laptop.svg")
+
+
+# ---------------------------------------------------------------- WF8 laptop (Aidan)
+def wf8_laptop():
+    s = Svg(1500, 820, "Wireframe 8: Leaderboard (Laptop)", "OPT-01 · Student/Staff · laptop browser · Owner: Aidan")
+    x, y = s.browser(30, 100, 1060, 690, "Leaderboard", STUDENT_NAV, "Dev (Student)")
+    x += 24; y += 30
+    s.text(x, y + 10, "Recycling leaderboard", 18, 700)
+    s.rect(x + 360, y - 8, 250, 34, FILL, LINE, 17); s.rect(x + 362, y - 6, 124, 30, PANEL, LINE, 15)
+    s.text(x + 424, y + 14, "This month", 12, 700, INK, "middle"); s.text(x + 548, y + 14, "All time", 12, 400, MUTED, "middle")
+    s.mark(x + 622, y + 9, "Switch between points earned this month and all-time totals.")
+    y += 40
+    s.text(x, y, "10 points for every report that is resolved.", 13, 400, MUTED)
+    s.mark(x + 290, y - 4, "The rule is shown on the page. Only resolved reports earn points, not rejected or duplicate ones (OPT-01).")
+    y += 20
+    cols = [("Rank", 70), ("Name", 250), ("Reports resolved", 160), ("Points", 130)]
+    s.table(x, y, cols, [
+        ["1", "Nur Aisyah", "8", "80 pts"], ["2", "Jason Lim", "6", "60 pts"], ["3", "Farhan", "4", "40 pts"],
+        ["4", "You (Dev)", "3", "30 pts"], ["5", "Priya", "2", "20 pts"], ["6", "Hakim", "1", "10 pts"],
+    ], row_h=42, highlight=3)
+    for i, col in enumerate(("#f59e0b", "#9ca3af", "#b45309")):
+        s.circle(x + 54, y + 42 * (i + 1) + 21, 6, col)
+    s.mark(x + 622, y + 64, "Ranked by total points, worked out by summing REWARD_TRANSACTION (no stored total to go out of sync).")
+    s.mark(x + 622, y + 190, "The signed-in user's row is highlighted so they can see their own rank.")
+    y += 42 * 7 + 24
+    s.text(x, y, "Showing top 20 · names only, no student IDs", 12, 400, MUTED)
+    s.mark(x + 290, y - 4, "Only display names are shown, so no student ID or email is exposed to other users.")
+    cx, cy = x + 660, y - 362
+    s.rect(cx, cy, 350, 200, "#ecfdf5", ACCENT, 8)
+    s.text(cx + 20, cy + 34, "Your position", 14, 700)
+    s.text(cx + 20, cy + 84, "#4", 40, 700, ACCENT); s.text(cx + 110, cy + 84, "30 points", 18, 700)
+    s.text(cx + 20, cy + 120, "1 more resolved report to reach #3.", 12, 400, MUTED)
+    s.button(cx + 20, cy + 144, 310, "+ Report a Problem", True)
+    s.notes_panel(1120, 130, 350)
+    s.save("wf8-leaderboard-laptop.svg")
 
 os.makedirs(OUT, exist_ok=True)
-for fn in (wf1, wf2, wf3, wf4, wf5, wf6):
+for fn in (wf1_laptop, wf1_iphone, wf2_laptop, wf2_iphone, wf3_laptop, wf3_iphone, wf4_laptop, wf4_iphone,
+           wf5_laptop, wf5_iphone, wf6_laptop, wf6_iphone, wf7_laptop, wf7_iphone, wf8_laptop, wf8_iphone):
     fn()
 print("written:", sorted(os.listdir(OUT)))

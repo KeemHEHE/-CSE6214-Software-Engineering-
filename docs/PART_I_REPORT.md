@@ -51,6 +51,7 @@
 | 0.6 | 09/12/2026 | Hafiy | Full use case descriptions for UC-09 and UC-11 in the same format as the others. Gantt chart and risk register updated for Week 5 (new risks R7, R8). Database changed from MySQL to SQLite to match the project code. Wireframes redrawn as annotated SVG images, plus two new ones for Schedules (UC-09) and Task Assignment (UC-10). Week 3 and Week 5 AI tracker entries for Hafiy. |
 | 0.7 | 16/12/2026 | Adam | Cover page completed (group G03, Wong Tian Yang as Member 2) and draft note removed. Placeholder names "Member 2" and "Member 3" replaced with Tian Yang and Aidan in the scope, work breakdown, architecture ownership and screen tables. Adam's AI tracker entries for Weeks 2, 3 and 6 added; tracker entries labelled by member. |
 | 0.8 | 16/12/2026 | Adam | Gantt chart updated to Week 6: done, in-progress and late tasks marked, task dependencies added, new tasks for the remaining use case descriptions and for redrawing diagrams as images, MS3 and MS5 milestones shown. Progress note rewritten for Week 6. |
+| 0.9 | 19/12/2026 | Hafiy | Wireframes 7 (My Reports and Report Detail) and 8 (Leaderboard) added. Every wireframe now drawn in a laptop and an iPhone version. Hafiy's Week 3 and Week 5 tracker entries completed. |
 
 ---
 
@@ -704,31 +705,87 @@ flowchart LR
     S1 & W1 & O1 --> PR[Profile]
 ```
 
-The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design.
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
-**Wireframe 1: Report a Problem (UC-07, Student/Staff, mobile)**
+**Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
-![Wireframe 1: Report a Problem](wireframes/wf1-report-a-problem.svg)
+*Laptop:*
 
-**Wireframe 2: Reports Queue and Review (UC-13, Officer, desktop)**
+![Wireframe 1: Report a Problem, laptop](wireframes/wf1-report-a-problem-laptop.svg)
 
-![Wireframe 2: Reports Queue and Review](wireframes/wf2-reports-queue.svg)
+*iPhone:*
 
-**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker, mobile)**
+![Wireframe 1: Report a Problem, iPhone](wireframes/wf1-report-a-problem-iphone.svg)
 
-![Wireframe 3: Today's Tasks and Record Collection](wireframes/wf3-todays-tasks.svg)
+**Wireframe 2: Reports Queue and Review (UC-13, Officer)**
 
-**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer/Admin, desktop)**
+*Laptop:*
 
-![Wireframe 4: Performance Dashboard](wireframes/wf4-dashboard.svg)
+![Wireframe 2: Reports Queue and Review, laptop](wireframes/wf2-reports-queue-laptop.svg)
 
-**Wireframe 5: Collection Schedules (UC-09, Officer, desktop)**
+*iPhone:*
 
-![Wireframe 5: Collection Schedules](wireframes/wf5-schedules.svg)
+![Wireframe 2: Reports Queue and Review, iPhone](wireframes/wf2-reports-queue-iphone.svg)
 
-**Wireframe 6: Task Assignment (UC-10, Officer, desktop)**
+**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker)**
 
-![Wireframe 6: Task Assignment](wireframes/wf6-task-assignment.svg)
+*Laptop:*
+
+![Wireframe 3: Today's Tasks and Record Collection, laptop](wireframes/wf3-todays-tasks-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 3: Today's Tasks and Record Collection, iPhone](wireframes/wf3-todays-tasks-iphone.svg)
+
+**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer/Admin)**
+
+*Laptop:*
+
+![Wireframe 4: Performance Dashboard, laptop](wireframes/wf4-dashboard-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 4: Performance Dashboard, iPhone](wireframes/wf4-dashboard-iphone.svg)
+
+**Wireframe 5: Collection Schedules (UC-09, Officer)**
+
+*Laptop:*
+
+![Wireframe 5: Collection Schedules, laptop](wireframes/wf5-schedules-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 5: Collection Schedules, iPhone](wireframes/wf5-schedules-iphone.svg)
+
+**Wireframe 6: Task Assignment (UC-10, Officer)**
+
+*Laptop:*
+
+![Wireframe 6: Task Assignment, laptop](wireframes/wf6-task-assignment-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 6: Task Assignment, iPhone](wireframes/wf6-task-assignment-iphone.svg)
+
+**Wireframe 7: My Reports and Report Detail (UC-08, OPT-01, Student/Staff)**
+
+*Laptop:*
+
+![Wireframe 7: My Reports and Report Detail, laptop](wireframes/wf7-my-reports-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 7: My Reports and Report Detail, iPhone](wireframes/wf7-my-reports-iphone.svg)
+
+**Wireframe 8: Leaderboard (OPT-01, Student/Staff)**
+
+*Laptop:*
+
+![Wireframe 8: Leaderboard, laptop](wireframes/wf8-leaderboard-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 8: Leaderboard, iPhone](wireframes/wf8-leaderboard-iphone.svg)
 
 | Screen | Use cases | Owner |
 |---|---|---|
@@ -744,7 +801,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | Leaderboard, points on My Reports (OPT-01) | UC-08 | Aidan |
 | Suggested order on Today's Tasks (OPT-04) | UC-11 | Hafiy |
 
-> The wireframe source files are in `docs/wireframes/` as SVG. They can be dragged into Figma, where every box and label becomes an editable layer, and are regenerated with `python docs/wireframes/generate.py docs/wireframes`.
+> The wireframe source files are in `docs/wireframes/` as SVG, one `-laptop` and one `-iphone` file per screen. They can be dragged into Figma, where every box and label becomes an editable layer, and are regenerated with `python docs/wireframes/generate.py docs/wireframes`.
 
 ---
 
@@ -932,17 +989,17 @@ Tick all that apply and add comments below.
 > It connected the local repository to GitHub and ran the pull and push commands for me, explaining each step. It created my feature branch and opened a merge request so another member could review my changes before they go into `main`.
 
 **4. What did you think of the output?**
-> \<To fill in: what was useful, what was confusing, anything that went wrong.\>
+> it really helpful i dont neeed to type one by one for it to pull and commit usning the command promt.
 
 **5. What did you do with the output?**
-> \<To fill in: e.g. which Git commands you now run yourself, and how the group uses merge requests.\>
+> I now work only on my own branch (`hafiy/M4-Collection-Scheduling-and-Assignment`), pull the latest `main` before I start, and push my changes to that branch. My Part I work went into `main` through a pull request (PR #5) instead of being pushed to `main` directly.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
 
-- [ ] I feel like I learned more deeply by using AI
-- [ ] I want to get better at prompting
-- [ ] I had to do a lot of my own thinking
+- [x] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
 - [ ] I'm not sure how to tell when the AI tool is wrong
 - [ ] I relied too much on the AI
 
@@ -968,17 +1025,17 @@ Tick all that apply and add comments below.
 > (b) A checklist showing my 1.6 schedule, M4 FRs, UC-10 and UC-12, navigation flow and wireframes were done, and listing what was left: commit my work, match the use case table format, update the Gantt chart and risks, fix the MySQL/SQLite mismatch, redraw the wireframes and write my own tracker entries.<br>
 
 **4. What did you think of the output?**
-> \<To fill in: what was useful, what was wrong or too generic, what you changed.\>
+> it was really helpful i was confius as to why i cant run the project becouse i have install all the software, i ask ai its say that i need an older version of the software becouse im on a windows 11 system. it was really easy and nice knowing that it help me fix it without any headache.<br>
 
 **5. What did you do with the output?**
-> \<To fill in: what you kept, checked with the group (e.g. the SQLite change with Adam, the survey status with Member 3) or rewrote.\>
+> I installed the Build Tools so the shared package version stays the same, and used the checklist as my to-do list: I matched UC-09 and UC-11 to the group's table format, updated the Gantt chart and risks, changed MySQL to SQLite to match the code, redrew the wireframes and added my tracker entries. I committed the work and merged it into `main` through PR #5.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
 
 - [ ] I feel like I learned more deeply by using AI
-- [ ] I want to get better at prompting
-- [ ] I had to do a lot of my own thinking
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
 - [ ] I'm not sure how to tell when the AI tool is wrong
 - [ ] I relied too much on the AI
 
