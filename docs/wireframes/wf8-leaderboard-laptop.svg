@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
+<rect x="0" y="0" width="1500" height="820" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 8: Leaderboard (Laptop)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">OPT-01 · Student/Staff · laptop browser · Owner: Aidan</text>
+<rect x="30" y="100" width="1060" height="690" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="30" y="100" width="1060" height="30" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="48" cy="115" r="5" fill="#f87171" stroke="none"/>
+<circle cx="64" cy="115" r="5" fill="#fbbf24" stroke="none"/>
+<circle cx="80" cy="115" r="5" fill="#34d399" stroke="none"/>
+<rect x="110" y="107" width="360" height="16" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="120" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">ecobin.mmu.edu.my</text>
+<rect x="30" y="130" width="1060" height="48" rx="0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="50" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#15803d" text-anchor="start">♻ EcoBin MMU</text>
+<text x="200" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">My Reports</text>
+<text x="310" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Report a Problem</text>
+<text x="468" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Recycling Points</text>
+<text x="626" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Map</text>
+<text x="680" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Leaderboard</text>
+<line x1="680" y1="176" x2="762.5" y2="176" stroke="#15803d" stroke-width="3"/>
+<text x="1070" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">🔔  Dev (Student) ▾</text>
+<text x="54" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Recycling leaderboard</text>
+<rect x="414" y="200" width="250" height="34" rx="17" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<rect x="416" y="202" width="124" height="30" rx="15" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="478" y="222" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">This month</text>
+<text x="602" y="222" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="middle">All time</text>
+<circle cx="676" cy="217" r="11" fill="#2563eb" stroke="none"/>
+<text x="676" y="221" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="54" y="248" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">10 points for every report that is resolved.</text>
+<circle cx="344" cy="244" r="11" fill="#2563eb" stroke="none"/>
+<text x="344" y="248" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="54" y="268" width="610" height="294" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="54" y="268" width="610" height="42" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Rank</text>
+<text x="134" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Name</text>
+<text x="384" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Reports resolved</text>
+<text x="544" y="291" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Points</text>
+<line x1="54" y1="310" x2="664" y2="310" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">1</text>
+<text x="134" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Nur Aisyah</text>
+<text x="384" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">8</text>
+<text x="544" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">80 pts</text>
+<line x1="54" y1="352" x2="664" y2="352" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">2</text>
+<text x="134" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Jason Lim</text>
+<text x="384" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">6</text>
+<text x="544" y="375" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">60 pts</text>
+<line x1="54" y1="394" x2="664" y2="394" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="417" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">3</text>
+<text x="134" y="417" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Farhan</text>
+<text x="384" y="417" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">4</text>
+<text x="544" y="417" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">40 pts</text>
+<rect x="55" y="436" width="608" height="42" rx="0" fill="#ecfdf5" stroke="none" stroke-width="1"/>
+<line x1="54" y1="436" x2="664" y2="436" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="459" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">4</text>
+<text x="134" y="459" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">You (Dev)</text>
+<text x="384" y="459" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">3</text>
+<text x="544" y="459" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">30 pts</text>
+<line x1="54" y1="478" x2="664" y2="478" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="501" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">5</text>
+<text x="134" y="501" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Priya</text>
+<text x="384" y="501" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">2</text>
+<text x="544" y="501" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">20 pts</text>
+<line x1="54" y1="520" x2="664" y2="520" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="543" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">6</text>
+<text x="134" y="543" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Hakim</text>
+<text x="384" y="543" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">1</text>
+<text x="544" y="543" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">10 pts</text>
+<circle cx="108" cy="331" r="6" fill="#f59e0b" stroke="none"/>
+<circle cx="108" cy="373" r="6" fill="#9ca3af" stroke="none"/>
+<circle cx="108" cy="415" r="6" fill="#b45309" stroke="none"/>
+<circle cx="676" cy="332" r="11" fill="#2563eb" stroke="none"/>
+<text x="676" y="336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<circle cx="676" cy="458" r="11" fill="#2563eb" stroke="none"/>
+<text x="676" y="462" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="54" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Showing top 20 · names only, no student IDs</text>
+<circle cx="344" cy="582" r="11" fill="#2563eb" stroke="none"/>
+<text x="344" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="714" y="224" width="350" height="200" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1"/>
+<text x="734" y="258" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Your position</text>
+<text x="734" y="308" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" fill="#15803d" text-anchor="start">#4</text>
+<text x="824" y="308" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">30 points</text>
+<text x="734" y="344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">1 more resolved report to reach #3.</text>
+<rect x="734" y="368" width="310" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="889.0" y="390.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">+ Report a Problem</text>
+<text x="1120" y="130" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="1131" cy="156" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1152" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Switch between points earned this month and</text>
+<text x="1152" y="178" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">all-time totals.</text>
+<circle cx="1131" cy="206" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1152" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The rule is shown on the page. Only resolved</text>
+<text x="1152" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">reports earn points, not rejected or duplicate</text>
+<text x="1152" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">ones (OPT-01).</text>
+<circle cx="1131" cy="274" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1152" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Ranked by total points, worked out by summing</text>
+<text x="1152" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">REWARD_TRANSACTION (no stored total to go out of</text>
+<text x="1152" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">sync).</text>
+<circle cx="1131" cy="342" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1152" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The signed-in user's row is highlighted so they</text>
+<text x="1152" y="364" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">can see their own rank.</text>
+<circle cx="1131" cy="392" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1152" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only display names are shown, so no student ID</text>
+<text x="1152" y="414" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">or email is exposed to other users.</text>
+</svg>

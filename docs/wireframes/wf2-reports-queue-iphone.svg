@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1000" viewBox="0 0 1320 1000">
+<rect x="0" y="0" width="1320" height="1000" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 2: Reports Queue and Review (iPhone)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-13 · Sustainability Officer · iPhone (390 × 844) · Owner: Aidan</text>
+<rect x="30" y="100" width="410" height="864" rx="58" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+<rect x="40" y="110" width="390" height="844" rx="48" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="173.0" y="121" width="124" height="36" rx="18" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="90" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">9:41</text>
+<rect x="338" y="140" width="4" height="6" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="344" y="137" width="4" height="9" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="350" y="134" width="4" height="12" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="356" y="131" width="4" height="15" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="370" y="132" width="26" height="13" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+<rect x="372" y="134" width="19" height="9" rx="2" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="40" y="164" width="390" height="52" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1"/>
+<line x1="40" y1="216" x2="430" y2="216" stroke="#9ca3af" stroke-width="1"/>
+<rect x="62" y="182" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="188" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="194" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="94" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Reports</text>
+<text x="384" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">🔔</text>
+<circle cx="402" cy="182" r="8" fill="#dc2626" stroke="none"/>
+<text x="402" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="168.0" y="940" width="134" height="5" rx="3" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="71" y="232" width="100" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="81" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Open</text>
+<text x="155" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<rect x="179" y="232" width="112" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="189" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">All points</text>
+<text x="275" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<rect x="299" y="232" width="100" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="309" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Priority</text>
+<text x="383" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<circle cx="411" cy="249" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="253" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="71" y="282" width="328" height="92" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="85" y="308" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">#1042 · FCI Building Lobby</text>
+<text x="85" y="330" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Overflow · 10:12 today</text>
+<rect x="85" y="344" width="48" height="20" rx="10" fill="#dc262622" stroke="#dc2626" stroke-width="1"/>
+<text x="109.0" y="359" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">HIGH</text>
+<rect x="141" y="344" width="88" height="20" rx="10" fill="#2563eb22" stroke="#2563eb" stroke-width="1"/>
+<text x="185.0" y="359" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">SUBMITTED</text>
+<text x="385" y="334" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end">›</text>
+<rect x="71" y="384" width="328" height="92" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="410" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">#1041 · Library Level 1</text>
+<text x="85" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Full bin · 09:40 today</text>
+<rect x="85" y="446" width="64" height="20" rx="10" fill="#d9770622" stroke="#d97706" stroke-width="1"/>
+<text x="117.0" y="461" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">MEDIUM</text>
+<rect x="157" y="446" width="112" height="20" rx="10" fill="#d9770622" stroke="#d97706" stroke-width="1"/>
+<text x="213.0" y="461" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">UNDER REVIEW</text>
+<text x="385" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end">›</text>
+<rect x="71" y="486" width="328" height="92" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="512" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">#1037 · Cafeteria</text>
+<text x="85" y="534" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Contamination · yesterday</text>
+<rect x="85" y="548" width="40" height="20" rx="10" fill="#6b728022" stroke="#6b7280" stroke-width="1"/>
+<text x="105.0" y="563" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">LOW</text>
+<rect x="133" y="548" width="88" height="20" rx="10" fill="#2563eb22" stroke="#2563eb" stroke-width="1"/>
+<text x="177.0" y="563" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">SUBMITTED</text>
+<text x="385" y="538" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#6b7280" text-anchor="end">›</text>
+<text x="235" y="602" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="middle">Tap a report to review it</text>
+<rect x="480" y="100" width="410" height="864" rx="58" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+<rect x="490" y="110" width="390" height="844" rx="48" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="623.0" y="121" width="124" height="36" rx="18" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="540" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">9:41</text>
+<rect x="788" y="140" width="4" height="6" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="794" y="137" width="4" height="9" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="800" y="134" width="4" height="12" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="806" y="131" width="4" height="15" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="820" y="132" width="26" height="13" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+<rect x="822" y="134" width="19" height="9" rx="2" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="490" y="164" width="390" height="52" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1"/>
+<line x1="490" y1="216" x2="880" y2="216" stroke="#9ca3af" stroke-width="1"/>
+<rect x="512" y="182" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="512" y="188" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="512" y="194" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="544" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Report #1042</text>
+<rect x="618.0" y="940" width="134" height="5" rx="3" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="521" y="232" width="48" height="20" rx="10" fill="#dc262622" stroke="#dc2626" stroke-width="1"/>
+<text x="545.0" y="247" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">HIGH</text>
+<rect x="577" y="232" width="88" height="20" rx="10" fill="#2563eb22" stroke="#2563eb" stroke-width="1"/>
+<text x="621.0" y="247" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">SUBMITTED</text>
+<text x="521" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">FCI Building Lobby · Bin B-014 Plastic</text>
+<text x="521" y="298" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Reporter: Ali (student) · 10:12 today</text>
+<rect x="521" y="314" width="328" height="120" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="685" y="378" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">[ photo ]</text>
+<text x="521" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">“Bags piled next to the bin, overflowing</text>
+<text x="521" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="start">onto the floor.”</text>
+<text x="521" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Priority</text>
+<rect x="521" y="500" width="328" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="531" y="522.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">High</text>
+<text x="833" y="522.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<circle cx="861" cy="517" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="521" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="521" y="552" width="328" height="40" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="685.0" y="577.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Create collection task</text>
+<rect x="521" y="602" width="160" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="601.0" y="624.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Resolve</text>
+<rect x="689" y="602" width="160" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="769.0" y="624.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Reject</text>
+<rect x="521" y="646" width="328" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="685.0" y="668.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Mark duplicate of #___</text>
+<circle cx="861" cy="636" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="640" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="521" y="706" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Status history</text>
+<text x="521" y="728" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Submitted 10:12 → Under Review 10:20 (Siti)</text>
+<circle cx="861" cy="718" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="722" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="930" y="140" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="941" cy="166" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="962" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Filters by status, point and priority; the list is</text>
+<text x="962" y="188" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">sorted newest and highest priority first.</text>
+<circle cx="941" cy="216" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="962" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Officer sets priority (Low, Medium, High) while the</text>
+<text x="962" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">report is Under Review.</text>
+<circle cx="941" cy="266" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="962" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Create task (goes to Task Assignment, UC-10),</text>
+<text x="962" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">resolve with a note, close as duplicate, or reject</text>
+<text x="962" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">with a reason. Reports are never deleted (FR-17).</text>
+<circle cx="941" cy="334" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="962" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Every status change is shown with who made it and</text>
+<text x="962" y="356" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">when (NFR-09).</text>
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1000" viewBox="0 0 1320 1000">
+<rect x="0" y="0" width="1320" height="1000" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 5: Collection Schedules (iPhone)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-09 · Sustainability Officer · iPhone (390 × 844) · Owner: Hafiy</text>
+<rect x="30" y="100" width="410" height="864" rx="58" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+<rect x="40" y="110" width="390" height="844" rx="48" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="173.0" y="121" width="124" height="36" rx="18" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="90" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">9:41</text>
+<rect x="338" y="140" width="4" height="6" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="344" y="137" width="4" height="9" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="350" y="134" width="4" height="12" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="356" y="131" width="4" height="15" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="370" y="132" width="26" height="13" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+<rect x="372" y="134" width="19" height="9" rx="2" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="40" y="164" width="390" height="52" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1"/>
+<line x1="40" y1="216" x2="430" y2="216" stroke="#9ca3af" stroke-width="1"/>
+<rect x="62" y="182" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="188" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="194" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="94" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Schedules</text>
+<text x="384" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">🔔</text>
+<circle cx="402" cy="182" r="8" fill="#dc2626" stroke="none"/>
+<text x="402" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="168.0" y="940" width="134" height="5" rx="3" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="71" y="232" width="150" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="81" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Active</text>
+<text x="205" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<rect x="231" y="232" width="168" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="315.0" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">+ Add Schedule</text>
+<circle cx="411" cy="249" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="253" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="71" y="282" width="328" height="76" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="308" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Library Level 1 · Paper</text>
+<text x="85" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Mon, Thu · 11:00</text>
+<rect x="321" y="319" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="353.0" y="334" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="71" y="368" width="328" height="76" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="394" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">FCI Building Lobby · Plastic</text>
+<text x="85" y="418" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Tue, Fri · 10:30</text>
+<rect x="321" y="405" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="353.0" y="420" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="71" y="454" width="328" height="76" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="480" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Cafeteria · General</text>
+<text x="85" y="504" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Mon–Sat · 14:00</text>
+<rect x="321" y="491" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="353.0" y="506" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="71" y="540" width="328" height="76" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="566" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Hostel Block A · Metal</text>
+<text x="85" y="590" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Wed · 09:00</text>
+<rect x="305" y="577" width="80" height="20" rx="10" fill="#6b728022" stroke="#6b7280" stroke-width="1"/>
+<text x="345.0" y="592" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">INACTIVE</text>
+<circle cx="411" cy="578" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="582" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="480" y="100" width="410" height="864" rx="58" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+<rect x="490" y="110" width="390" height="844" rx="48" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="623.0" y="121" width="124" height="36" rx="18" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="540" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">9:41</text>
+<rect x="788" y="140" width="4" height="6" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="794" y="137" width="4" height="9" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="800" y="134" width="4" height="12" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="806" y="131" width="4" height="15" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="820" y="132" width="26" height="13" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+<rect x="822" y="134" width="19" height="9" rx="2" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="490" y="164" width="390" height="52" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1"/>
+<line x1="490" y1="216" x2="880" y2="216" stroke="#9ca3af" stroke-width="1"/>
+<rect x="512" y="182" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="512" y="188" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="512" y="194" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="544" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Add schedule</text>
+<rect x="618.0" y="940" width="134" height="5" rx="3" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="521" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Recycling point *</text>
+<rect x="521" y="246" width="328" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="531" y="268.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Library Level 1</text>
+<text x="833" y="268.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<text x="521" y="304" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Waste type *</text>
+<rect x="521" y="312" width="328" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="531" y="334.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Paper</text>
+<text x="833" y="334.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<circle cx="861" cy="329" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="521" y="374" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Days of the week *</text>
+<rect x="521" y="386" width="49" height="34" rx="17" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="545.5" y="408" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Mon</text>
+<rect x="576" y="386" width="49" height="34" rx="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="600.5" y="408" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Tue</text>
+<rect x="631" y="386" width="49" height="34" rx="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="655.5" y="408" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Wed</text>
+<rect x="686" y="386" width="49" height="34" rx="17" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="710.5" y="408" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Thu</text>
+<rect x="741" y="386" width="49" height="34" rx="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="765.5" y="408" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Fri</text>
+<rect x="796" y="386" width="49" height="34" rx="17" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="820.5" y="408" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Sat</text>
+<circle cx="861" cy="403" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="407" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="521" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Time slot *</text>
+<rect x="521" y="458" width="328" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="531" y="480.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">11:00</text>
+<text x="833" y="480.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<rect x="521" y="512" width="328" height="56" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="535" y="535" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#dc2626" text-anchor="start">A schedule for Library Level 1 · Paper</text>
+<text x="535" y="554" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#dc2626" text-anchor="start">on Mon 11:00 already exists.</text>
+<circle cx="861" cy="540" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="544" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="521" y="592" width="328" height="44" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="685.0" y="619.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save</text>
+<rect x="521" y="646" width="328" height="40" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="685.0" y="671.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Cancel</text>
+<circle cx="861" cy="614" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="930" y="140" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="941" cy="166" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="962" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Add Schedule opens the form on its own screen.</text>
+<circle cx="941" cy="198" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="202" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="962" y="202" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Schedules are deactivated, not deleted; existing</text>
+<text x="962" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">tasks and records are kept (A2).</text>
+<circle cx="941" cy="248" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="252" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="962" y="252" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only active points with an active bin of this waste</text>
+<text x="962" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">type are allowed (E3).</text>
+<circle cx="941" cy="298" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="962" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">At least one day is required; with none picked the</text>
+<text x="962" y="320" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">field is highlighted and nothing is saved (E1).</text>
+<text x="962" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Days are stored one row each (SCHEDULE_DAY).</text>
+<circle cx="941" cy="366" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="962" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Duplicate point, waste type, day and time is</text>
+<text x="962" y="388" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">rejected with a message (E2).</text>
+<circle cx="941" cy="416" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="420" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="962" y="420" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Save validates and stores the schedule as Active;</text>
+<text x="962" y="438" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">tasks are then generated on the chosen days at</text>
+<text x="962" y="456" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">06:00 (FR-20). Edits only affect tasks not yet</text>
+<text x="962" y="474" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">generated (A1).</text>
+</svg>

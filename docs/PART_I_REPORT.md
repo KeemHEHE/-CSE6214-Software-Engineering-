@@ -51,6 +51,8 @@
 | 0.6 | 09/12/2026 | Hafiy | Full use case descriptions for UC-09 and UC-11 in the same format as the others. Gantt chart and risk register updated for Week 5 (new risks R7, R8). Database changed from MySQL to SQLite to match the project code. Wireframes redrawn as annotated SVG images, plus two new ones for Schedules (UC-09) and Task Assignment (UC-10). Week 3 and Week 5 AI tracker entries for Hafiy. |
 | 0.7 | 16/12/2026 | Adam | Cover page completed (group G03, Wong Tian Yang as Member 2) and draft note removed. Placeholder names "Member 2" and "Member 3" replaced with Tian Yang and Aidan in the scope, work breakdown, architecture ownership and screen tables. Adam's AI tracker entries for Weeks 2, 3 and 6 added; tracker entries labelled by member. |
 | 0.8 | 16/12/2026 | Adam | Gantt chart updated to Week 6: done, in-progress and late tasks marked, task dependencies added, new tasks for the remaining use case descriptions and for redrawing diagrams as images, MS3 and MS5 milestones shown. Progress note rewritten for Week 6. |
+| 0.9 | 19/12/2026 | Hafiy | Wireframes 7 (My Reports and Report Detail) and 8 (Leaderboard) added. Every wireframe now drawn in a laptop and an iPhone version. Hafiy's Week 3 and Week 5 tracker entries completed. |
+| 0.10 | 19/12/2026 | Hafiy | Wireframes 9 to 13 added (Log In and Register, User Management, Campus Map, Points and Bins, Notifications), so every screen in the navigation flow has a wireframe. Wireframes bar marked done on the Gantt chart. Risk register updated to Week 6 (new risk R9). |
 
 ---
 
@@ -159,7 +161,7 @@ gantt
     Remaining use case descriptions      :crit, active, p5b, 2026-12-14, 2026-12-20
     ERD and data dictionary              :done,   p6, after p4, 14d
     Architecture                         :done,   p7, 2026-12-07, 7d
-    Wireframes                           :active, p8, 2026-12-07, 2026-12-20
+    Wireframes                           :done,   p8, 2026-12-07, 2026-12-19
     Traceability and review              :active, p9, 2026-12-14, 2026-12-20
     MS3 design complete                  :milestone, m3, 2026-12-20, 0d
     Diagrams redrawn as images           :active, p11, 2026-12-14, 2026-12-22
@@ -176,20 +178,21 @@ gantt
     Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 6 (16/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram with the principal use case descriptions, the ERD and the architecture are done, and the project skeleton for Part II was set up early in Week 3. Two items are behind: the student survey (planned for Weeks 2–3, missed the 13/12/2026 target in R7) and descriptions for the remaining use cases; both are now due by MS3 on 20/12/2026. Wireframes for the Campus Map and User Management screens, the traceability review and redrawing the diagrams as images run this week. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 6 (16/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram with the principal use case descriptions, the ERD and the architecture are done, and the project skeleton for Part II was set up early in Week 3. Two items are behind: the student survey (planned for Weeks 2–3, missed the 13/12/2026 target in R7) and descriptions for the remaining use cases; both are now due by MS3 on 20/12/2026. The traceability review and redrawing the diagrams as images run this week. All 13 wireframes, each in a laptop and an iPhone version, were finished on 19/12/2026. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
-| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 5) |
+| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 6) |
 |---|---|---|---|---|---|
 | R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active. |
-| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Open. Design drafts are already in the report, so Week 6 is mainly redrawing diagrams. |
+| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Open. Design is almost complete for MS3 (20/12/2026): ERD, architecture and all 13 wireframes are done. Week 7 is kept for review and PDF export. |
 | R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Open. Changes since MS2 are logged in the Revision History. |
-| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. |
-| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. |
-| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and already runs locally. |
-| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | New in Week 5. Survey is behind schedule. |
-| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | New in Week 5. Fixed on Hafiy's laptop. |
+| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. On 16/12/2026 two pull requests based on old copies of the report (PR #2, PR #4) were closed without merging so they did not undo newer work; members now pull `main` before starting. |
+| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11. |
+| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
+| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Late. The 13/12/2026 target was missed; new target 20/12/2026 (MS3). |
+| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | New in Week 6. |
 
 ---
 
@@ -704,31 +707,137 @@ flowchart LR
     S1 & W1 & O1 --> PR[Profile]
 ```
 
-The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design.
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 13 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, and notifications. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
-**Wireframe 1: Report a Problem (UC-07, Student/Staff, mobile)**
+**Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
-![Wireframe 1: Report a Problem](wireframes/wf1-report-a-problem.svg)
+*Laptop:*
 
-**Wireframe 2: Reports Queue and Review (UC-13, Officer, desktop)**
+![Wireframe 1: Report a Problem, laptop](wireframes/wf1-report-a-problem-laptop.svg)
 
-![Wireframe 2: Reports Queue and Review](wireframes/wf2-reports-queue.svg)
+*iPhone:*
 
-**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker, mobile)**
+![Wireframe 1: Report a Problem, iPhone](wireframes/wf1-report-a-problem-iphone.svg)
 
-![Wireframe 3: Today's Tasks and Record Collection](wireframes/wf3-todays-tasks.svg)
+**Wireframe 2: Reports Queue and Review (UC-13, Officer)**
 
-**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer/Admin, desktop)**
+*Laptop:*
 
-![Wireframe 4: Performance Dashboard](wireframes/wf4-dashboard.svg)
+![Wireframe 2: Reports Queue and Review, laptop](wireframes/wf2-reports-queue-laptop.svg)
 
-**Wireframe 5: Collection Schedules (UC-09, Officer, desktop)**
+*iPhone:*
 
-![Wireframe 5: Collection Schedules](wireframes/wf5-schedules.svg)
+![Wireframe 2: Reports Queue and Review, iPhone](wireframes/wf2-reports-queue-iphone.svg)
 
-**Wireframe 6: Task Assignment (UC-10, Officer, desktop)**
+**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker)**
 
-![Wireframe 6: Task Assignment](wireframes/wf6-task-assignment.svg)
+*Laptop:*
+
+![Wireframe 3: Today's Tasks and Record Collection, laptop](wireframes/wf3-todays-tasks-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 3: Today's Tasks and Record Collection, iPhone](wireframes/wf3-todays-tasks-iphone.svg)
+
+**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer/Admin)**
+
+*Laptop:*
+
+![Wireframe 4: Performance Dashboard, laptop](wireframes/wf4-dashboard-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 4: Performance Dashboard, iPhone](wireframes/wf4-dashboard-iphone.svg)
+
+**Wireframe 5: Collection Schedules (UC-09, Officer)**
+
+*Laptop:*
+
+![Wireframe 5: Collection Schedules, laptop](wireframes/wf5-schedules-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 5: Collection Schedules, iPhone](wireframes/wf5-schedules-iphone.svg)
+
+**Wireframe 6: Task Assignment (UC-10, Officer)**
+
+*Laptop:*
+
+![Wireframe 6: Task Assignment, laptop](wireframes/wf6-task-assignment-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 6: Task Assignment, iPhone](wireframes/wf6-task-assignment-iphone.svg)
+
+**Wireframe 7: My Reports and Report Detail (UC-08, OPT-01, Student/Staff)**
+
+*Laptop:*
+
+![Wireframe 7: My Reports and Report Detail, laptop](wireframes/wf7-my-reports-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 7: My Reports and Report Detail, iPhone](wireframes/wf7-my-reports-iphone.svg)
+
+**Wireframe 8: Leaderboard (OPT-01, Student/Staff)**
+
+*Laptop:*
+
+![Wireframe 8: Leaderboard, laptop](wireframes/wf8-leaderboard-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 8: Leaderboard, iPhone](wireframes/wf8-leaderboard-iphone.svg)
+
+**Wireframe 9: Log In, Register and Forgot Password (UC-01, UC-02, All users)**
+
+*Laptop:*
+
+![Wireframe 9: Log In, Register and Forgot Password, laptop](wireframes/wf9-login-register-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 9: Log In, Register and Forgot Password, iPhone](wireframes/wf9-login-register-iphone.svg)
+
+**Wireframe 10: User Management (UC-04, Administrator)**
+
+*Laptop:*
+
+![Wireframe 10: User Management, laptop](wireframes/wf10-user-management-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 10: User Management, iPhone](wireframes/wf10-user-management-iphone.svg)
+
+**Wireframe 11: Campus Map (OPT-02, All users)**
+
+*Laptop:*
+
+![Wireframe 11: Campus Map, laptop](wireframes/wf11-campus-map-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 11: Campus Map, iPhone](wireframes/wf11-campus-map-iphone.svg)
+
+**Wireframe 12: Recycling Points and Bins (UC-05, UC-06, Officer)**
+
+*Laptop:*
+
+![Wireframe 12: Recycling Points and Bins, laptop](wireframes/wf12-points-and-bins-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 12: Recycling Points and Bins, iPhone](wireframes/wf12-points-and-bins-iphone.svg)
+
+**Wireframe 13: Notifications (UC-16, All users)**
+
+*Laptop:*
+
+![Wireframe 13: Notifications, laptop](wireframes/wf13-notifications-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.svg)
 
 | Screen | Use cases | Owner |
 |---|---|---|
@@ -744,7 +853,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | Leaderboard, points on My Reports (OPT-01) | UC-08 | Aidan |
 | Suggested order on Today's Tasks (OPT-04) | UC-11 | Hafiy |
 
-> The wireframe source files are in `docs/wireframes/` as SVG. They can be dragged into Figma, where every box and label becomes an editable layer, and are regenerated with `python docs/wireframes/generate.py docs/wireframes`.
+> The wireframe source files are in `docs/wireframes/` as SVG, one `-laptop` and one `-iphone` file per screen. They can be dragged into Figma, where every box and label becomes an editable layer, and are regenerated with `python docs/wireframes/generate.py docs/wireframes`.
 
 ---
 
@@ -932,17 +1041,17 @@ Tick all that apply and add comments below.
 > It connected the local repository to GitHub and ran the pull and push commands for me, explaining each step. It created my feature branch and opened a merge request so another member could review my changes before they go into `main`.
 
 **4. What did you think of the output?**
-> \<To fill in: what was useful, what was confusing, anything that went wrong.\>
+> it really helpful i dont neeed to type one by one for it to pull and commit usning the command promt.
 
 **5. What did you do with the output?**
-> \<To fill in: e.g. which Git commands you now run yourself, and how the group uses merge requests.\>
+> I now work only on my own branch (`hafiy/M4-Collection-Scheduling-and-Assignment`), pull the latest `main` before I start, and push my changes to that branch. My Part I work went into `main` through a pull request (PR #5) instead of being pushed to `main` directly.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
 
-- [ ] I feel like I learned more deeply by using AI
-- [ ] I want to get better at prompting
-- [ ] I had to do a lot of my own thinking
+- [x] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
 - [ ] I'm not sure how to tell when the AI tool is wrong
 - [ ] I relied too much on the AI
 
@@ -968,17 +1077,17 @@ Tick all that apply and add comments below.
 > (b) A checklist showing my 1.6 schedule, M4 FRs, UC-10 and UC-12, navigation flow and wireframes were done, and listing what was left: commit my work, match the use case table format, update the Gantt chart and risks, fix the MySQL/SQLite mismatch, redraw the wireframes and write my own tracker entries.<br>
 
 **4. What did you think of the output?**
-> \<To fill in: what was useful, what was wrong or too generic, what you changed.\>
+> it was really helpful i was confius as to why i cant run the project becouse i have install all the software, i ask ai its say that i need an older version of the software becouse im on a windows 11 system. it was really easy and nice knowing that it help me fix it without any headache.<br>
 
 **5. What did you do with the output?**
-> \<To fill in: what you kept, checked with the group (e.g. the SQLite change with Adam, the survey status with Member 3) or rewrote.\>
+> I installed the Build Tools so the shared package version stays the same, and used the checklist as my to-do list: I matched UC-09 and UC-11 to the group's table format, updated the Gantt chart and risks, changed MySQL to SQLite to match the code, redrew the wireframes and added my tracker entries. I committed the work and merged it into `main` through PR #5.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
 
 - [ ] I feel like I learned more deeply by using AI
-- [ ] I want to get better at prompting
-- [ ] I had to do a lot of my own thinking
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
 - [ ] I'm not sure how to tell when the AI tool is wrong
 - [ ] I relied too much on the AI
 
