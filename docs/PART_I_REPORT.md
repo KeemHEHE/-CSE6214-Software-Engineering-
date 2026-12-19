@@ -52,6 +52,7 @@
 | 0.7 | 16/12/2026 | Adam | Cover page completed (group G03, Wong Tian Yang as Member 2) and draft note removed. Placeholder names "Member 2" and "Member 3" replaced with Tian Yang and Aidan in the scope, work breakdown, architecture ownership and screen tables. Adam's AI tracker entries for Weeks 2, 3 and 6 added; tracker entries labelled by member. |
 | 0.8 | 16/12/2026 | Adam | Gantt chart updated to Week 6: done, in-progress and late tasks marked, task dependencies added, new tasks for the remaining use case descriptions and for redrawing diagrams as images, MS3 and MS5 milestones shown. Progress note rewritten for Week 6. |
 | 0.9 | 19/12/2026 | Hafiy | Wireframes 7 (My Reports and Report Detail) and 8 (Leaderboard) added. Every wireframe now drawn in a laptop and an iPhone version. Hafiy's Week 3 and Week 5 tracker entries completed. |
+| 0.10 | 19/12/2026 | Hafiy | Wireframes 9 to 13 added (Log In and Register, User Management, Campus Map, Points and Bins, Notifications), so every screen in the navigation flow has a wireframe. Wireframes bar marked done on the Gantt chart. Risk register updated to Week 6 (new risk R9). |
 
 ---
 
@@ -160,7 +161,7 @@ gantt
     Remaining use case descriptions      :crit, active, p5b, 2026-12-14, 2026-12-20
     ERD and data dictionary              :done,   p6, after p4, 14d
     Architecture                         :done,   p7, 2026-12-07, 7d
-    Wireframes                           :active, p8, 2026-12-07, 2026-12-20
+    Wireframes                           :done,   p8, 2026-12-07, 2026-12-19
     Traceability and review              :active, p9, 2026-12-14, 2026-12-20
     MS3 design complete                  :milestone, m3, 2026-12-20, 0d
     Diagrams redrawn as images           :active, p11, 2026-12-14, 2026-12-22
@@ -177,20 +178,21 @@ gantt
     Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 6 (16/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram with the principal use case descriptions, the ERD and the architecture are done, and the project skeleton for Part II was set up early in Week 3. Two items are behind: the student survey (planned for Weeks 2–3, missed the 13/12/2026 target in R7) and descriptions for the remaining use cases; both are now due by MS3 on 20/12/2026. Wireframes for the Campus Map and User Management screens, the traceability review and redrawing the diagrams as images run this week. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 6 (16/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram with the principal use case descriptions, the ERD and the architecture are done, and the project skeleton for Part II was set up early in Week 3. Two items are behind: the student survey (planned for Weeks 2–3, missed the 13/12/2026 target in R7) and descriptions for the remaining use cases; both are now due by MS3 on 20/12/2026. The traceability review and redrawing the diagrams as images run this week. All 13 wireframes, each in a laptop and an iPhone version, were finished on 19/12/2026. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
-| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 5) |
+| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 6) |
 |---|---|---|---|---|---|
 | R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active. |
-| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Open. Design drafts are already in the report, so Week 6 is mainly redrawing diagrams. |
+| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Open. Design is almost complete for MS3 (20/12/2026): ERD, architecture and all 13 wireframes are done. Week 7 is kept for review and PDF export. |
 | R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Open. Changes since MS2 are logged in the Revision History. |
-| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. |
-| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. |
-| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and already runs locally. |
-| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | New in Week 5. Survey is behind schedule. |
-| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | New in Week 5. Fixed on Hafiy's laptop. |
+| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. On 16/12/2026 two pull requests based on old copies of the report (PR #2, PR #4) were closed without merging so they did not undo newer work; members now pull `main` before starting. |
+| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11. |
+| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
+| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Late. The 13/12/2026 target was missed; new target 20/12/2026 (MS3). |
+| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | New in Week 6. |
 
 ---
 
@@ -705,7 +707,7 @@ flowchart LR
     S1 & W1 & O1 --> PR[Profile]
 ```
 
-The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 13 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, and notifications. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
 **Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
@@ -786,6 +788,56 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 *iPhone:*
 
 ![Wireframe 8: Leaderboard, iPhone](wireframes/wf8-leaderboard-iphone.svg)
+
+**Wireframe 9: Log In, Register and Forgot Password (UC-01, UC-02, All users)**
+
+*Laptop:*
+
+![Wireframe 9: Log In, Register and Forgot Password, laptop](wireframes/wf9-login-register-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 9: Log In, Register and Forgot Password, iPhone](wireframes/wf9-login-register-iphone.svg)
+
+**Wireframe 10: User Management (UC-04, Administrator)**
+
+*Laptop:*
+
+![Wireframe 10: User Management, laptop](wireframes/wf10-user-management-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 10: User Management, iPhone](wireframes/wf10-user-management-iphone.svg)
+
+**Wireframe 11: Campus Map (OPT-02, All users)**
+
+*Laptop:*
+
+![Wireframe 11: Campus Map, laptop](wireframes/wf11-campus-map-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 11: Campus Map, iPhone](wireframes/wf11-campus-map-iphone.svg)
+
+**Wireframe 12: Recycling Points and Bins (UC-05, UC-06, Officer)**
+
+*Laptop:*
+
+![Wireframe 12: Recycling Points and Bins, laptop](wireframes/wf12-points-and-bins-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 12: Recycling Points and Bins, iPhone](wireframes/wf12-points-and-bins-iphone.svg)
+
+**Wireframe 13: Notifications (UC-16, All users)**
+
+*Laptop:*
+
+![Wireframe 13: Notifications, laptop](wireframes/wf13-notifications-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.svg)
 
 | Screen | Use cases | Owner |
 |---|---|---|

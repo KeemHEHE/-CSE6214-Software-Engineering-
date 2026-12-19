@@ -93,7 +93,7 @@ class Svg:
                 cx += w
 
     # --- frames ---
-    def phone(self, x, y, title, bell=True):
+    def phone(self, x, y, title, bell=True, menu=True):
         """iPhone 15-size frame (390 x 844 pt). Returns the content origin; callers add 16 for padding."""
         w, h = 390, 844
         self.rect(x - 10, y - 10, w + 20, h + 20, "#1f2937", "#111827", 58)
@@ -106,9 +106,10 @@ class Svg:
         self.rect(x + w - 58, y + 24, 19, 9, INK, "none", 2)
         self.rect(x, y + 54, w, 52, FILL, "none")
         self.line(x, y + 106, x + w, y + 106)
-        for k in range(3):                                                          # menu icon
-            self.rect(x + 22, y + 72 + k * 6, 18, 2, INK, "none", 1)
-        self.text(x + 54, y + 86, title, 16, 700)
+        if menu:
+            for k in range(3):                                                      # menu icon
+                self.rect(x + 22, y + 72 + k * 6, 18, 2, INK, "none", 1)
+        self.text(x + 54 if menu else x + 22, y + 86, title, 16, 700)
         if bell:
             self.text(x + w - 46, y + 86, "🔔", 15)
             self.circle(x + w - 28, y + 72, 8, HIGH)
@@ -116,7 +117,7 @@ class Svg:
         self.rect(x + w / 2 - 67, y + h - 14, 134, 5, INK, "none", 3)               # home indicator
         return x + 15, y + 106
 
-    def browser(self, x, y, w, h, active, nav=None, user="Siti (Officer)"):
+    def browser(self, x, y, w, h, active, nav=None, user="Siti (Officer)", guest=False):
         self.rect(x, y, w, h, PANEL, LINE, 8)
         self.rect(x, y, w, 30, "#e5e7eb", LINE, 8)
         for i, c in enumerate(("#f87171", "#fbbf24", "#34d399")):
@@ -125,6 +126,8 @@ class Svg:
         self.text(x + 90, y + 19, "ecobin.mmu.edu.my", 11, 400, MUTED)
         self.rect(x, y + 30, w, 48, FILL, LINE)
         self.text(x + 20, y + 60, "♻ EcoBin MMU", 16, 700, ACCENT)
+        if guest:
+            return x, y + 78
         nx = x + 170
         for item in (nav or OFFICER_NAV):
             weight, color = (700, INK) if item == active else (400, MUTED)
@@ -858,8 +861,495 @@ def wf8_laptop():
     s.notes_panel(1120, 130, 350)
     s.save("wf8-leaderboard-laptop.svg")
 
+# ================================================================ WF9 to WF13 (screens added 19/12/2026)
+def toggle(s, x, y, on=True):
+    s.rect(x, y, 44, 24, ACCENT if on else FILL, ACCENT if on else LINE, 12)
+    s.circle(x + 32 if on else x + 12, y + 12, 9, PANEL, "none" if on else LINE)
+
+
+def error_field(s, x, y, w, label, value, msg):
+    s.field(x, y, w, label, value)
+    s.rect(x, y, w, 34, "none", HIGH, 4, 2)
+    s.text(x, y + 50, msg, 11, 600, HIGH)
+
+
+def pin(s, x, y, color, label=None, selected=False):
+    if selected:
+        s.circle(x, y, 20, color + "33", color)
+    s.circle(x, y, 12, color)
+    s.circle(x, y, 4, PANEL)
+    if label:
+        s.text(x, y + 28, label, 11, 600, INK, "middle")
+
+
+def campus_map(s, x, y, w, h, scale=1.0, labels=True):
+    """Simple campus map: roads, buildings and coloured pins. Returns the selected pin centre."""
+    s.rect(x, y, w, h, "#eef2ee", LINE, 6)
+    s.line(x, y + h * 0.55, x + w, y + h * 0.55, "#d1d5db", 10 * scale)
+    s.line(x + w * 0.42, y, x + w * 0.42, y + h, "#d1d5db", 10 * scale)
+    blocks = [(0.06, 0.08, 0.26, 0.18, "FCI"), (0.52, 0.08, 0.3, 0.2, "Library"), (0.08, 0.66, 0.24, 0.2, "Cafeteria"),
+              (0.55, 0.66, 0.2, 0.22, "FOM"), (0.8, 0.36, 0.16, 0.14, "Hostel A")]
+    for bx, by, bw, bh, name in blocks:
+        s.rect(x + w * bx, y + h * by, w * bw, h * bh, "#e5e7eb", LINE, 4)
+        if labels:
+            s.text(x + w * (bx + bw / 2), y + h * by + 16, name, 11, 400, MUTED, "middle")
+    pins = [(0.19, 0.3, ACCENT, "FCI Lobby"), (0.67, 0.32, MED, "Library L1"), (0.2, 0.9, HIGH, "Cafeteria"),
+            (0.65, 0.92, ACCENT, "FOM"), (0.88, 0.54, MED, "Hostel A")]
+    for i, (px, py, col, name) in enumerate(pins):
+        pin(s, x + w * px, y + h * py - 14, col, name if labels else None, selected=(i == 1))
+    s.rect(x + w * 0.3 - 9, y + h * 0.45 - 9, 18, 18, INK, "none", 3)
+    if labels:
+        s.text(x + w * 0.3 + 14, y + h * 0.45 + 4, "Facilities office", 11, 600, INK)
+    return x + w * 0.67, y + h * 0.32 - 14
+
+
+def map_legend(s, x, y):
+    for i, (col, name) in enumerate(((ACCENT, "OK"), (MED, "Full"), (HIGH, "Overflowing / damaged"))):
+        s.circle(x + 6, y - 4, 6, col)
+        s.text(x + 18, y, name, 12, 400, MUTED)
+        x += 18 + 8 * len(name) + 18
+
+
+def collection_steps(s, x, y, w, current=1):
+    steps = ("Scheduled", "In Progress", "Collected")
+    gap = w / 2
+    for i, st in enumerate(steps):
+        cx = x + gap * i
+        if i < 2:
+            s.line(cx, y, cx + gap, y, ACCENT if i < current else LINE, 3)
+    for i, st in enumerate(steps):
+        cx = x + gap * i
+        done = i <= current
+        s.circle(cx, y, 8, ACCENT if done else PANEL, ACCENT if done else LINE)
+        s.text(cx, y + 24, st, 11, 700 if i == current else 400, INK if done else MUTED, "middle")
+
+
+# ---------------------------------------------------------------- WF9 Login and Register (Adam)
+def wf9_laptop():
+    s = Svg(1500, 820, "Wireframe 9: Log In, Register and Forgot Password (Laptop)", "UC-01, UC-02 · All users · laptop browser · Owner: Adam")
+    s.browser(30, 100, 1060, 690, "", guest=True)
+    cx, cy = 90, 220
+    s.rect(cx, cy, 400, 430, PANEL, LINE, 10)
+    s.text(cx + 30, cy + 46, "Log in", 22, 700)
+    s.text(cx + 30, cy + 70, "Use your MMU email and password.", 13, 400, MUTED)
+    s.rect(cx + 30, cy + 88, 340, 48, "#fef2f2", HIGH, 6)
+    s.text(cx + 44, cy + 108, "Wrong email or password. 2 tries left before", 12, 600, HIGH)
+    s.text(cx + 44, cy + 126, "the account is locked for 15 minutes.", 12, 400, HIGH)
+    s.mark(cx + 422, cy + 112, "After 5 failed attempts in a row the account is locked for 15 minutes; the message counts down the tries left (FR-04).")
+    s.field(cx + 30, cy + 180, 340, "MMU email", "ali@student.mmu.edu.my")
+    s.field(cx + 30, cy + 246, 340, "Password", "**********")
+    s.text(cx + 370, cy + 300, "Forgot password?", 12, 600, NOTE, "end")
+    s.mark(cx + 422, cy + 296, "Opens Forgot Password: the user enters their email and gets a reset link that is valid for 30 minutes (FR-05).")
+    s.button(cx + 30, cy + 320, 340, "Log in", True, 42)
+    s.mark(cx + 422, cy + 341, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks or Dashboard (FR-08). The session expires after 2 hours (NFR-02).")
+    s.text(cx + 200, cy + 400, "New here?  Create an account ›", 13, 600, ACCENT, "middle")
+    rx, ry = 570, 200
+    s.rect(rx, ry, 480, 560, PANEL, ACCENT, 10, 2)
+    s.text(rx + 30, ry + 46, "Create an account", 22, 700)
+    s.text(rx + 30, ry + 70, "For MMU students and staff.", 13, 400, MUTED)
+    s.field(rx + 30, ry + 116, 420, "Full name", "Nur Aisyah binti Ahmad")
+    error_field(s, rx + 30, ry + 182, 420, "MMU email", "aisyah@gmail.com", "Use your @mmu.edu.my or @student.mmu.edu.my email.")
+    s.mark(rx + 492, ry + 199, "Only MMU email domains are accepted; any other email is rejected with a message and nothing is saved (FR-01).")
+    s.field(rx + 30, ry + 268, 420, "Phone", "012-345 6789")
+    s.field(rx + 30, ry + 334, 200, "Password", "**********")
+    s.field(rx + 250, ry + 334, 200, "Confirm password", "**********")
+    s.button(rx + 30, ry + 396, 420, "Create account", True, 42)
+    s.rect(rx + 30, ry + 458, 420, 60, "#eff6ff", NOTE, 6)
+    s.text(rx + 46, ry + 482, "We emailed a verification link to your MMU address.", 12, 600, NOTE)
+    s.text(rx + 46, ry + 502, "Your account starts working once you open it.", 12, 400, NOTE)
+    s.mark(rx + 492, ry + 488, "The account stays inactive until the verification link is opened (FR-02). Workers and officers do not register here; the admin creates their accounts (Wireframe 10).")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf9-login-register-laptop.svg")
+
+
+def wf9_iphone():
+    s = Svg(1320, 1000, "Wireframe 9: Log In, Register and Forgot Password (iPhone)", "UC-01, UC-02 · All users · iPhone (390 × 844) · Owner: Adam")
+    x, y = s.phone(40, 110, "EcoBin MMU", bell=False, menu=False)
+    x += 16; y += 24
+    s.text(x, y + 20, "Log in", 22, 700)
+    s.text(x, y + 44, "Use your MMU email and password.", 13, 400, MUTED)
+    y += 64
+    s.rect(x, y, 328, 52, "#fef2f2", HIGH, 6)
+    s.text(x + 12, y + 21, "Wrong email or password. 2 tries left", 12, 600, HIGH)
+    s.text(x + 12, y + 40, "before a 15-minute lock.", 12, 400, HIGH)
+    s.mark(x + 340, y + 26, "After 5 failed attempts in a row the account is locked for 15 minutes; the message counts down the tries left (FR-04).")
+    y += 96
+    s.field(x, y, 328, "MMU email", "ali@student.mmu.edu.my")
+    y += 66
+    s.field(x, y, 328, "Password", "**********")
+    y += 56
+    s.text(x + 328, y, "Forgot password?", 12, 600, NOTE, "end")
+    s.mark(x + 340, y - 4, "Opens Forgot Password: the user enters their email and gets a reset link that is valid for 30 minutes (FR-05).")
+    y += 22
+    s.button(x, y, 328, "Log in", True, 44)
+    s.mark(x + 340, y + 22, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks or Dashboard (FR-08). The session expires after 2 hours (NFR-02).")
+    y += 78
+    s.text(x + 164, y, "New here?  Create an account ›", 13, 600, ACCENT, "middle")
+
+    x, y = s.phone(490, 110, "Create account", bell=False, menu=False)
+    x += 16; y += 24
+    s.text(x, y + 10, "For MMU students and staff.", 13, 400, MUTED)
+    y += 50
+    s.field(x, y, 328, "Full name", "Nur Aisyah binti Ahmad")
+    y += 66
+    error_field(s, x, y, 328, "MMU email", "aisyah@gmail.com", "Use your @mmu.edu.my or @student.mmu.edu.my email.")
+    s.mark(x + 340, y + 17, "Only MMU email domains are accepted; any other email is rejected with a message and nothing is saved (FR-01).")
+    y += 84
+    s.field(x, y, 328, "Phone", "012-345 6789")
+    y += 66
+    s.field(x, y, 328, "Password", "**********")
+    y += 66
+    s.field(x, y, 328, "Confirm password", "**********")
+    y += 56
+    s.button(x, y, 328, "Create account", True, 44)
+    y += 60
+    s.rect(x, y, 328, 60, "#eff6ff", NOTE, 6)
+    s.text(x + 12, y + 24, "We emailed a verification link to", 12, 600, NOTE)
+    s.text(x + 12, y + 44, "your MMU address.", 12, 400, NOTE)
+    s.mark(x + 340, y + 30, "The account stays inactive until the verification link is opened (FR-02). Workers and officers do not register here; the admin creates their accounts (Wireframe 10).")
+    s.notes_panel(930, 140, 370)
+    s.save("wf9-login-register-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF10 User Management (Adam)
+USERS = [("Siti Rahman", "siti@mmu.edu.my", "Officer", True), ("Ali Hassan", "ali@mmu.edu.my", "Worker", True),
+         ("Mei Ling", "meiling@mmu.edu.my", "Worker", True), ("Kumar Raj", "kumar@mmu.edu.my", "Worker", False),
+         ("Dev Patel", "dev@student.mmu.edu.my", "Student/Staff", True)]
+
+
+def wf10_laptop():
+    s = Svg(1500, 820, "Wireframe 10: User Management (Laptop)", "UC-04 · Administrator · laptop browser · Owner: Adam")
+    x, y = s.browser(30, 100, 1060, 690, "Users", OFFICER_NAV, "Admin")
+    s.mark(30 + 170 + sum(8 * len(i) + 30 for i in OFFICER_NAV[:-1]) + 60, 160, "Only the administrator sees the Users menu; every other role gets 'not allowed' on this page and its API (FR-08).")
+    x += 24; y += 30
+    s.text(x, y + 10, "User management", 18, 700)
+    s.field(x + 230, y - 8, 190, "", "Search name or email")
+    s.field(x + 430, y - 8, 130, "", "All roles", True)
+    s.field(x + 570, y - 8, 130, "", "All statuses", True)
+    s.mark(x + 722, y + 9, "Search by name or email, and filter by role and status.")
+    y += 44
+    cols = [("Name", 140), ("Email", 200), ("Role", 140), ("Status", 110), ("", 100)]
+    rows = []
+    for name, email, role, active in USERS:
+        rows.append([name, email, role + "  ▾", ("pill", "ACTIVE" if active else "INACTIVE", ACCENT if active else MUTED),
+                     ("btn", "Deactivate" if active else "Activate", False)])
+    s.table(x, y, cols, rows, row_h=42, highlight=1)
+    s.mark(x + 702, y + 84, "The admin can change any user's role from the list (FR-07). A role change takes effect at the user's next request, because the role is checked in the database every time.")
+    s.mark(x + 702, y + 190, "Accounts are deactivated, never deleted, so their reports, tasks and status history stay (NFR-09). A deactivated user cannot log in.")
+    y += 42 * 6 + 20
+    s.text(x, y, "5 of 128 users · page 1 of 26", 12, 400, MUTED)
+    px, py = x + 750, y - 320
+    s.rect(px, py, 260, 330, PANEL, ACCENT, 8, 2)
+    s.text(px + 18, py + 32, "Create staff account", 15, 700)
+    s.field(px + 18, py + 76, 224, "Full name", "Faizal Omar")
+    s.field(px + 18, py + 142, 224, "MMU email", "faizal@mmu.edu.my")
+    s.field(px + 18, py + 208, 224, "Role", "Collection Worker", True)
+    s.button(px + 18, py + 262, 224, "Create account", True)
+    s.text(px + 18, py + 316, "Students and staff register themselves.", 11, 400, MUTED)
+    s.mark(px + 238, py + 32, "The admin creates worker and officer accounts (FR-07). The new user sets a password through the emailed link, as in Forgot Password (FR-05).")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf10-user-management-laptop.svg")
+
+
+def wf10_iphone():
+    s = Svg(1320, 1000, "Wireframe 10: User Management (iPhone)", "UC-04 · Administrator · iPhone (390 × 844) · Owner: Adam")
+    x, y = s.phone(40, 110, "Users")
+    x += 16; y += 16
+    s.field(x, y, 248, "", "Search name or email")
+    s.button(x + 258, y, 70, "+ New", True)
+    s.mark(x + 340, y + 17, "Search by name or email. '+ New' creates a worker or officer account (FR-07); students and staff register themselves.")
+    y += 50
+    cx = x
+    for i, chip in enumerate(("All", "Workers", "Officers", "Students")):
+        w = 8 * len(chip) + 26
+        s.rect(cx, y, w, 28, "#ecfdf5" if i == 0 else PANEL, ACCENT if i == 0 else LINE, 14)
+        s.text(cx + w / 2, y + 19, chip, 12, 700 if i == 0 else 400, ACCENT if i == 0 else INK, "middle")
+        cx += w + 8
+    s.mark(x + 340, y + 14, "Filter by role.")
+    y += 44
+    for i, (name, email, role, active) in enumerate(USERS):
+        s.rect(x, y, 328, 66, PANEL, ACCENT if i == 1 else LINE, 8, 2 if i == 1 else 1)
+        s.text(x + 14, y + 26, name, 14, 700, INK if active else MUTED)
+        s.text(x + 14, y + 47, f"{email} · {role}", 12, 400, MUTED)
+        st = "ACTIVE" if active else "INACTIVE"
+        s.pill(x + 314 - (8 * len(st) + 16), y + 28, st, ACCENT if active else MUTED)
+        if i == 3:
+            s.mark(x + 340, y + 33, "Inactive accounts stay in the list, greyed out. They cannot log in, but their history is kept (NFR-09).")
+        y += 76
+
+    x, y = s.phone(490, 110, "Edit user", bell=False)
+    x += 16; y += 30
+    s.field(x, y, 328, "Full name", "Ali Hassan")
+    y += 66
+    s.rect(x, y, 328, 34, FILL, LINE, 4)
+    s.text(x, y - 8, "MMU email", 12, 600, MUTED); s.text(x + 10, y + 22, "ali@mmu.edu.my", 13, 400, MUTED)
+    s.mark(x + 340, y + 17, "The email is the login name, so it is shown but cannot be edited here.")
+    y += 66
+    s.field(x, y, 328, "Role", "Collection Worker", True)
+    s.mark(x + 340, y + 17, "Change the role (FR-07). It takes effect at the user's next request, because the role is checked in the database every time.")
+    y += 60
+    s.text(x, y + 16, "Account active", 13, 600)
+    toggle(s, x + 284, y)
+    s.mark(x + 340, y + 12, "Turning this off deactivates the account instead of deleting it (FR-07, NFR-09).")
+    y += 50
+    s.text(x, y, "Last login: 18/12/2026 07:42", 12, 400, MUTED)
+    y += 30
+    s.button(x, y, 328, "Save changes", True, 44)
+    y += 56
+    s.button(x, y, 328, "Cancel", False, 40)
+    s.text(x + 164, y + 86, "Only the administrator can open this page (FR-08).", 11, 400, MUTED, "middle")
+    s.mark(x + 340, y + 82, "Every other role gets 'not allowed' on this page and its API (FR-08).")
+    s.notes_panel(930, 140, 370)
+    s.save("wf10-user-management-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF11 Campus Map (Adam)
+BINS_L1 = [("B-021", "Paper", "FULL", MED), ("B-022", "Plastic", "HALF", ACCENT), ("B-023", "General", "OVERFLOWING", HIGH)]
+
+
+def wf11_laptop():
+    s = Svg(1500, 820, "Wireframe 11: Campus Map (Laptop)", "OPT-02 · All users · laptop browser · Owner: Adam")
+    x, y = s.browser(30, 100, 1060, 690, "Map", STUDENT_NAV, "Dev (Student)")
+    x += 24; y += 30
+    s.text(x, y + 10, "Campus map", 18, 700)
+    s.field(x + 180, y - 8, 170, "", "All waste types", True)
+    s.mark(x + 362, y + 9, "Filter the map to points that accept one waste type.")
+    map_legend(s, x + 390, y + 14)
+    s.mark(x + 730, y + 9, "Each pin shows the worst bin at that point: green when all bins are Empty or Half, amber when one is Full, red when one is Overflowing or Damaged (OPT-02).")
+    y += 40
+    sx, sy = campus_map(s, x, y, 640, 486)
+    s.mark(sx + 34, sy - 22, "Clicking a pin opens that point on the right. The pins use each point's map coordinates (FR-09).")
+    s.text(x, y + 512, "Can't use the map?  Show as a list ›", 12, 600, NOTE)
+    s.mark(x + 262, y + 508, "Opens the Recycling Points list with the same information, for small screens and screen readers (FR-12, NFR-08).")
+    px, py = x + 660, y
+    s.rect(px, py, 350, 486, PANEL, ACCENT, 8, 2)
+    s.text(px + 18, py + 32, "Library Level 1", 16, 700)
+    s.text(px + 18, py + 54, "Library · Level 1, near the lifts", 12, 400, MUTED)
+    s.text(px + 18, py + 92, "Bins", 13, 700)
+    for i, (bid, wt, st, col) in enumerate(BINS_L1):
+        by = py + 118 + i * 38
+        s.text(px + 18, by, f"{bid} · {wt}", 13)
+        s.pill(px + 332 - (8 * len(st) + 16), by, st, col)
+    s.text(px + 18, py + 252, "Today's collection", 13, 700)
+    collection_steps(s, px + 50, py + 286, 250, current=1)
+    s.text(px + 18, py + 342, "Paper and General · 11:00 · worker Mei Ling", 12, 400, MUTED)
+    s.mark(px + 362, py + 286, "Today's collection status for the point, taken from its collection tasks: Scheduled, In Progress or Collected (OPT-02).")
+    s.button(px + 18, py + 370, 314, "Follow this point", True, 40)
+    s.mark(px + 362, py + 390, "Following sends a notification when the point is collected today (OPT-02, FR-29).")
+    s.button(px + 18, py + 420, 314, "Report a problem here", False, 40)
+    s.text(px + 175, py + 476, "Opens Report a Problem with this point filled in.", 11, 400, MUTED, "middle")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf11-campus-map-laptop.svg")
+
+
+def wf11_iphone():
+    s = Svg(900, 1000, "Wireframe 11: Campus Map (iPhone)", "OPT-02 · All users · iPhone (390 × 844) · Owner: Adam")
+    x, y = s.phone(40, 110, "Campus Map")
+    x += 16; y += 12
+    s.field(x, y, 200, "", "All waste types", True)
+    s.text(x + 328, y + 22, "List view ›", 12, 600, NOTE, "end")
+    s.mark(x + 340, y + 17, "Filter by waste type. 'List view' shows the same points as a list, for small screens and screen readers (FR-12, NFR-08).")
+    y += 44
+    campus_map(s, x - 16, y, 360, 280, 0.8, labels=False)
+    map_legend(s, x, y + 302)
+    s.mark(x + 340, y + 140, "Pin colour shows the worst bin at the point: green OK, amber Full, red Overflowing or Damaged (OPT-02). Tapping a pin opens the sheet below.")
+    y += 318
+    s.rect(x - 16, y, 360, 320, PANEL, LINE, 18)
+    s.rect(x + 144, y + 8, 40, 4, LINE, "none", 2)
+    s.text(x, y + 38, "Library Level 1", 16, 700)
+    s.text(x, y + 58, "Library · Level 1, near the lifts", 12, 400, MUTED)
+    for i, (bid, wt, st, col) in enumerate(BINS_L1):
+        by = y + 90 + i * 30
+        s.text(x, by, f"{bid} · {wt}", 13)
+        s.pill(x + 328 - (8 * len(st) + 16), by, st, col)
+    s.mark(x + 340, y + 120, "Each bin with its fill status, as last recorded by a worker (FR-10, FR-24).")
+    collection_steps(s, x + 40, y + 196, 248, current=1)
+    s.mark(x + 340, y + 196, "Today's collection status for the point: Scheduled, In Progress or Collected (OPT-02).")
+    s.button(x, y + 240, 160, "Follow", True, 40)
+    s.button(x + 168, y + 240, 160, "Report problem", False, 40)
+    s.mark(x + 340, y + 260, "Follow sends a notification when the point is collected today (FR-29). 'Report problem' opens the report form with this point filled in.")
+    s.notes_panel(500, 140, 370)
+    s.save("wf11-campus-map-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF12 Points and Bins (Tian Yang)
+POINTS = [("FCI Building Lobby", "FCI", "3", True), ("Library Level 1", "Library", "3", True), ("Cafeteria", "Cafeteria", "2", True),
+          ("Hostel Block A", "Hostel A", "2", True), ("Old Admin Block", "Admin", "0", False)]
+
+
+def wf12_laptop():
+    s = Svg(1500, 820, "Wireframe 12: Recycling Points and Bins (Laptop)", "UC-05, UC-06 · Sustainability Officer · laptop browser · Owner: Tian Yang")
+    x, y = s.browser(30, 100, 1060, 690, "Points & Bins")
+    x += 24; y += 30
+    s.text(x, y + 10, "Recycling points", 18, 700)
+    s.button(x + 290, y - 8, 140, "+ Add point", True)
+    s.mark(x + 442, y + 9, "Add a new recycling point; the form on the right opens empty.")
+    y += 44
+    cols = [("Point", 170), ("Building", 100), ("Bins", 60), ("Status", 110)]
+    s.table(x, y, cols, [[n, b, c, ("pill", "ACTIVE" if a else "INACTIVE", ACCENT if a else MUTED)] for n, b, c, a in POINTS],
+            row_h=40, highlight=1)
+    s.mark(x + 452, y + 220, "Points are deactivated, not deleted. Inactive points are hidden from students and from new schedules, but their history stays (FR-09).")
+    px, py = x + 480, y - 44
+    s.rect(px, py, 530, 480, PANEL, ACCENT, 8, 2)
+    s.text(px + 18, py + 32, "Library Level 1", 16, 700)
+    s.field(px + 18, py + 76, 240, "Name *", "Library Level 1")
+    s.field(px + 272, py + 76, 240, "Building *", "Library", True)
+    s.field(px + 18, py + 142, 240, "Floor / area", "Level 1, near the lifts")
+    s.field(px + 272, py + 142, 150, "Map coordinates *", "2.9276, 101.6413")
+    s.button(px + 430, py + 142, 82, "Pick on map")
+    s.mark(px + 542, py + 110, "Name, building, floor or area, and map coordinates (FR-09). The coordinates place the point on the Campus Map (OPT-02) and in the suggested route order (OPT-04).")
+    s.text(px + 18, py + 214, "Bins at this point", 14, 700)
+    s.button(px + 412, py + 196, 100, "+ Add bin")
+    cols = [("Bin", 70), ("Waste type", 100), ("Capacity", 90), ("Fill status", 140), ("QR code", 94)]
+    s.table(px + 18, py + 230, cols, [
+        ["B-021", "Paper", "120 L", ("pill", "FULL", MED), ("btn", "Print QR", False)],
+        ["B-022", "Plastic", "120 L", ("pill", "HALF", ACCENT), ("btn", "Print QR", False)],
+        ["B-023", "General", "240 L", ("pill", "OVERFLOWING", HIGH), ("btn", "Print QR", False)],
+    ], row_h=40)
+    s.mark(px + 542, py + 290, "Each bin has a waste type, capacity in litres and fill status (FR-10). Workers update the fill status when they record a collection (FR-24).")
+    s.mark(px + 542, py + 350, "Each bin has its own QR code to print and stick on the bin. Scanning it opens Report a Problem with this bin filled in (FR-11).")
+    s.button(px + 18, py + 420, 150, "Deactivate point")
+    s.button(px + 362, py + 420, 150, "Save", True)
+    s.mark(px + 542, py + 437, "Save checks the required fields and the coordinates. Deactivating a point with active schedules asks the officer to confirm first.")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf12-points-and-bins-laptop.svg")
+
+
+def wf12_iphone():
+    s = Svg(1320, 1000, "Wireframe 12: Recycling Points and Bins (iPhone)", "UC-05, UC-06 · Sustainability Officer · iPhone (390 × 844) · Owner: Tian Yang")
+    x, y = s.phone(40, 110, "Points & Bins")
+    x += 16; y += 16
+    s.field(x, y, 218, "", "Search points")
+    s.button(x + 228, y, 100, "+ Add", True)
+    s.mark(x + 340, y + 17, "Search, or add a new recycling point.")
+    y += 52
+    for i, (name, bld, n, active) in enumerate(POINTS):
+        s.rect(x, y, 328, 66, PANEL, ACCENT if i == 1 else LINE, 8, 2 if i == 1 else 1)
+        s.text(x + 14, y + 26, name, 14, 700, INK if active else MUTED)
+        s.text(x + 14, y + 47, f"{bld} · {n} bins", 12, 400, MUTED)
+        st = "ACTIVE" if active else "INACTIVE"
+        s.pill(x + 314 - (8 * len(st) + 16), y + 28, st, ACCENT if active else MUTED)
+        if i == 4:
+            s.mark(x + 340, y + 33, "Points are deactivated, not deleted; inactive points are hidden from students and new schedules (FR-09).")
+        y += 76
+
+    x, y = s.phone(490, 110, "Library Level 1", bell=False)
+    x += 16; y += 28
+    s.field(x, y, 328, "Name *", "Library Level 1")
+    y += 64
+    s.field(x, y, 160, "Building *", "Library", True)
+    s.field(x + 168, y, 160, "Floor / area", "Level 1")
+    y += 64
+    s.field(x, y, 220, "Map coordinates *", "2.9276, 101.6413")
+    s.button(x + 228, y, 100, "Pick on map")
+    s.mark(x + 340, y - 30, "Name, building, floor or area, and map coordinates (FR-09), used by the Campus Map (OPT-02) and route order (OPT-04).")
+    y += 56
+    s.text(x, y, "Bins at this point", 14, 700)
+    s.text(x + 328, y, "+ Add bin", 13, 600, ACCENT, "end")
+    y += 14
+    for i, (bid, wt, st, col) in enumerate(BINS_L1):
+        s.rect(x, y, 328, 62, PANEL, LINE, 8)
+        s.text(x + 14, y + 25, f"{bid} · {wt}", 14, 700)
+        s.text(x + 14, y + 46, "120 L" if i < 2 else "240 L", 12, 400, MUTED)
+        s.pill(x + 176 - (8 * len(st) + 16) + 60, y + 36, st, col)
+        s.button(x + 244, y + 15, 72, "QR", False, 32)
+        if i == 0:
+            s.mark(x + 340, y + 31, "Each bin has a waste type, capacity and fill status (FR-10); workers update the fill status on collection (FR-24).")
+        if i == 1:
+            s.mark(x + 340, y + 31, "QR opens the bin's printable QR code. Scanning it opens Report a Problem with this bin filled in (FR-11).")
+        y += 70
+    y += 6
+    s.button(x, y, 160, "Deactivate")
+    s.button(x + 168, y, 160, "Save", True)
+    s.notes_panel(930, 140, 370)
+    s.save("wf12-points-and-bins-iphone.svg")
+
+
+# ---------------------------------------------------------------- WF13 Notifications (Adam)
+OFFICER_NOTES = [
+    (True, HIGH, "High priority report #1042 has had no action for 4 hours", "FCI Building Lobby · Overflow", "2:15 pm"),
+    (True, NOTE, "Task T-311 completed by Mei Ling", "Report #1042 set to Resolved automatically", "1:40 pm"),
+    (False, NOTE, "New report #1043 submitted", "Cafeteria · Contamination", "11:05 am"),
+    (False, NOTE, "6 collection tasks generated for today", "From 4 active schedules", "6:00 am"),
+    (False, NOTE, "Task T-298 marked Missed by Kumar Raj", "Reason: bin room locked", "Yesterday"),
+]
+STUDENT_NOTES = [
+    (True, NOTE, "Your report #R-1031 is now Assigned", "Library Level 1 · collection at 11:00", "10:20 am"),
+    (True, ACCENT, "Library Level 1 was collected", "A point you follow", "11:32 am"),
+    (False, ACCENT, "Report #R-1019 resolved · +10 points", "Cafeteria · Contamination", "Mon"),
+    (False, NOTE, "Report #R-1007 closed as duplicate", "Same problem as #R-1002", "Last week"),
+]
+
+
+def wf13_laptop():
+    s = Svg(1500, 820, "Wireframe 13: Notifications (Laptop)", "UC-16 · All users (officer shown) · laptop browser · Owner: Adam")
+    x, y = s.browser(30, 100, 1060, 690, "")
+    s.circle(30 + 1060 - 103, 146, 8, HIGH); s.text(30 + 1060 - 103, 150, "2", 10, 700, "#fff", "middle")
+    s.mark(30 + 1060 - 150, 192, "The bell shows the number of unread notifications on every page. New ones appear within 1 minute of the event (NFR-06).")
+    x += 24; y += 30
+    s.text(x, y + 10, "Notifications", 18, 700)
+    s.rect(x + 200, y - 8, 180, 34, FILL, LINE, 17); s.rect(x + 202, y - 6, 88, 30, PANEL, LINE, 15)
+    s.text(x + 246, y + 14, "All", 12, 700, INK, "middle"); s.text(x + 334, y + 14, "Unread (2)", 12, 400, MUTED, "middle")
+    s.button(x + 820, y - 8, 190, "Mark all as read")
+    s.mark(x + 1022, y + 9, "Show all or only unread, and mark them as read one by one or all at once (FR-30).")
+    y += 44
+    for i, (unread, col, title, sub, t) in enumerate(OFFICER_NOTES):
+        s.rect(x, y, 1010, 72, "#f0f7ff" if unread else PANEL, LINE, 8)
+        s.rect(x, y, 5, 72, col if unread else LINE, "none", 2)
+        if unread:
+            s.circle(x + 26, y + 36, 6, NOTE)
+        s.text(x + 46, y + 30, title, 14, 700 if unread else 400, HIGH if col == HIGH else INK)
+        s.text(x + 46, y + 52, sub, 12, 400, MUTED)
+        s.text(x + 990, y + 30, t, 12, 400, MUTED, "end")
+        s.text(x + 990, y + 54, "Open ›", 12, 600, NOTE, "end")
+        if i == 0:
+            s.mark(x + 1022, y + 36, "Officers are warned when a High priority report has had no action for 4 working hours (FR-31). These are shown in red.")
+        if i == 1:
+            s.mark(x + 1022, y + 36, "Unread items have a blue dot and bold text. 'Open' goes to the report or task and marks the notification as read.")
+        y += 82
+    s.text(x, y + 12, "Emails for these events can be switched on or off in Profile.", 12, 400, MUTED)
+    s.mark(x + 380, y + 8, "Each notification is also emailed where the user has switched email on (FR-29).")
+    s.notes_panel(1120, 130, 350)
+    s.save("wf13-notifications-laptop.svg")
+
+
+def wf13_iphone():
+    s = Svg(900, 1000, "Wireframe 13: Notifications (iPhone)", "UC-16 · All users (student shown) · iPhone (390 × 844) · Owner: Adam")
+    x, y = s.phone(40, 110, "Notifications")
+    s.mark(40 + 390 + 22, 110 + 80, "The bell badge shows the number of unread notifications. New ones appear within 1 minute of the event (NFR-06).")
+    x += 16; y += 16
+    s.rect(x, y, 200, 34, FILL, LINE, 17); s.rect(x + 2, y + 2, 98, 30, PANEL, LINE, 15)
+    s.text(x + 51, y + 22, "All", 12, 700, INK, "middle"); s.text(x + 150, y + 22, "Unread (2)", 12, 400, MUTED, "middle")
+    s.text(x + 328, y + 22, "Mark all read", 12, 600, NOTE, "end")
+    s.mark(x + 340, y + 17, "Show all or only unread, and mark them as read (FR-30).")
+    y += 52
+    for i, (unread, col, title, sub, t) in enumerate(STUDENT_NOTES):
+        lines = wrap(title, 34)
+        h = 44 + 18 * len(lines)
+        s.rect(x, y, 328, h, "#f0f7ff" if unread else PANEL, LINE, 8)
+        if unread:
+            s.circle(x + 16, y + 26, 5, NOTE)
+        tx = x + 30
+        for j, ln in enumerate(lines):
+            s.text(tx, y + 30 + 18 * j, ln, 13, 700 if unread else 400)
+        s.text(tx, y + h - 14, f"{sub} · {t}", 11, 400, MUTED)
+        if i == 0:
+            s.mark(x + 340, y + 42, "The reporter is told every time their report changes status (FR-29). Tapping opens the report and marks it as read.")
+        if i == 1:
+            s.mark(x + 340, y + 42, "Points the user follows on the Campus Map send a notice when they are collected (OPT-02).")
+        if i == 2:
+            s.mark(x + 340, y + 42, "Read items are shown in normal text without the blue dot.")
+        y += h + 10
+    s.text(x + 164, y + 16, "Email for these can be switched on in Profile.", 11, 400, MUTED, "middle")
+    s.mark(x + 340, y + 12, "Each notification is also emailed where the user has switched email on (FR-29).")
+    s.notes_panel(500, 140, 370)
+    s.save("wf13-notifications-iphone.svg")
+
+
 os.makedirs(OUT, exist_ok=True)
 for fn in (wf1_laptop, wf1_iphone, wf2_laptop, wf2_iphone, wf3_laptop, wf3_iphone, wf4_laptop, wf4_iphone,
-           wf5_laptop, wf5_iphone, wf6_laptop, wf6_iphone, wf7_laptop, wf7_iphone, wf8_laptop, wf8_iphone):
+           wf5_laptop, wf5_iphone, wf6_laptop, wf6_iphone, wf7_laptop, wf7_iphone, wf8_laptop, wf8_iphone,
+           wf9_laptop, wf9_iphone, wf10_laptop, wf10_iphone, wf11_laptop, wf11_iphone,
+           wf12_laptop, wf12_iphone, wf13_laptop, wf13_iphone):
     fn()
 print("written:", sorted(os.listdir(OUT)))

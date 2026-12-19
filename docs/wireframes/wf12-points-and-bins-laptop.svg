@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
+<rect x="0" y="0" width="1500" height="820" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 12: Recycling Points and Bins (Laptop)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-05, UC-06 · Sustainability Officer · laptop browser · Owner: Tian Yang</text>
+<rect x="30" y="100" width="1060" height="690" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="30" y="100" width="1060" height="30" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="48" cy="115" r="5" fill="#f87171" stroke="none"/>
+<circle cx="64" cy="115" r="5" fill="#fbbf24" stroke="none"/>
+<circle cx="80" cy="115" r="5" fill="#34d399" stroke="none"/>
+<rect x="110" y="107" width="360" height="16" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="120" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">ecobin.mmu.edu.my</text>
+<rect x="30" y="130" width="1060" height="48" rx="0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="50" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#15803d" text-anchor="start">♻ EcoBin MMU</text>
+<text x="200" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Dashboard</text>
+<text x="302" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Reports</text>
+<text x="388" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Tasks</text>
+<text x="458" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Schedules</text>
+<text x="560" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Points &amp; Bins</text>
+<line x1="560" y1="176" x2="657.5" y2="176" stroke="#15803d" stroke-width="3"/>
+<text x="694" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Map</text>
+<text x="748" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Users</text>
+<text x="1070" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">🔔  Siti (Officer) ▾</text>
+<text x="54" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Recycling points</text>
+<rect x="344" y="200" width="140" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="414.0" y="222.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">+ Add point</text>
+<circle cx="496" cy="217" r="11" fill="#2563eb" stroke="none"/>
+<text x="496" y="221" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="54" y="252" width="440" height="240" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="54" y="252" width="440" height="40" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="275" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Point</text>
+<text x="234" y="275" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Building</text>
+<text x="334" y="275" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Bins</text>
+<text x="394" y="275" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Status</text>
+<line x1="54" y1="292" x2="494" y2="292" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="315" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">FCI Building Lobby</text>
+<text x="234" y="315" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">FCI</text>
+<text x="334" y="315" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">3</text>
+<rect x="394" y="301" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="426.0" y="316" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="55" y="332" width="438" height="40" rx="0" fill="#ecfdf5" stroke="none" stroke-width="1"/>
+<line x1="54" y1="332" x2="494" y2="332" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="355" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Library Level 1</text>
+<text x="234" y="355" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Library</text>
+<text x="334" y="355" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">3</text>
+<rect x="394" y="341" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="426.0" y="356" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<line x1="54" y1="372" x2="494" y2="372" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="395" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Cafeteria</text>
+<text x="234" y="395" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Cafeteria</text>
+<text x="334" y="395" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">2</text>
+<rect x="394" y="381" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="426.0" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<line x1="54" y1="412" x2="494" y2="412" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="435" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Hostel Block A</text>
+<text x="234" y="435" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Hostel A</text>
+<text x="334" y="435" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">2</text>
+<rect x="394" y="421" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="426.0" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<line x1="54" y1="452" x2="494" y2="452" stroke="#9ca3af" stroke-width="1"/>
+<text x="64" y="475" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Old Admin Block</text>
+<text x="234" y="475" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Admin</text>
+<text x="334" y="475" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">0</text>
+<rect x="394" y="461" width="80" height="20" rx="10" fill="#6b728022" stroke="#6b7280" stroke-width="1"/>
+<text x="434.0" y="476" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">INACTIVE</text>
+<circle cx="506" cy="472" r="11" fill="#2563eb" stroke="none"/>
+<text x="506" y="476" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="534" y="208" width="530" height="480" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="552" y="240" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Library Level 1</text>
+<text x="552" y="276" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Name *</text>
+<rect x="552" y="284" width="240" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="562" y="306.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Library Level 1</text>
+<text x="806" y="276" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Building *</text>
+<rect x="806" y="284" width="240" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="816" y="306.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Library</text>
+<text x="1030" y="306.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<text x="552" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Floor / area</text>
+<rect x="552" y="350" width="240" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="562" y="372.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Level 1, near the lifts</text>
+<text x="806" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Map coordinates *</text>
+<rect x="806" y="350" width="150" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="816" y="372.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">2.9276, 101.6413</text>
+<rect x="964" y="350" width="82" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="1005.0" y="372.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Pick on map</text>
+<circle cx="1076" cy="318" r="11" fill="#2563eb" stroke="none"/>
+<text x="1076" y="322" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="552" y="422" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Bins at this point</text>
+<rect x="946" y="404" width="100" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="996.0" y="426.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">+ Add bin</text>
+<rect x="552" y="438" width="494" height="160" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="552" y="438" width="494" height="40" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="562" y="461" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Bin</text>
+<text x="632" y="461" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Waste type</text>
+<text x="732" y="461" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Capacity</text>
+<text x="822" y="461" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Fill status</text>
+<text x="962" y="461" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">QR code</text>
+<line x1="552" y1="478" x2="1046" y2="478" stroke="#9ca3af" stroke-width="1"/>
+<text x="562" y="501" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">B-021</text>
+<text x="632" y="501" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Paper</text>
+<text x="732" y="501" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">120 L</text>
+<rect x="822" y="487" width="48" height="20" rx="10" fill="#d9770622" stroke="#d97706" stroke-width="1"/>
+<text x="846.0" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">FULL</text>
+<rect x="958" y="483" width="82" height="26" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="999.0" y="501.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Print QR</text>
+<line x1="552" y1="518" x2="1046" y2="518" stroke="#9ca3af" stroke-width="1"/>
+<text x="562" y="541" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">B-022</text>
+<text x="632" y="541" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Plastic</text>
+<text x="732" y="541" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">120 L</text>
+<rect x="822" y="527" width="48" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="846.0" y="542" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">HALF</text>
+<rect x="958" y="523" width="82" height="26" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="999.0" y="541.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Print QR</text>
+<line x1="552" y1="558" x2="1046" y2="558" stroke="#9ca3af" stroke-width="1"/>
+<text x="562" y="581" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">B-023</text>
+<text x="632" y="581" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">General</text>
+<text x="732" y="581" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">240 L</text>
+<rect x="822" y="567" width="104" height="20" rx="10" fill="#dc262622" stroke="#dc2626" stroke-width="1"/>
+<text x="874.0" y="582" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">OVERFLOWING</text>
+<rect x="958" y="563" width="82" height="26" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="999.0" y="581.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Print QR</text>
+<circle cx="1076" cy="498" r="11" fill="#2563eb" stroke="none"/>
+<text x="1076" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<circle cx="1076" cy="558" r="11" fill="#2563eb" stroke="none"/>
+<text x="1076" y="562" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="552" y="628" width="150" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="627.0" y="650.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Deactivate point</text>
+<rect x="896" y="628" width="150" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="971.0" y="650.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save</text>
+<circle cx="1076" cy="645" r="11" fill="#2563eb" stroke="none"/>
+<text x="1076" y="649" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1120" y="130" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="1131" cy="156" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1152" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Add a new recycling point; the form on the right</text>
+<text x="1152" y="178" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">opens empty.</text>
+<circle cx="1131" cy="206" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1152" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Points are deactivated, not deleted. Inactive</text>
+<text x="1152" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">points are hidden from students and from new</text>
+<text x="1152" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">schedules, but their history stays (FR-09).</text>
+<circle cx="1131" cy="274" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1152" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Name, building, floor or area, and map</text>
+<text x="1152" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">coordinates (FR-09). The coordinates place the</text>
+<text x="1152" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">point on the Campus Map (OPT-02) and in the</text>
+<text x="1152" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">suggested route order (OPT-04).</text>
+<circle cx="1131" cy="360" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="364" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1152" y="364" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Each bin has a waste type, capacity in litres</text>
+<text x="1152" y="382" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">and fill status (FR-10). Workers update the fill</text>
+<text x="1152" y="400" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">status when they record a collection (FR-24).</text>
+<circle cx="1131" cy="428" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1152" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Each bin has its own QR code to print and stick</text>
+<text x="1152" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">on the bin. Scanning it opens Report a Problem</text>
+<text x="1152" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">with this bin filled in (FR-11).</text>
+<circle cx="1131" cy="496" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="1152" y="500" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Save checks the required fields and the</text>
+<text x="1152" y="518" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">coordinates. Deactivating a point with active</text>
+<text x="1152" y="536" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">schedules asks the officer to confirm first.</text>
+</svg>

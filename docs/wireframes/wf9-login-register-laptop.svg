@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
+<rect x="0" y="0" width="1500" height="820" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 9: Log In, Register and Forgot Password (Laptop)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-01, UC-02 · All users · laptop browser · Owner: Adam</text>
+<rect x="30" y="100" width="1060" height="690" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="30" y="100" width="1060" height="30" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="48" cy="115" r="5" fill="#f87171" stroke="none"/>
+<circle cx="64" cy="115" r="5" fill="#fbbf24" stroke="none"/>
+<circle cx="80" cy="115" r="5" fill="#34d399" stroke="none"/>
+<rect x="110" y="107" width="360" height="16" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="120" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">ecobin.mmu.edu.my</text>
+<rect x="30" y="130" width="1060" height="48" rx="0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="50" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#15803d" text-anchor="start">♻ EcoBin MMU</text>
+<rect x="90" y="220" width="400" height="430" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="120" y="266" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Log in</text>
+<text x="120" y="290" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Use your MMU email and password.</text>
+<rect x="120" y="308" width="340" height="48" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="134" y="328" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#dc2626" text-anchor="start">Wrong email or password. 2 tries left before</text>
+<text x="134" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#dc2626" text-anchor="start">the account is locked for 15 minutes.</text>
+<circle cx="512" cy="332" r="11" fill="#2563eb" stroke="none"/>
+<text x="512" y="336" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="120" y="392" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">MMU email</text>
+<rect x="120" y="400" width="340" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="130" y="422.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">ali@student.mmu.edu.my</text>
+<text x="120" y="458" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Password</text>
+<rect x="120" y="466" width="340" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="130" y="488.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">**********</text>
+<text x="460" y="520" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#2563eb" text-anchor="end">Forgot password?</text>
+<circle cx="512" cy="516" r="11" fill="#2563eb" stroke="none"/>
+<text x="512" y="520" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="120" y="540" width="340" height="42" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="290.0" y="566.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Log in</text>
+<circle cx="512" cy="561" r="11" fill="#2563eb" stroke="none"/>
+<text x="512" y="565" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="290" y="620" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">New here?  Create an account ›</text>
+<rect x="570" y="200" width="480" height="560" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="600" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Create an account</text>
+<text x="600" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">For MMU students and staff.</text>
+<text x="600" y="308" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Full name</text>
+<rect x="600" y="316" width="420" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="610" y="338.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Nur Aisyah binti Ahmad</text>
+<text x="600" y="374" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">MMU email</text>
+<rect x="600" y="382" width="420" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="610" y="404.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">aisyah@gmail.com</text>
+<rect x="600" y="382" width="420" height="34" rx="4" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="600" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#dc2626" text-anchor="start">Use your @mmu.edu.my or @student.mmu.edu.my email.</text>
+<circle cx="1062" cy="399" r="11" fill="#2563eb" stroke="none"/>
+<text x="1062" y="403" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="600" y="460" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Phone</text>
+<rect x="600" y="468" width="420" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="610" y="490.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">012-345 6789</text>
+<text x="600" y="526" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Password</text>
+<rect x="600" y="534" width="200" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="610" y="556.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">**********</text>
+<text x="820" y="526" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Confirm password</text>
+<rect x="820" y="534" width="200" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="830" y="556.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">**********</text>
+<rect x="600" y="596" width="420" height="42" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="810.0" y="622.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Create account</text>
+<rect x="600" y="658" width="420" height="60" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="616" y="682" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#2563eb" text-anchor="start">We emailed a verification link to your MMU address.</text>
+<text x="616" y="702" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#2563eb" text-anchor="start">Your account starts working once you open it.</text>
+<circle cx="1062" cy="688" r="11" fill="#2563eb" stroke="none"/>
+<text x="1062" y="692" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1120" y="130" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="1131" cy="156" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1152" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">After 5 failed attempts in a row the account is</text>
+<text x="1152" y="178" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">locked for 15 minutes; the message counts down</text>
+<text x="1152" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">the tries left (FR-04).</text>
+<circle cx="1131" cy="224" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1152" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Opens Forgot Password: the user enters their</text>
+<text x="1152" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">email and gets a reset link that is valid for 30</text>
+<text x="1152" y="264" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">minutes (FR-05).</text>
+<circle cx="1131" cy="292" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1152" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Signs in (FR-03) and opens the home page for the</text>
+<text x="1152" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">user's role: My Reports, Today's Tasks or</text>
+<text x="1152" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Dashboard (FR-08). The session expires after 2</text>
+<text x="1152" y="350" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">hours (NFR-02).</text>
+<circle cx="1131" cy="378" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="382" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1152" y="382" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only MMU email domains are accepted; any other</text>
+<text x="1152" y="400" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">email is rejected with a message and nothing is</text>
+<text x="1152" y="418" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">saved (FR-01).</text>
+<circle cx="1131" cy="446" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1152" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The account stays inactive until the</text>
+<text x="1152" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">verification link is opened (FR-02). Workers and</text>
+<text x="1152" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">officers do not register here; the admin creates</text>
+<text x="1152" y="504" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">their accounts (Wireframe 10).</text>
+</svg>
