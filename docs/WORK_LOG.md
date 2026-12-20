@@ -5,46 +5,6 @@ Each entry links to the commit so you can open it on GitHub and see the exact li
 
 ---
 
-## Saturday 19/12/2026 (Week 6), Hafiy
-
-### What I did
-
-All changes are on branch `hafiy/M4-Collection-Scheduling-and-Assignment` (not merged into `main` yet).
-
-| Time | Commit | Change |
-|---|---|---|
-| — | (setup) | **Ran the app locally.** Brought my branch up to date with `main` (9 commits, including the Week 6 Gantt chart and the backend security fixes). Created a local `server/.env` with a `JWT_SECRET` (gitignored, never committed). Seeded the database and logged in as the worker to check it works. |
-| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Wireframe 7: My Reports and Report Detail (UC-08, OPT-01)** and **Wireframe 8: Leaderboard (OPT-01)** added to Section 6. These screens had no wireframe before. |
-| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Laptop and iPhone versions of every wireframe.** Wireframes 1–8 are each drawn twice: a laptop browser with the right top menu for the user's role, and an iPhone (390 × 844). Section 6 shows a *Laptop:* and an *iPhone:* picture under each heading (16 pictures). Headings no longer say "mobile" or "desktop"; the intro paragraph and source-file note were updated to match. |
-| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Wireframe files.** 16 new SVGs in `docs/wireframes/`, named `wfN-<screen>-laptop.svg` and `wfN-<screen>-iphone.svg`; the 6 old single-version SVGs deleted. Owner names on the pictures changed from "Member 2/3" to Tian Yang (WF4) and Aidan (WF1, 2, 7, 8). `generate.py` now draws both frames and writes all 16 files (`python docs/wireframes/generate.py docs/wireframes`). |
-| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Fixed `npm run dev` on Windows.** The `NODE_ENV=${NODE_ENV:-development}` prefix from the security fix only worked in Unix shells. The script now preloads `server/scripts/dev-env.js`, which sets `NODE_ENV=development` when it is not set, on Windows, macOS and Linux. Tested: the server starts even without a `.env` file. |
-| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **AI tracker.** Filled in question 5 of my Week 3 and Week 5 entries. Revision history row 0.9 added. |
-| — | (Figma) | **Figma file** "EcoBin MMU – Wireframes (Part I)": page "Wireframes" has Wireframes 1–8 as editable frames; page "Laptop & iPhone" has all 16 laptop and iPhone frames. Emoji icons left out because Figma's Inter font has none. Private to me for now. |
-
-### Things I found (not fixed yet)
-
-- The Figma file is private; it needs sharing with the group before the final review.
-
-### Still to tell the group
-
-- Adam: I changed the `dev` script in `server/package.json` (from his security fix) so it works on Windows.
-- Aidan: Wireframes 7 and 8 (his UC-08 / OPT-01 screens) are drawn; check the "This month / All time" switch on the Leaderboard is what he wants.
-- Everyone: wireframe file names changed to `-laptop.svg` / `-iphone.svg`.
-
----
-
-## Wednesday 09/12/2026 (Week 5), Hafiy
-
-### What I did
-
-| Time | Commit | Change |
-|---|---|---|
-| 22:44 | [`5650495`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/5650495) | **My Part I sections.** UC-09 and UC-11 full descriptions in the same 3-column format as the others; Gantt chart and risk register updated for Week 5 (new R7, R8); MySQL changed to SQLite to match the code; wireframes redrawn as annotated SVGs plus new Wireframe 5 (Schedules) and 6 (Task Assignment); Week 3 and Week 5 AI tracker entries; "Member 4" replaced with Hafiy. Version 0.6. |
-| 22:53 | [`798f190`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/798f190) | **Merged PR #5** (my branch into `main`). |
-| 22:54 | [`70230c0`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/70230c0) | **AI tracker.** Tidied my Week 3 and Week 5 entries. |
-
----
-
 ## Wednesday 16/12/2026 (Week 6), Adam
 
 ### What I did
@@ -80,6 +40,52 @@ All changes are on branch `hafiy/M4-Collection-Scheduling-and-Assignment` (not m
 - Hafiy: I updated the Gantt chart in his Section 1.6.
 - Tian Yang: his PR #4 was closed and his details are now on `main`.
 - Aidan and Tian Yang: they still have no AI tracker entries.
+
+---
+
+## Saturday 19/12/2026 (Week 6), Hafiy
+
+### What I did
+
+All changes are on branch `hafiy/M4-Collection-Scheduling-and-Assignment` (not merged into `main` yet).
+
+| Time | Commit | Change |
+|---|---|---|
+| — | (setup) | **Ran the app locally.** Brought my branch up to date with `main` (9 commits, including the Week 6 Gantt chart and the backend security fixes). Created a local `server/.env` with a `JWT_SECRET` (gitignored, never committed). Seeded the database and logged in as the worker to check it works. |
+| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Wireframe 7: My Reports and Report Detail (UC-08, OPT-01)** and **Wireframe 8: Leaderboard (OPT-01)** added to Section 6. These screens had no wireframe before. |
+| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Laptop and iPhone versions of every wireframe.** Wireframes 1–8 are each drawn twice: a laptop browser with the right top menu for the user's role, and an iPhone (390 × 844). Section 6 shows a *Laptop:* and an *iPhone:* picture under each heading (16 pictures). Headings no longer say "mobile" or "desktop"; the intro paragraph and source-file note were updated to match. |
+| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Wireframe files.** 16 new SVGs in `docs/wireframes/`, named `wfN-<screen>-laptop.svg` and `wfN-<screen>-iphone.svg`; the 6 old single-version SVGs deleted. Owner names on the pictures changed from "Member 2/3" to Tian Yang (WF4) and Aidan (WF1, 2, 7, 8). `generate.py` now draws both frames and writes all 16 files (`python docs/wireframes/generate.py docs/wireframes`). |
+| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **Fixed `npm run dev` on Windows.** The `NODE_ENV=${NODE_ENV:-development}` prefix from the security fix only worked in Unix shells. The script now preloads `server/scripts/dev-env.js`, which sets `NODE_ENV=development` when it is not set, on Windows, macOS and Linux. Tested: the server starts even without a `.env` file. |
+| 19:08 | [`cd86200`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/cd86200) | **AI tracker.** Filled in question 5 of my Week 3 and Week 5 entries. Revision history row 0.9 added. |
+| — | (Figma) | **Figma file** "EcoBin MMU – Wireframes (Part I)": page "Wireframes" has Wireframes 1–8 as editable frames; page "Laptop & iPhone" has all 16 laptop and iPhone frames. Emoji icons left out because Figma's Inter font has none. Private to me for now. |
+| 20:07 | [`6faa8a5`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/6faa8a5) | **Wireframes 9–13 added** to Section 6, each in a laptop and an iPhone version: WF9 Log In, Register and Forgot Password (UC-01, UC-02), WF10 User Management (UC-04), WF11 Campus Map (OPT-02), WF12 Recycling Points and Bins (UC-05, UC-06), WF13 Notifications (UC-16). Every screen in the navigation flow now has a wireframe (13 wireframes, 26 pictures). 10 new SVGs in `docs/wireframes/`; `generate.py` now writes all 26. |
+| 20:07 | [`6faa8a5`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/6faa8a5) | **Gantt chart:** the "Wireframes" bar is now `done` (finished 19/12); the progress note says all 13 wireframes are finished. |
+| 20:07 | [`6faa8a5`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/6faa8a5) | **Risk table updated to Week 6:** column renamed "Status (Week 6)"; R2, R4, R5, R6, R7 (survey now Late, new target 20/12) and R8 (Windows dev script fixed) updated; new **R9** (SVG images may not show properly in the exported PDF: export to PNG and check the PDF in Week 7). Revision history row 0.10 added. |
+| — | (Figma) | **Figma:** the 10 new frames (WF9–13, laptop and iPhone) added to the "Laptop & iPhone" page, which now has all 26 frames. |
+
+### Things I found (not fixed yet)
+
+- The Figma file is private; it needs sharing with the group before the final review.
+
+### Still to tell the group
+
+- Adam: I changed the `dev` script in `server/package.json` (from his security fix) so it works on Windows.
+- Aidan: Wireframes 7 and 8 (his UC-08 / OPT-01 screens) are drawn; check the "This month / All time" switch on the Leaderboard is what he wants.
+- Adam: Wireframes 9, 10, 11 and 13 (his log in, user management, campus map and notification screens) are drawn; check the pin colours on the Campus Map and the emailed set-password link for new staff.
+- Tian Yang: Wireframe 12 (Recycling Points and Bins, UC-05 / UC-06) is drawn; please check it.
+- Everyone: wireframe file names changed to `-laptop.svg` / `-iphone.svg`.
+
+---
+
+## Wednesday 09/12/2026 (Week 5), Hafiy
+
+### What I did
+
+| Time | Commit | Change |
+|---|---|---|
+| 22:44 | [`5650495`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/5650495) | **My Part I sections.** UC-09 and UC-11 full descriptions in the same 3-column format as the others; Gantt chart and risk register updated for Week 5 (new R7, R8); MySQL changed to SQLite to match the code; wireframes redrawn as annotated SVGs plus new Wireframe 5 (Schedules) and 6 (Task Assignment); Week 3 and Week 5 AI tracker entries; "Member 4" replaced with Hafiy. Version 0.6. |
+| 22:53 | [`798f190`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/798f190) | **Merged PR #5** (my branch into `main`). |
+| 22:54 | [`70230c0`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/70230c0) | **AI tracker.** Tidied my Week 3 and Week 5 entries. |
 
 ---
 
