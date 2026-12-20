@@ -984,3 +984,36 @@ Tick all that apply and add comments below.
 
 **Comments:**
 >
+
+### AI Thought Partner Tracker — Week 6 (Tian Yang)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 20/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Draw the Entity-Relationship Diagram (ERD) for the TT6L Campus Recycling and Waste Collection Management System using draw.io. I didn't rely heavily on AI for the actual design—I just used it to generate a visual reference image so I had a clearer layout to follow while drawing it manually.
+
+**2. What prompt(s) did you use?**
+> Asked AI to generate a reference ERD image for the Campus Recycling and Waste Collection Management System showing the main entities, attributes, PK/FK keys, and relationships.
+
+**3. What did the AI tool say?**
+> It generated a reference ERD layout showing entities including `USER`, `RECYCLING_POINT`, `BIN`, `WASTE_REPORT`, `COLLECTION_TASK`, `COLLECTION_RECORD`, `COLLECTION_SCHEDULE`, `SCHEDULE_DAY`, `STATUS_LOG`, `NOTIFICATION`, and `REWARD_TRANSACTION` along with their suggested attributes and crow's-foot relationships.
+
+**4. What did you think of the output?**
+> The layout was useful as a visual starting point so I didn't have to guess how to arrange 11 tables cleanly on a canvas. However, I still had to verify and manually rebuild the entities, data types, enums, nullability notes, and relationship lines in draw.io myself.
+
+**5. What did you do with the output?**
+> I used the AI-generated image strictly as a visual guide and drew the full ERD from scratch in draw.io, mapping out all 11 tables, their PK/FK/UK constraints, enums (e.g., `waste_type`, `fill_status`, `role`, `status`), and crow's-foot relationships.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+>
