@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1500" viewBox="0 0 2080 1500" font-family="Inter, Roboto, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#6f6f6f" stroke-width="1.6"/></marker></defs>
+<rect x="330" y="130" width="1420" height="1330" rx="14" fill="none" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="360" y="176" font-size="30" font-weight="700" fill="#1f1f1f">EcoBin MMU</text>
+<line x1="208" y1="465" x2="395" y2="230" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="465" x2="395" y2="355" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="465" x2="395" y2="480" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="465" x2="870" y2="810" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="465" x2="865" y2="935" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="465" x2="865" y2="1060" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="1145" x2="395" y2="1180" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="1145" x2="395" y2="1305" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="1145" x2="870" y2="810" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="1145" x2="865" y2="935" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="208" y1="1145" x2="865" y2="1060" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1685" y2="200" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1685" y2="325" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1685" y2="450" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1685" y2="575" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1685" y2="700" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1685" y2="1130" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1685" y2="1255" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1210" y2="810" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1215" y2="935" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="785" x2="1215" y2="1060" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="1065" x2="1685" y2="1380" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="1065" x2="1685" y2="1130" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="1065" x2="1210" y2="810" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="1065" x2="1215" y2="935" stroke="#b9b7ae" stroke-width="2"/>
+<line x1="1872" y1="1065" x2="1215" y2="1060" stroke="#b9b7ae" stroke-width="2"/>
+<path d="M756.7,255.9 L893.2,277.2" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="800" y="222" text-anchor="start" font-size="19" fill="#6f6f6f">«include»</text>
+<path d="M766.0,333.5 L887.0,318.7" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="770" y="303" text-anchor="start" font-size="19" fill="#6f6f6f">«include»</text>
+<path d="M1342.6,232.7 L1173.1,270.4" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="1240" y="222" text-anchor="middle" font-size="19" fill="#6f6f6f">«include»</text>
+<path d="M1299.4,314.4 L1202.3,309.0" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="1240" y="350" text-anchor="middle" font-size="19" fill="#6f6f6f">«include»</text>
+<path d="M1040.0,620.0 L1040.0,350.0" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="1052" y="500" text-anchor="start" font-size="19" fill="#6f6f6f">«include»</text>
+<path d="M1040.0,720.0 L1040.0,760.0" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="1052" y="746" text-anchor="start" font-size="19" fill="#6f6f6f">«extend»</text>
+<path d="M1490.0,1205.0 L1490.0,1180.0" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="1502" y="1198" text-anchor="start" font-size="19" fill="#6f6f6f">«extend»</text>
+<path d="M785,1305 L832,1305 L832,366.7912219865739 L900.7,326.8" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-dasharray="9 7" marker-end="url(#open)"/>
+<text x="842" y="1240" text-anchor="start" font-size="19" fill="#6f6f6f">«include»</text>
+<line x1="1040" y1="250" x2="1040" y2="98" stroke="#b9b7ae" stroke-width="2"/>
+<rect x="930" y="14" width="220" height="84" rx="8" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1040" y="45" text-anchor="middle" font-size="18" fill="#6f6f6f">«system»</text>
+<text x="1040" y="80" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Email Service</text>
+<ellipse cx="590" cy="230" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="590" y="224" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-02 Register</text>
+<text x="590" y="252" text-anchor="middle" font-size="23"  fill="#1f1f1f">Account</text>
+<ellipse cx="590" cy="355" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="590" y="349" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-07 Submit</text>
+<text x="590" y="377" text-anchor="middle" font-size="23"  fill="#1f1f1f">Waste Report</text>
+<ellipse cx="590" cy="480" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="590" y="474" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-08 Track</text>
+<text x="590" y="502" text-anchor="middle" font-size="23"  fill="#1f1f1f">Report Status</text>
+<ellipse cx="590" cy="1180" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="590" y="1174" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-11 View</text>
+<text x="590" y="1202" text-anchor="middle" font-size="23"  fill="#1f1f1f">Assigned Tasks</text>
+<ellipse cx="590" cy="1305" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="590" y="1299" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-12 Update Task and</text>
+<text x="590" y="1327" text-anchor="middle" font-size="23"  fill="#1f1f1f">Record Collection</text>
+<ellipse cx="1040" cy="300" rx="165" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1040" y="308" text-anchor="middle" font-size="23"  fill="#1f1f1f">Send Notification</text>
+<ellipse cx="1040" cy="670" rx="150" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1040" y="678" text-anchor="middle" font-size="23"  fill="#1f1f1f">Reset Password</text>
+<ellipse cx="1040" cy="810" rx="170" ry="50" fill="#e8eef9" stroke="#3b6fd4" stroke-width="4"/>
+<text x="1040" y="818" text-anchor="middle" font-size="23" font-weight="700" fill="#1f1f1f">UC-01 Log In</text>
+<ellipse cx="1040" cy="935" rx="175" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1040" y="929" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-03 Manage</text>
+<text x="1040" y="957" text-anchor="middle" font-size="23"  fill="#1f1f1f">Own Profile</text>
+<ellipse cx="1040" cy="1060" rx="175" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1040" y="1054" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-16 View</text>
+<text x="1040" y="1082" text-anchor="middle" font-size="23"  fill="#1f1f1f">Notifications</text>
+<ellipse cx="1490" cy="200" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="194" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-13 Review and</text>
+<text x="1490" y="222" text-anchor="middle" font-size="23"  fill="#1f1f1f">Resolve Reports</text>
+<ellipse cx="1490" cy="325" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="319" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-10 Assign</text>
+<text x="1490" y="347" text-anchor="middle" font-size="23"  fill="#1f1f1f">Collection Tasks</text>
+<ellipse cx="1490" cy="450" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="444" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-09 Manage</text>
+<text x="1490" y="472" text-anchor="middle" font-size="23"  fill="#1f1f1f">Collection Schedules</text>
+<ellipse cx="1490" cy="575" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="569" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-05 Manage</text>
+<text x="1490" y="597" text-anchor="middle" font-size="23"  fill="#1f1f1f">Recycling Points</text>
+<ellipse cx="1490" cy="700" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="708" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-06 Manage Bins</text>
+<ellipse cx="1490" cy="1130" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="1124" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-14 View Performance</text>
+<text x="1490" y="1152" text-anchor="middle" font-size="23"  fill="#1f1f1f">Dashboard</text>
+<ellipse cx="1490" cy="1255" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="1249" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-15 Generate</text>
+<text x="1490" y="1277" text-anchor="middle" font-size="23"  fill="#1f1f1f">Performance Report</text>
+<ellipse cx="1490" cy="1380" rx="195" ry="50" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1490" y="1374" text-anchor="middle" font-size="23"  fill="#1f1f1f">UC-04 Manage</text>
+<text x="1490" y="1402" text-anchor="middle" font-size="23"  fill="#1f1f1f">User Accounts</text>
+<g stroke="#b9b7ae" stroke-width="3" fill="none"><circle cx="170" cy="400" r="19"/><line x1="170" y1="419" x2="170" y2="485"/><line x1="139" y1="443" x2="201" y2="443"/><line x1="170" y1="485" x2="146" y2="527"/><line x1="170" y1="485" x2="194" y2="527"/></g>
+<text x="170" y="570" text-anchor="middle" font-size="25" font-weight="700" fill="#1f1f1f">Student/Staff</text>
+<g stroke="#b9b7ae" stroke-width="3" fill="none"><circle cx="170" cy="1080" r="19"/><line x1="170" y1="1099" x2="170" y2="1165"/><line x1="139" y1="1123" x2="201" y2="1123"/><line x1="170" y1="1165" x2="146" y2="1207"/><line x1="170" y1="1165" x2="194" y2="1207"/></g>
+<text x="170" y="1250" text-anchor="middle" font-size="25" font-weight="700" fill="#1f1f1f">Collection Worker</text>
+<g stroke="#b9b7ae" stroke-width="3" fill="none"><circle cx="1910" cy="720" r="19"/><line x1="1910" y1="739" x2="1910" y2="805"/><line x1="1879" y1="763" x2="1941" y2="763"/><line x1="1910" y1="805" x2="1886" y2="847"/><line x1="1910" y1="805" x2="1934" y2="847"/></g>
+<text x="1910" y="890" text-anchor="middle" font-size="25" font-weight="700" fill="#1f1f1f">Sustainability</text>
+<text x="1910" y="922" text-anchor="middle" font-size="25" font-weight="700" fill="#1f1f1f">Officer</text>
+<g stroke="#b9b7ae" stroke-width="3" fill="none"><circle cx="1910" cy="1000" r="19"/><line x1="1910" y1="1019" x2="1910" y2="1085"/><line x1="1879" y1="1043" x2="1941" y2="1043"/><line x1="1910" y1="1085" x2="1886" y2="1127"/><line x1="1910" y1="1085" x2="1934" y2="1127"/></g>
+<text x="1910" y="1170" text-anchor="middle" font-size="25" font-weight="700" fill="#1f1f1f">Administrator</text>
+</svg>

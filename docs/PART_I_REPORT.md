@@ -57,6 +57,7 @@
 | 0.12 | 21/12/2026 | Adam | Use case descriptions added for the remaining eight use cases (3.2.9 to 3.2.16): UC-02, UC-03, UC-04, UC-05, UC-06, UC-14, UC-15 and UC-16. Every use case in the diagram now has a full description. |
 | 0.13 | 21/12/2026 | Adam | Student survey dropped because the project brief does not require it: removed from the Gantt chart, WBS task 1.3 marked as dropped, risk R7 closed, survey note removed from Section 8 and from Aidan's responsibilities on the cover page. Remaining use case descriptions marked done on the Gantt chart and the progress note updated to Week 7. |
 | 0.14 | 21/12/2026 | Adam | Traceability table (Section 7) completed with rows for NFR-05, NFR-06, NFR-07, NFR-08 and NFR-11, so every NFR is traced. NFR-05 added to UC-07, because NFR-05 names the report form. |
+| 0.15 | 21/12/2026 | Adam | Use case diagram (3.2) redrawn as an image with UML stick-figure actors, replacing the Mermaid version. Administrator linked to UC-03 and UC-16; «include» Send Notification added for UC-02, UC-07 and Reset Password; Reset Password added as an «extend» of UC-01. Actor table (2.2) updated to match. Source in `docs/diagrams/`. |
 
 ---
 
@@ -219,8 +220,8 @@ On top of these core processes, the system adds the four Level 5 features from t
 | Student/Staff | UC-01 Log In, UC-02 Register Account, UC-03 Manage Own Profile, UC-07 Submit Waste Report, UC-08 Track Report Status, UC-16 View Notifications |
 | Collection Worker | UC-01 Log In, UC-03 Manage Own Profile, UC-11 View Assigned Tasks, UC-12 Update Task and Record Collection, UC-16 View Notifications |
 | Sustainability Officer | UC-01 Log In, UC-03 Manage Own Profile, UC-05 Manage Recycling Points, UC-06 Manage Bins, UC-13 Review and Resolve Reports, UC-09 Manage Collection Schedules, UC-10 Assign Collection Tasks, UC-14 View Performance Dashboard, UC-15 Generate Performance Report, UC-16 View Notifications |
-| Administrator | UC-01 Log In, UC-04 Manage User Accounts, UC-14 View Performance Dashboard, plus all officer use cases if needed |
-| Email Service (external system) | Sends emails triggered by UC-02, UC-10, UC-12 and UC-13 |
+| Administrator | UC-01 Log In, UC-03 Manage Own Profile, UC-04 Manage User Accounts, UC-14 View Performance Dashboard, UC-16 View Notifications, plus all officer use cases if needed |
+| Email Service (external system) | Sends emails triggered by UC-02, UC-07, UC-10, UC-12, UC-13 and Reset Password |
 
 ### 2.3 Assumptions and Dependencies
 - **A1.** The system covers one campus (MMU Cyberjaya) with up to 30 recycling points, 150 bins, 10 collection workers, 5 officers and around 5,000 registered users.
@@ -303,49 +304,14 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 
 **Use case diagram**
 
-The diagram uses standard UML use case notation: actors, use cases, a system boundary, and «include» and «extend» relationships (uml-diagrams.org, n.d.). It is drawn with Mermaid (Mermaid, n.d.).
+The diagram uses standard UML use case notation: actors, use cases, a system boundary, and «include» and «extend» relationships (uml-diagrams.org, n.d.). Lines between actors and use cases are plain associations; only «include» and «extend» relationships have arrows.
 
-```mermaid
-flowchart LR
-    SS(["👤 Student/Staff"])
-    CW(["👤 Collection Worker"])
-    SO(["👤 Sustainability Officer"])
-    AD(["👤 Administrator"])
-    EM[["Email Service"]]
+![Use case diagram for EcoBin MMU](diagrams/use-case-diagram.png)
 
-    subgraph SYS["EcoBin MMU (system boundary)"]
-        UC01((UC-01 Log In))
-        UC02((UC-02 Register Account))
-        UC03((UC-03 Manage Own Profile))
-        UC04((UC-04 Manage User Accounts))
-        UC05((UC-05 Manage Recycling Points))
-        UC06((UC-06 Manage Bins))
-        UC07((UC-07 Submit Waste Report))
-        UC08((UC-08 Track Report Status))
-        UC13((UC-13 Review and Resolve Reports))
-        UC09((UC-09 Manage Collection Schedules))
-        UC10((UC-10 Assign Collection Tasks))
-        UC11((UC-11 View Assigned Tasks))
-        UC12((UC-12 Update Task and Record Collection))
-        UC14((UC-14 View Performance Dashboard))
-        UC15((UC-15 Generate Performance Report))
-        UC16((UC-16 View Notifications))
-        UCN((Send Notification))
-    end
-
-    SS --- UC02 & UC01 & UC03 & UC07 & UC08 & UC16
-    CW --- UC01 & UC03 & UC11 & UC12 & UC16
-    SO --- UC01 & UC03 & UC05 & UC06 & UC13 & UC09 & UC10 & UC14 & UC15 & UC16
-    AD --- UC01 & UC04 & UC14
-
-    UC13 -. "«include»" .-> UCN
-    UC10 -. "«include»" .-> UCN
-    UC12 -. "«include»" .-> UCN
-    UC15 -. "«extend»" .-> UC14
-    UCN --- EM
-```
-
-> Note for the final PDF: redraw this in draw.io or StarUML with proper stick-figure actors and ovals. Mermaid has no native UML use case shapes. All use cases except UC-02 require the actor to be logged in (UC-01).
+**Relationships shown**
+- **«include» Send Notification:** UC-02 Register Account (verification email), UC-07 Submit Waste Report, UC-10 Assign Collection Tasks, UC-12 Update Task and Record Collection, UC-13 Review and Resolve Reports, and Reset Password (reset link). Send Notification uses the Email Service, an external system outside the boundary.
+- **«extend»:** Reset Password extends UC-01 Log In (alternative flow A3 in 3.2.1), and UC-15 Generate Performance Report extends UC-14 View Performance Dashboard.
+- All four actors are linked to UC-01 Log In. All use cases except UC-02 and Reset Password require the actor to be logged in.
 
 #### 3.2.1 Use Case 1: Log In
 
