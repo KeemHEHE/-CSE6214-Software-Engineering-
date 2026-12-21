@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="700" viewBox="0 0 1500 700">
 <rect x="0" y="0" width="1500" height="700" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
-<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 6: Task Assignment</text>
-<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-10 · Sustainability Officer · desktop · Owner: Hafiy</text>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 6: Task Assignment (Laptop)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-10 · Sustainability Officer · laptop browser · Owner: Hafiy</text>
 <rect x="30" y="100" width="1060" height="570" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
 <rect x="30" y="100" width="1060" height="30" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
 <circle cx="48" cy="115" r="5" fill="#f87171" stroke="none"/>
@@ -19,7 +19,7 @@
 <text x="560" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Points &amp; Bins</text>
 <text x="694" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Map</text>
 <text x="748" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Users</text>
-<text x="970" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">🔔  Siti (Officer) ▾</text>
+<text x="1070" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">🔔  Siti (Officer) ▾</text>
 <text x="54" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Task assignment</text>
 <rect x="354" y="200" width="170" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
 <text x="364" y="222.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Wed 13/01/2027</text>
