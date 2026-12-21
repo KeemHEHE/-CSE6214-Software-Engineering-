@@ -52,6 +52,7 @@
 | 0.7 | 16/12/2026 | Adam | Cover page completed (group G03, Wong Tian Yang as Member 2) and draft note removed. Placeholder names "Member 2" and "Member 3" replaced with Tian Yang and Aidan in the scope, work breakdown, architecture ownership and screen tables. Adam's AI tracker entries for Weeks 2, 3 and 6 added; tracker entries labelled by member. |
 | 0.8 | 16/12/2026 | Adam | Gantt chart updated to Week 6: done, in-progress and late tasks marked, task dependencies added, new tasks for the remaining use case descriptions and for redrawing diagrams as images, MS3 and MS5 milestones shown. Progress note rewritten for Week 6. |
 | 0.9 | 16/12/2026 | Aidan | Full use case description for UC-08 Track Report Status added (3.2.8). In-text citations added in Sections 1.4, 1.5, 3, 3.2 and 5; references checked and two added (Agile Business Consortium, Mermaid). Email Service row in 2.2 corrected to match the use case diagram. Aidan's AI tracker entries for Weeks 2 to 6 added. |
+| 0.10 | 21/12/2026 | Adam | Use case descriptions added for the remaining eight use cases (3.2.9 to 3.2.16): UC-02, UC-03, UC-04, UC-05, UC-06, UC-14, UC-15 and UC-16. Every use case in the diagram now has a full description. |
 
 ---
 
@@ -445,6 +446,110 @@ flowchart LR
 | | Postconditions | User has viewed report status, history, and reward points progress. |
 | Alternative flows and exceptions | | **A1 No reports submitted:** at step 2, if the user has no submitted reports, the system displays an empty state with a shortcut button to **Report a Problem**.<br>**E1 Unauthorized access:** at step 3, if a user attempts to access a report belonging to another user, the system denies access and shows an error message. |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09 |
+
+#### 3.2.9 Use Case 9: Register Account
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-02** |
+| Actors | | Student/Staff, Email Service |
+| Trigger | | A new user opens the system and clicks **Register** on the login page. |
+| Preconditions | | The user is not logged in and has an MMU email address (`@student.mmu.edu.my` or `@mmu.edu.my`). |
+| Normal Flow | Description | 1. System shows the registration form.<br>2. User enters name, MMU email, phone number and password, then types the password again to confirm it.<br>3. User clicks **Register**.<br>4. System checks that the email is in an MMU domain and is not already registered, and that the password meets the minimum length.<br>5. System saves the account with role Student/Staff and status Unverified, with the password stored as a bcrypt hash.<br>6. System sends a verification link to the email address through the Email Service (FR-02).<br>7. User opens the link. System sets the account to Active and shows a message saying they can now log in. |
+| | Postconditions | A verified Student/Staff account exists, and the user can log in (UC-01). |
+| Alternative flows and exceptions | | **A1 Link expired or lost:** user asks for a new link from the login page (UC-01 A2). The system sends a new link and the old one stops working.<br>**E1 Email outside MMU domains:** at step 4 the system shows "Please use your MMU email" and does not save (FR-01).<br>**E2 Email already registered:** system shows a message and offers a link to the login page.<br>**E3 Passwords do not match, or password too short:** system highlights the field and does not save. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
+
+#### 3.2.10 Use Case 10: Manage Own Profile
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-03** |
+| Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
+| Trigger | | User clicks **My Profile** in the main menu. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. System shows the user's name, email, phone number and role. Email and role are read-only.<br>2. User edits their name or phone number.<br>3. User clicks **Save**.<br>4. System validates the input, saves the changes and shows a confirmation. |
+| | Postconditions | The user's profile shows the new details. |
+| Alternative flows and exceptions | | **A1 Change password:** at step 2 the user clicks **Change Password**, enters their current password and the new one twice. The system checks the current password, saves the new hash and keeps the user logged in.<br>**E1 Wrong current password:** system shows an error and keeps the old password.<br>**E2 Invalid input:** an empty name or a badly formatted phone number is highlighted and not saved. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
+
+#### 3.2.11 Use Case 11: Manage User Accounts
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-04** |
+| Actors | | Administrator |
+| Trigger | | Administrator opens **User Management**. |
+| Preconditions | | Administrator is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists all users with name, email, role and status. The administrator can search by name or email and filter by role.<br>2. Administrator clicks **Add User** to create a Collection Worker or Sustainability Officer account.<br>3. Administrator enters name, email, phone, role and a temporary password.<br>4. System validates the input, stores the password as a bcrypt hash and creates the account as Active.<br>5. System shows the new account in the list, and the administrator gives the temporary password to the new user, who changes it in UC-03. |
+| | Postconditions | The new staff account exists with the chosen role and can log in (UC-01). |
+| Alternative flows and exceptions | | **A1 Change role:** administrator selects a user and picks a new role. The new role applies from the user's next request (FR-08).<br>**A2 Deactivate:** administrator deactivates an account. The user can no longer log in, and if they are a worker, their open tasks go back to the unassigned list (UC-10 E2). Accounts are deactivated, not deleted, so their reports and records stay in the history.<br>**A3 Reactivate:** administrator sets an inactive account back to Active.<br>**E1 Email already in use:** system shows a message and does not create the account.<br>**E2 Own account:** the system does not let the administrator deactivate their own account or remove their own Administrator role. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-09 |
+
+#### 3.2.12 Use Case 12: Manage Recycling Points
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-05** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens **Points and Bins**. |
+| Preconditions | | Officer is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists recycling points with name, building, floor or area, number of bins and status.<br>2. Officer clicks **Add Point**.<br>3. Officer enters name, building, floor or area description, and map coordinates (typed in or picked on the campus map).<br>4. Officer clicks **Save**.<br>5. System validates the input, saves the point as Active, and shows it in the list and on the campus map (OPT-02). |
+| | Postconditions | The new point is active and can have bins added to it (UC-06). Students see it in the Recycling Points list (FR-12). |
+| Alternative flows and exceptions | | **A1 Edit:** officer changes a point's details. Existing reports, tasks and records keep their link to the point.<br>**A2 Deactivate:** officer deactivates a point. It no longer appears in the report form or the public list, and no new tasks are generated for it. Points are deactivated, not deleted.<br>**E1 Missing name or building:** system highlights the field and does not save.<br>**E2 Duplicate name:** if an active point with the same name already exists, the system shows a message and does not save.<br>**E3 Open tasks on deactivation:** if the point has tasks that are not finished, the system warns the officer and asks them to confirm. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.13 Use Case 13: Manage Bins
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-06** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens a recycling point from **Points and Bins** and goes to its bins. |
+| Preconditions | | Officer is logged in (UC-01). The recycling point exists and is active. |
+| Normal Flow | Description | 1. System lists the bins at the point with waste type, capacity, fill status and status.<br>2. Officer clicks **Add Bin**.<br>3. Officer selects a waste type (paper, plastic, metal, glass, e-waste, general) and enters the capacity in litres.<br>4. Officer clicks **Save**.<br>5. System saves the bin as Active with fill status Empty and generates a unique QR code for it (FR-11).<br>6. Officer downloads or prints the QR code to stick on the bin. |
+| | Postconditions | The bin is active at the point, and scanning its QR code opens the report form with the bin already selected (UC-07). |
+| Alternative flows and exceptions | | **A1 Edit:** officer changes the capacity or sets the fill status by hand, for example after a check on site.<br>**A2 Deactivate:** officer deactivates a removed bin. Its QR code then shows a message that the bin is no longer in use. Bins are deactivated, not deleted.<br>**A3 Reprint QR code:** officer opens a bin and downloads its existing QR code again. The code itself does not change.<br>**E1 Invalid capacity:** a capacity of zero or less is rejected.<br>**E2 Missing waste type:** system highlights the field and does not save. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.14 Use Case 14: View Performance Dashboard
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-14** |
+| Actors | | Sustainability Officer, Administrator |
+| Trigger | | Officer or administrator logs in (the dashboard is their home page) or clicks **Dashboard**. |
+| Preconditions | | User is logged in (UC-01) as a Sustainability Officer or Administrator. |
+| Normal Flow | Description | 1. System shows the dashboard for the current month by default.<br>2. System shows the total weight collected by waste type and by recycling point (FR-26).<br>3. System shows the number of open reports, the overdue tasks, and the average time to resolve a report (FR-27).<br>4. User picks a different date range.<br>5. System recalculates and redraws all figures for that range. |
+| | Postconditions | The user has seen the performance figures for the chosen range. No data is changed. |
+| Alternative flows and exceptions | | **A1 Trend analysis (OPT-03):** user opens the **Trends** tab. The system shows weekly and monthly charts of weight by waste type and flags any point whose weekly weight is more than 30% above its 4-week average.<br>**A2 Drill down:** user clicks an overdue task or an open report and the system opens it (UC-10 or UC-13).<br>**A3 Export:** user clicks **Export** (extend: UC-15).<br>**E1 No data in range:** system shows zero totals and a message that no collections were recorded.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
+| Non-functional requirements | | NFR-05, NFR-08 |
+
+#### 3.2.15 Use Case 15: Generate Performance Report
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-15** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer clicks **Export** on the dashboard (extends UC-14). |
+| Preconditions | | Officer is logged in (UC-01) and is viewing the dashboard. |
+| Normal Flow | Description | 1. System asks for the month to report on and the format (PDF or CSV).<br>2. Officer picks the month and format and clicks **Generate**.<br>3. System collects the weight collected by waste type and point, the number of tasks completed and missed, and the report figures for that month.<br>4. System creates the file and the browser downloads it. |
+| | Postconditions | The officer has a monthly performance report file. No data in the system is changed. |
+| Alternative flows and exceptions | | **A1 Current month:** if the officer picks the current month, the report covers the 1st up to today and its title says it is partial.<br>**E1 No data for the month:** system still creates the file, with zero totals and a note that no collections were recorded.<br>**E2 Generation fails:** system shows an error and asks the officer to try again. No partial file is downloaded. |
+| Non-functional requirements | | NFR-03, NFR-05 |
+
+#### 3.2.16 Use Case 16: View Notifications
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-16** |
+| Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
+| Trigger | | User clicks the bell icon in the top bar, which shows the number of unread notifications. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists the user's notifications, newest first, with unread ones highlighted.<br>2. User clicks a notification.<br>3. System marks it as read and opens the related item: a report for a reporter or officer (UC-08 or UC-13), or a task for a worker (UC-11).<br>4. System lowers the unread count on the bell icon. |
+| | Postconditions | The opened notification is marked as read (FR-30). |
+| Alternative flows and exceptions | | **A1 Mark all as read:** user clicks **Mark all as read** and the system sets every notification to read.<br>**A2 No notifications:** system shows a message that there is nothing new.<br>**A3 Escalation notice (officers):** an officer sees a notification for a High priority report that has had no action for 4 working hours (FR-31) and opens it to review the report.<br>**E1 Item no longer available:** if the linked report or task has been reassigned away from the user, the system shows a message and only marks the notification as read. |
+| Non-functional requirements | | NFR-06, NFR-08 |
 
 ---
 
