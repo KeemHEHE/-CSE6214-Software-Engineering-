@@ -9,7 +9,7 @@
 |---|---|---|
 | Mohammad Adam Hakeem bin Mohd Adha Taufek | 252UC242PM | **Role:** Project lead<br>**Actor:** Administrator<br>**Modules:** M1 User Management, M5 Notifications<br>**Use cases:** UC-01 to UC-04, UC-16<br>**Level 5:** OPT-02 Campus map and collection status tracking<br>**Diagrams:** System architecture<br>**Report sections:** 1.1 to 1.5, 5, 7<br>**Other:** Project setup, final PDF |
 | Wong Tian Yang | 252UC2425U | **Actor:** Sustainability Officer<br>**Modules:** M2 Recycling Point and Bin Management, M5 Dashboard and Export<br>**Use cases:** UC-05, UC-06, UC-14, UC-15<br>**Level 5:** OPT-03 Waste trend analysis<br>**Diagrams:** ERD<br>**Report sections:** 4<br>**Other:** Database script and seed data |
-| Aidan Khaliq bin Shahnazaruddin | 252UC242NE | **Actor:** Student/Staff<br>**Modules:** M3 Waste Reporting and Collection Management<br>**Use cases:** UC-07, UC-08, UC-13<br>**Level 5:** OPT-01 Recycling rewards and points<br>**Diagrams:** Use case diagram<br>**Report sections:** 2, 3.2 diagram, 8<br>**Other:** Requirements survey |
+| Aidan Khaliq bin Shahnazaruddin | 252UC242NE | **Actor:** Student/Staff<br>**Modules:** M3 Waste Reporting and Collection Management<br>**Use cases:** UC-07, UC-08, UC-13<br>**Level 5:** OPT-01 Recycling rewards and points<br>**Diagrams:** Use case diagram<br>**Report sections:** 2, 3.2 diagram, 8<br>**Other:** References and citation check |
 | Muhammad Hafiy Al-Hafiizh bin Johari | 252UC242QY | **Actor:** Collection Worker<br>**Modules:** M4 Collection Scheduling and Assignment<br>**Use cases:** UC-09 to UC-12<br>**Level 5:** OPT-04 Collection route optimisation<br>**Diagrams:** Gantt chart, wireframes, navigation flow<br>**Report sections:** 1.6, 6<br>**Other:** Keep Gantt chart and risks updated weekly |
 
 > Note: each member also writes the FRs, NFRs and use case descriptions for their own modules (Section 3) and their own weekly AI tracker entry (Section 9). M5 is split in two: Adam owns notifications and Tian Yang owns the dashboard and export, so that everyone has a similar amount of code to defend in Part II.
@@ -55,6 +55,7 @@
 | 0.10 | 19/12/2026 | Hafiy | Wireframes 7 (My Reports and Report Detail) and 8 (Leaderboard) added. Every wireframe now drawn in a laptop and an iPhone version. Hafiy's Week 3 and Week 5 tracker entries completed. |
 | 0.11 | 19/12/2026 | Hafiy | Wireframes 9 to 13 added (Log In and Register, User Management, Campus Map, Points and Bins, Notifications), so every screen in the navigation flow has a wireframe. Wireframes bar marked done on the Gantt chart. Risk register updated to Week 6 (new risk R9). |
 | 0.12 | 21/12/2026 | Adam | Use case descriptions added for the remaining eight use cases (3.2.9 to 3.2.16): UC-02, UC-03, UC-04, UC-05, UC-06, UC-14, UC-15 and UC-16. Every use case in the diagram now has a full description. |
+| 0.13 | 21/12/2026 | Adam | Student survey dropped because the project brief does not require it: removed from the Gantt chart, WBS task 1.3 marked as dropped, risk R7 closed, survey note removed from Section 8 and from Aidan's responsibilities on the cover page. Remaining use case descriptions marked done on the Gantt chart and the progress note updated to Week 7. |
 
 ---
 
@@ -116,7 +117,7 @@ Reasons for this choice:
 |---|---|---|---|
 | 1.1 | Form group, agree on roles and tools (GitHub, WhatsApp) | All | 1–2 |
 | 1.2 | Background, problem statement, scope, development process | Adam | 2 |
-| 1.3 | Requirements elicitation (short survey of 10+ students, interview with facilities if possible) | Aidan | 2–3 |
+| 1.3 | Requirements elicitation (student survey). Dropped on 21/12/2026 because the project brief does not require it; the requirements come from the brief and the group's own analysis (see R7). | Aidan | — |
 | 1.4 | FR/NFR list and prioritisation | Each member for own modules; Adam merges | 3 |
 | 1.5 | Use case diagram and use case descriptions | Aidan (diagram, Section 2), each member (own UCs) | 3–4 |
 | 1.6 | ERD and data dictionary | Tian Yang | 4–5 |
@@ -149,18 +150,17 @@ Reasons for this choice:
 
 ```mermaid
 gantt
-    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 16/12/2026 (Week 6)
+    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 21/12/2026 (Week 7)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     todayMarker off
     section Part I
     Group formation                      :done,   p1, 2026-11-10, 2026-11-20
     Background and scope                 :done,   p2, 2026-11-16, 7d
-    Requirements elicitation (survey)    :crit, active, p3, 2026-11-16, 2026-12-20
     FR/NFR and prioritisation            :done,   p4, after p2, 7d
     Use case diagram and principal UCs   :done,   p5, after p2, 14d
     MS2 requirements baseline            :done, milestone, m2, 2026-12-06, 0d
-    Remaining use case descriptions      :crit, active, p5b, 2026-12-14, 2026-12-20
+    Remaining use case descriptions      :done,   p5b, 2026-12-14, 2026-12-21
     ERD and data dictionary              :done,   p6, after p4, 14d
     Architecture                         :done,   p7, 2026-12-07, 7d
     Wireframes                           :done,   p8, 2026-12-07, 2026-12-19
@@ -180,7 +180,7 @@ gantt
     Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 6 (16/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram with the principal use case descriptions, the ERD and the architecture are done, and the project skeleton for Part II was set up early in Week 3. Two items are behind: the student survey (planned for Weeks 2–3, missed the 13/12/2026 target in R7) and descriptions for the remaining use cases; both are now due by MS3 on 20/12/2026. The traceability review and redrawing the diagrams as images run this week. All 13 wireframes, each in a laptop and an iPhone version, were finished on 19/12/2026. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 7 (21/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 13 wireframes (each in a laptop and an iPhone version, finished 19/12/2026) are done. Descriptions for all 16 use cases were finished on 21/12/2026, one day after MS3. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and redrawing the diagrams as images are still in progress and are due before the final review. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
@@ -192,7 +192,7 @@ gantt
 | R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. On 16/12/2026 two pull requests based on old copies of the report (PR #2, PR #4) were closed without merging so they did not undo newer work; members now pull `main` before starting. |
 | R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11. |
 | R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
-| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Late. The 13/12/2026 target was missed; new target 20/12/2026 (MS3). |
+| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
 | R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
 | R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | New in Week 6. |
 
@@ -1043,7 +1043,7 @@ Sommerville, I. (2016) *Software Engineering*. 10th edn. Harlow: Pearson.
 
 uml-diagrams.org (n.d.) *UML Use Case Diagrams*. Available at: https://www.uml-diagrams.org/use-case-diagrams.html (Accessed: 18 November 2026).
 
-> Add any survey or interview carried out in Week 2–3, and cite any tools used for diagrams (draw.io, Figma, Mermaid).
+> Add a draw.io reference once the use case diagram and ERD are redrawn as images.
 
 ---
 
