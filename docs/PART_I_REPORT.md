@@ -56,6 +56,7 @@
 | 0.11 | 19/12/2026 | Hafiy | Wireframes 9 to 13 added (Log In and Register, User Management, Campus Map, Points and Bins, Notifications), so every screen in the navigation flow has a wireframe. Wireframes bar marked done on the Gantt chart. Risk register updated to Week 6 (new risk R9). |
 | 0.12 | 21/12/2026 | Adam | Use case descriptions added for the remaining eight use cases (3.2.9 to 3.2.16): UC-02, UC-03, UC-04, UC-05, UC-06, UC-14, UC-15 and UC-16. Every use case in the diagram now has a full description. |
 | 0.13 | 21/12/2026 | Adam | Student survey dropped because the project brief does not require it: removed from the Gantt chart, WBS task 1.3 marked as dropped, risk R7 closed, survey note removed from Section 8 and from Aidan's responsibilities on the cover page. Remaining use case descriptions marked done on the Gantt chart and the progress note updated to Week 7. |
+| 0.14 | 21/12/2026 | Adam | Traceability table (Section 7) completed with rows for NFR-05, NFR-06, NFR-07, NFR-08 and NFR-11, so every NFR is traced. NFR-05 added to UC-07, because NFR-05 names the report form. |
 
 ---
 
@@ -370,7 +371,7 @@ flowchart LR
 | Normal Flow | Description | 1. System shows the report form. If opened from a QR code, the point and bin are pre-filled.<br>2. User selects the recycling point and, optionally, the bin.<br>3. User selects a category and types a short description (max 500 characters).<br>4. User optionally attaches a photo.<br>5. User clicks **Submit**.<br>6. System validates the input, saves the report with status Submitted and a timestamp, and shows a reference number.<br>7. System notifies officers of the new report (include: Send Notification). |
 | | Postconditions | A new report exists with status Submitted and appears in the reporter's My Reports and the officer's review queue. |
 | Alternative flows and exceptions | | **A1 Possible duplicate:** at step 5, if an open report for the same bin and category exists from the last 24 hours, the system shows it and asks "Submit anyway?" The user can cancel or continue (FR-18).<br>**E1 Invalid photo:** if the file is not JPG/PNG or is over 5 MB, the system rejects it and keeps the other fields filled in.<br>**E2 Missing fields:** system highlights the missing point or category and does not submit. |
-| Non-functional requirements | | NFR-04, NFR-07, NFR-08, NFR-09 |
+| Non-functional requirements | | NFR-04, NFR-05, NFR-07, NFR-08, NFR-09 |
 
 #### 3.2.3 Use Case 3: Review and Resolve Reports
 
@@ -1007,9 +1008,15 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | OPT-04 | UC-11 | COLLECTION_TASK, RECYCLING_POINT | M4 / Today's Tasks (suggested order) |
 | NFR-01 to NFR-04 | UC-01, UC-07 | USER, WASTE_REPORT | M1 middleware, data access layer |
 | NFR-09, NFR-10 | UC-12, UC-13 | STATUS_LOG, COLLECTION_RECORD | Data access layer |
+| NFR-05 | UC-07, UC-08, UC-10, UC-11, UC-12, UC-14, UC-15 | WASTE_REPORT, COLLECTION_TASK, COLLECTION_RECORD | M3, M4, M5 / Report a Problem, Today's Tasks, Dashboard |
+| NFR-06 | UC-10, UC-11, UC-13, UC-16, Send Notification | NOTIFICATION | M5 notifications / Notifications (bell icon) |
+| NFR-07 | UC-07 | WASTE_REPORT | M3 / Report a Problem (Wireframe 1) |
+| NFR-08 | UC-02, UC-03, UC-07, UC-08, UC-11, UC-12, UC-14, UC-16 | None (layout only) | Client / all screens (laptop and iPhone wireframes) |
+| NFR-11 | All | All | Backend modules M1 to M5 and the shared data access layer (Section 5) |
 
 **Consistency check**
 - Every FR maps to at least one use case, one entity and one subsystem.
+- Every NFR maps to at least one use case or subsystem. NFR-11 applies to the whole backend rather than to one use case.
 - Every use case in the diagram appears in the actor table (2.2) and the traceability table.
 - Every entity in the ERD is used by at least one FR.
 
