@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.17 (draft) / 22/12/2026
+- **Version:** 0.18 (draft) / 22/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -60,6 +60,7 @@
 | 0.15 | 21/12/2026 | Adam | Use case diagram (3.2) redrawn as an image with UML stick-figure actors, replacing the Mermaid version. Administrator linked to UC-03 and UC-16; «include» Send Notification added for UC-02, UC-07 and Reset Password; Reset Password added as an «extend» of UC-01. Actor table (2.2) updated to match. Source in `docs/diagrams/`. |
 | 0.16 | 22/12/2026 | Adam | System architecture diagram (Section 5) redrawn as an image, replacing the Mermaid version. Same tiers, modules and connections as before. Source in `docs/diagrams/`. |
 | 0.17 | 22/12/2026 | Adam | Adam's AI tracker entries for Weeks 4 and 7 added to Section 9, and the Week 6 reflection completed. Cover page version updated. |
+| 0.18 | 22/12/2026 | Adam | ERD (4.1) redrawn as an image in crow's-foot notation, replacing the Mermaid version. Same 11 entities, columns and 20 relationships; nullable and unique columns marked, and enum values moved to a table under the diagram. Source in `docs/diagrams/`. |
 
 ---
 
@@ -529,141 +530,21 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 ### 4.1 ERD
 
-```mermaid
-erDiagram
-    USER ||--o{ WASTE_REPORT : "submits"
-    USER |o--o{ COLLECTION_TASK : "is assigned"
-    USER ||--o{ COLLECTION_SCHEDULE : "creates"
-    USER ||--o{ NOTIFICATION : "receives"
-    USER ||--o{ STATUS_LOG : "makes change"
-    WASTE_REPORT |o--o{ STATUS_LOG : "has history"
-    COLLECTION_TASK |o--o{ STATUS_LOG : "has history"
-    RECYCLING_POINT ||--o{ BIN : "contains"
-    RECYCLING_POINT ||--o{ WASTE_REPORT : "is location of"
-    RECYCLING_POINT ||--o{ COLLECTION_SCHEDULE : "has"
-    RECYCLING_POINT ||--o{ COLLECTION_TASK : "is collected in"
-    BIN |o--o{ WASTE_REPORT : "is subject of"
-    BIN ||--o{ COLLECTION_RECORD : "has"
-    COLLECTION_SCHEDULE ||--|{ SCHEDULE_DAY : "runs on"
-    COLLECTION_SCHEDULE |o--o{ COLLECTION_TASK : "generates"
-    WASTE_REPORT |o--o| COLLECTION_TASK : "creates"
-    WASTE_REPORT |o--o{ WASTE_REPORT : "duplicate of"
-    COLLECTION_TASK ||--o{ COLLECTION_RECORD : "produces"
-    USER ||--o{ REWARD_TRANSACTION : "earns"
-    WASTE_REPORT |o--o| REWARD_TRANSACTION : "awards"
+![Entity relationship diagram for EcoBin MMU](diagrams/erd-diagram.png)
 
-    USER {
-        int user_id PK
-        varchar name
-        varchar email UK
-        varchar password_hash
-        varchar phone
-        enum role "STUDENT_STAFF, WORKER, OFFICER, ADMIN"
-        enum status "PENDING, ACTIVE, LOCKED, INACTIVE"
-        int failed_logins
-        datetime locked_until "nullable"
-        varchar verify_token_hash "nullable"
-        varchar reset_token_hash "nullable"
-        datetime reset_expires_at "nullable"
-        boolean email_notify
-        datetime created_at
-    }
-    RECYCLING_POINT {
-        int point_id PK
-        varchar name
-        varchar building
-        varchar area_description
-        decimal latitude
-        decimal longitude
-        boolean is_active
-    }
-    BIN {
-        int bin_id PK
-        int point_id FK
-        enum waste_type "PAPER, PLASTIC, METAL, GLASS, EWASTE, GENERAL"
-        int capacity_litres
-        enum fill_status "EMPTY, HALF, FULL, OVERFLOWING, DAMAGED"
-        varchar qr_code UK
-        datetime last_emptied_at
-        boolean is_active
-    }
-    WASTE_REPORT {
-        int report_id PK
-        int reporter_id FK
-        int point_id FK
-        int bin_id FK "nullable"
-        int duplicate_of_id FK "nullable"
-        enum category "FULL_BIN, OVERFLOW, DAMAGED_BIN, CONTAMINATION, ILLEGAL_DUMPING, OTHER"
-        varchar description
-        varchar photo_path "nullable"
-        enum priority "LOW, MEDIUM, HIGH"
-        enum status "SUBMITTED, UNDER_REVIEW, ASSIGNED, RESOLVED, REJECTED, DUPLICATE"
-        datetime created_at
-        datetime resolved_at
-    }
-    COLLECTION_SCHEDULE {
-        int schedule_id PK
-        int point_id FK
-        int created_by FK
-        enum waste_type
-        time time_slot
-        boolean is_active
-    }
-    SCHEDULE_DAY {
-        int schedule_id PK, FK
-        enum day_of_week PK "MON, TUE, WED, THU, FRI, SAT"
-    }
-    COLLECTION_TASK {
-        int task_id PK
-        int point_id FK
-        int schedule_id FK "nullable"
-        int report_id FK "nullable, unique"
-        int worker_id FK "nullable"
-        enum waste_type "nullable = all bins at point"
-        date scheduled_date
-        enum priority "LOW, MEDIUM, HIGH"
-        enum status "UNASSIGNED, ASSIGNED, IN_PROGRESS, COMPLETED, MISSED"
-        datetime started_at
-        datetime completed_at
-        varchar remarks
-    }
-    COLLECTION_RECORD {
-        int record_id PK
-        int task_id FK "UK with bin_id"
-        int bin_id FK
-        decimal weight_kg
-        enum fill_status_after
-        datetime recorded_at
-    }
-    NOTIFICATION {
-        int notification_id PK
-        int user_id FK
-        varchar type
-        varchar message
-        varchar link
-        boolean is_read
-        datetime created_at
-    }
-    REWARD_TRANSACTION {
-        int txn_id PK
-        int user_id FK
-        int report_id FK "nullable, unique"
-        int points
-        varchar reason
-        datetime created_at
-    }
-    STATUS_LOG {
-        int log_id PK
-        int report_id FK "nullable"
-        int task_id FK "nullable"
-        varchar old_status
-        varchar new_status
-        int changed_by FK
-        datetime changed_at
-    }
-```
+The diagram uses crow's-foot notation, with a key at the bottom. Columns of type `enum` accept only these values:
 
-> Note for the final PDF: export this as an image, or redraw in draw.io with crow's foot notation.
+| Column | Allowed values |
+|---|---|
+| `USER.role` | STUDENT_STAFF, WORKER, OFFICER, ADMIN |
+| `USER.status` | PENDING, ACTIVE, LOCKED, INACTIVE |
+| `waste_type` (BIN, COLLECTION_SCHEDULE, COLLECTION_TASK) | PAPER, PLASTIC, METAL, GLASS, EWASTE, GENERAL |
+| `BIN.fill_status`, `COLLECTION_RECORD.fill_status_after` | EMPTY, HALF, FULL, OVERFLOWING, DAMAGED |
+| `WASTE_REPORT.category` | FULL_BIN, OVERFLOW, DAMAGED_BIN, CONTAMINATION, ILLEGAL_DUMPING, OTHER |
+| `priority` (WASTE_REPORT, COLLECTION_TASK) | LOW, MEDIUM, HIGH |
+| `WASTE_REPORT.status` | SUBMITTED, UNDER_REVIEW, ASSIGNED, RESOLVED, REJECTED, DUPLICATE |
+| `COLLECTION_TASK.status` | UNASSIGNED, ASSIGNED, IN_PROGRESS, COMPLETED, MISSED |
+| `SCHEDULE_DAY.day_of_week` | MON, TUE, WED, THU, FRI, SAT |
 
 ### 4.2 Entities
 
