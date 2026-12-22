@@ -181,7 +181,8 @@ export function ReportsQueuePage() {
             Priority:{' '}
             <select
               value={detail.priority}
-              disabled={isClosed}
+              disabled={detail.status !== 'SUBMITTED'}
+              title={detail.status !== 'SUBMITTED' ? 'Priority can only be set on a newly submitted report' : undefined}
               onChange={(e) =>
                 act(() => api.setReportPriority(detail.report_id, e.target.value as (typeof PRIORITIES)[number]), 'Priority updated.')
               }

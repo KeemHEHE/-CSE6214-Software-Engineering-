@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1000" viewBox="0 0 1320 1000">
+<rect x="0" y="0" width="1320" height="1000" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 10: User Management (iPhone)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-04 · Administrator · iPhone (390 × 844) · Owner: Adam</text>
+<rect x="30" y="100" width="410" height="864" rx="58" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+<rect x="40" y="110" width="390" height="844" rx="48" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="173.0" y="121" width="124" height="36" rx="18" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="90" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">9:41</text>
+<rect x="338" y="140" width="4" height="6" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="344" y="137" width="4" height="9" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="350" y="134" width="4" height="12" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="356" y="131" width="4" height="15" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="370" y="132" width="26" height="13" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+<rect x="372" y="134" width="19" height="9" rx="2" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="40" y="164" width="390" height="52" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1"/>
+<line x1="40" y1="216" x2="430" y2="216" stroke="#9ca3af" stroke-width="1"/>
+<rect x="62" y="182" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="188" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="194" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="94" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Users</text>
+<text x="384" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">🔔</text>
+<circle cx="402" cy="182" r="8" fill="#dc2626" stroke="none"/>
+<text x="402" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="168.0" y="940" width="134" height="5" rx="3" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="71" y="232" width="248" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="81" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Search name or email</text>
+<rect x="329" y="232" width="70" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="364.0" y="254.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">+ New</text>
+<circle cx="411" cy="249" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="253" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="71" y="282" width="50" height="28" rx="14" fill="#ecfdf5" stroke="#15803d" stroke-width="1"/>
+<text x="96.0" y="301" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">All</text>
+<rect x="129" y="282" width="82" height="28" rx="14" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="170.0" y="301" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Workers</text>
+<rect x="219" y="282" width="90" height="28" rx="14" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="264.0" y="301" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Officers</text>
+<rect x="317" y="282" width="90" height="28" rx="14" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="362.0" y="301" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f2937" text-anchor="middle">Students</text>
+<circle cx="411" cy="296" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="300" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="71" y="326" width="328" height="66" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="352" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Siti Rahman</text>
+<text x="85" y="373" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">siti@mmu.edu.my · Officer</text>
+<rect x="321" y="340" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="353.0" y="355" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="71" y="402" width="328" height="66" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="85" y="428" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Ali Hassan</text>
+<text x="85" y="449" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">ali@mmu.edu.my · Worker</text>
+<rect x="321" y="416" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="353.0" y="431" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="71" y="478" width="328" height="66" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="504" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Mei Ling</text>
+<text x="85" y="525" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">meiling@mmu.edu.my · Worker</text>
+<rect x="321" y="492" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="353.0" y="507" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="71" y="554" width="328" height="66" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="580" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#6b7280" text-anchor="start">Kumar Raj</text>
+<text x="85" y="601" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">kumar@mmu.edu.my · Worker</text>
+<rect x="305" y="568" width="80" height="20" rx="10" fill="#6b728022" stroke="#6b7280" stroke-width="1"/>
+<text x="345.0" y="583" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">INACTIVE</text>
+<circle cx="411" cy="587" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="591" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="71" y="630" width="328" height="66" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="656" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Dev Patel</text>
+<text x="85" y="677" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">dev@student.mmu.edu.my · Student/Staff</text>
+<rect x="321" y="644" width="64" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="353.0" y="659" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">ACTIVE</text>
+<rect x="480" y="100" width="410" height="864" rx="58" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+<rect x="490" y="110" width="390" height="844" rx="48" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="623.0" y="121" width="124" height="36" rx="18" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="540" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">9:41</text>
+<rect x="788" y="140" width="4" height="6" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="794" y="137" width="4" height="9" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="800" y="134" width="4" height="12" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="806" y="131" width="4" height="15" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="820" y="132" width="26" height="13" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+<rect x="822" y="134" width="19" height="9" rx="2" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="490" y="164" width="390" height="52" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1"/>
+<line x1="490" y1="216" x2="880" y2="216" stroke="#9ca3af" stroke-width="1"/>
+<rect x="512" y="182" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="512" y="188" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="512" y="194" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="544" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">Edit user</text>
+<rect x="618.0" y="940" width="134" height="5" rx="3" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="521" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Full name</text>
+<rect x="521" y="246" width="328" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="531" y="268.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Ali Hassan</text>
+<rect x="521" y="312" width="328" height="34" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="521" y="304" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">MMU email</text>
+<text x="531" y="334" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">ali@mmu.edu.my</text>
+<circle cx="861" cy="329" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="333" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="521" y="370" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Role</text>
+<rect x="521" y="378" width="328" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="531" y="400.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Collection Worker</text>
+<text x="833" y="400.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<circle cx="861" cy="395" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="399" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="521" y="454" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="start">Account active</text>
+<rect x="805" y="438" width="44" height="24" rx="12" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<circle cx="837" cy="450" r="9" fill="#ffffff" stroke="none"/>
+<circle cx="861" cy="450" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="454" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="521" y="488" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">Last login: 18/12/2026 07:42</text>
+<rect x="521" y="518" width="328" height="44" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="685.0" y="545.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save changes</text>
+<rect x="521" y="574" width="328" height="40" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="685.0" y="599.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Cancel</text>
+<text x="685" y="660" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">Only the administrator can open this page (FR-08).</text>
+<circle cx="861" cy="656" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="660" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="930" y="140" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="941" cy="166" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="962" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Search by name or email. '+ New' creates a worker</text>
+<text x="962" y="188" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">or officer account (FR-07); students and staff</text>
+<text x="962" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">register themselves.</text>
+<circle cx="941" cy="234" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="962" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Filter by role.</text>
+<circle cx="941" cy="266" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="962" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Inactive accounts stay in the list, greyed out.</text>
+<text x="962" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">They cannot log in, but their history is kept</text>
+<text x="962" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(NFR-09).</text>
+<circle cx="941" cy="334" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="962" y="338" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The email is the login name, so it is shown but</text>
+<text x="962" y="356" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">cannot be edited here.</text>
+<circle cx="941" cy="384" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="388" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="962" y="388" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Change the role (FR-07). It takes effect at the</text>
+<text x="962" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">user's next request, because the role is checked in</text>
+<text x="962" y="424" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">the database every time.</text>
+<circle cx="941" cy="452" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="456" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="962" y="456" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Turning this off deactivates the account instead of</text>
+<text x="962" y="474" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">deleting it (FR-07, NFR-09).</text>
+<circle cx="941" cy="502" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="506" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="962" y="506" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Every other role gets 'not allowed' on this page</text>
+<text x="962" y="524" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">and its API (FR-08).</text>
+</svg>

@@ -83,10 +83,7 @@ export const api = {
     }),
 
   createTaskFromReport: (reportId: number) =>
-    request<{ taskId: number }>('/scheduling/tasks/from-report', {
-      method: 'POST',
-      body: JSON.stringify({ report_id: reportId }),
-    }),
+    request<{ taskId: number }>(`/reports/${reportId}/convert-to-task`, { method: 'POST', body: JSON.stringify({}) }),
 
   getLeaderboard: () => request<LeaderboardEntry[]>('/reports/leaderboard'),
 
@@ -166,6 +163,7 @@ export const api = {
 
   // M1 admin
   getUsers: () => request<AppUser[]>('/users'),
+  getWorkers: () => request<{ user_id: number; name: string }[]>('/users/workers'),
 
   createUser: (data: { name: string; email: string; password: string; role: Role; phone?: string }) =>
     request<{ userId: number }>('/users', { method: 'POST', body: JSON.stringify(data) }),

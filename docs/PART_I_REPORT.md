@@ -1,18 +1,18 @@
 # Software Planning, Requirement and Design
 ## for Campus Recycling and Waste Collection Management System (EcoBin MMU)
 
-- **Tutorial Group:** TT6L / G[xx]
+- **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.5 (draft) / 18/11/2026
+- **Version:** 0.19 (draft) / 22/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
 | Mohammad Adam Hakeem bin Mohd Adha Taufek | 252UC242PM | **Role:** Project lead<br>**Actor:** Administrator<br>**Modules:** M1 User Management, M5 Notifications<br>**Use cases:** UC-01 to UC-04, UC-16<br>**Level 5:** OPT-02 Campus map and collection status tracking<br>**Diagrams:** System architecture<br>**Report sections:** 1.1 to 1.5, 5, 7<br>**Other:** Project setup, final PDF |
-| \<Member 2\> | \<student #\> | **Actor:** Sustainability Officer<br>**Modules:** M2 Recycling Point and Bin Management, M5 Dashboard and Export<br>**Use cases:** UC-05, UC-06, UC-14, UC-15<br>**Level 5:** OPT-03 Waste trend analysis<br>**Diagrams:** ERD<br>**Report sections:** 4<br>**Other:** Database script and seed data |
-| \<Member 3\> | \<student #\> | **Actor:** Student/Staff<br>**Modules:** M3 Waste Reporting and Collection Management<br>**Use cases:** UC-07, UC-08, UC-13<br>**Level 5:** OPT-01 Recycling rewards and points<br>**Diagrams:** Use case diagram<br>**Report sections:** 2, 3.2 diagram, 8<br>**Other:** Requirements survey |
-| \<Member 4\> | \<student #\> | **Actor:** Collection Worker<br>**Modules:** M4 Collection Scheduling and Assignment<br>**Use cases:** UC-09 to UC-12<br>**Level 5:** OPT-04 Collection route optimisation<br>**Diagrams:** Gantt chart, wireframes, navigation flow<br>**Report sections:** 1.6, 6<br>**Other:** Keep Gantt chart and risks updated weekly |
+| Wong Tian Yang | 252UC2425U | **Actor:** Sustainability Officer<br>**Modules:** M2 Recycling Point and Bin Management, M5 Dashboard and Export<br>**Use cases:** UC-05, UC-06, UC-14, UC-15<br>**Level 5:** OPT-03 Waste trend analysis<br>**Diagrams:** ERD<br>**Report sections:** 4<br>**Other:** Database script and seed data |
+| Aidan Khaliq bin Shahnazaruddin | 252UC242NE | **Actor:** Student/Staff<br>**Modules:** M3 Waste Reporting and Collection Management<br>**Use cases:** UC-07, UC-08, UC-13<br>**Level 5:** OPT-01 Recycling rewards and points<br>**Diagrams:** Use case diagram<br>**Report sections:** 2, 3.2 diagram, 8<br>**Other:** References and citation check |
+| Muhammad Hafiy Al-Hafiizh bin Johari | 252UC242QY | **Actor:** Collection Worker<br>**Modules:** M4 Collection Scheduling and Assignment<br>**Use cases:** UC-09 to UC-12<br>**Level 5:** OPT-04 Collection route optimisation<br>**Diagrams:** Gantt chart, wireframes, navigation flow<br>**Report sections:** 1.6, 6<br>**Other:** Keep Gantt chart and risks updated weekly |
 
-> Draft note: group members, group number and IDs are placeholders until the group is formed (deadline 20/11/2026). Each member also writes the FRs, NFRs and use case descriptions for their own modules (Section 3) and their own weekly AI tracker entry (Section 9). M5 is split in two: Adam owns notifications and Member 2 owns the dashboard and export, so that everyone has a similar amount of code to defend in Part II.
+> Note: each member also writes the FRs, NFRs and use case descriptions for their own modules (Section 3) and their own weekly AI tracker entry (Section 9). M5 is split in two: Adam owns notifications and Tian Yang owns the dashboard and export, so that everyone has a similar amount of code to defend in Part II.
 
 ## Contents
 - [Revision History](#revision-history)
@@ -48,6 +48,20 @@
 | 0.3 | 18/11/2026 | Adam | Rebalanced work: M5 split (notifications to Adam, dashboard/export to Member 2); report sections assigned per member. |
 | 0.4 | 18/11/2026 | Adam | Checked against the official template and project description. Added route optimisation (OPT-04) so all four Level 5 features from the brief are covered, one per member. Use case headings numbered 3.2.x as in the template. |
 | 0.5 | 18/11/2026 | Adam | Made the whole report consistent with the work split: Level 5 features added to task breakdown, Gantt chart, system overview, ERD (REWARD_TRANSACTION), architecture, navigation flow, screen list and traceability. |
+| 0.6 | 09/12/2026 | Hafiy | Full use case descriptions for UC-09 and UC-11 in the same format as the others. Gantt chart and risk register updated for Week 5 (new risks R7, R8). Database changed from MySQL to SQLite to match the project code. Wireframes redrawn as annotated SVG images, plus two new ones for Schedules (UC-09) and Task Assignment (UC-10). Week 3 and Week 5 AI tracker entries for Hafiy. |
+| 0.7 | 16/12/2026 | Adam | Cover page completed (group G03, Wong Tian Yang as Member 2) and draft note removed. Placeholder names "Member 2" and "Member 3" replaced with Tian Yang and Aidan in the scope, work breakdown, architecture ownership and screen tables. Adam's AI tracker entries for Weeks 2, 3 and 6 added; tracker entries labelled by member. |
+| 0.8 | 16/12/2026 | Adam | Gantt chart updated to Week 6: done, in-progress and late tasks marked, task dependencies added, new tasks for the remaining use case descriptions and for redrawing diagrams as images, MS3 and MS5 milestones shown. Progress note rewritten for Week 6. |
+| 0.9 | 16/12/2026 | Aidan | Full use case description for UC-08 Track Report Status added (3.2.8). In-text citations added in Sections 1.4, 1.5, 3, 3.2 and 5; references checked and two added (Agile Business Consortium, Mermaid). Email Service row in 2.2 corrected to match the use case diagram. Aidan's AI tracker entries for Weeks 2 to 6 added. |
+| 0.10 | 19/12/2026 | Hafiy | Wireframes 7 (My Reports and Report Detail) and 8 (Leaderboard) added. Every wireframe now drawn in a laptop and an iPhone version. Hafiy's Week 3 and Week 5 tracker entries completed. |
+| 0.11 | 19/12/2026 | Hafiy | Wireframes 9 to 13 added (Log In and Register, User Management, Campus Map, Points and Bins, Notifications), so every screen in the navigation flow has a wireframe. Wireframes bar marked done on the Gantt chart. Risk register updated to Week 6 (new risk R9). |
+| 0.12 | 21/12/2026 | Adam | Use case descriptions added for the remaining eight use cases (3.2.9 to 3.2.16): UC-02, UC-03, UC-04, UC-05, UC-06, UC-14, UC-15 and UC-16. Every use case in the diagram now has a full description. |
+| 0.13 | 21/12/2026 | Adam | Student survey dropped because the project brief does not require it: removed from the Gantt chart, WBS task 1.3 marked as dropped, risk R7 closed, survey note removed from Section 8 and from Aidan's responsibilities on the cover page. Remaining use case descriptions marked done on the Gantt chart and the progress note updated to Week 7. |
+| 0.14 | 21/12/2026 | Adam | Traceability table (Section 7) completed with rows for NFR-05, NFR-06, NFR-07, NFR-08 and NFR-11, so every NFR is traced. NFR-05 added to UC-07, because NFR-05 names the report form. |
+| 0.15 | 21/12/2026 | Adam | Use case diagram (3.2) redrawn as an image with UML stick-figure actors, replacing the Mermaid version. Administrator linked to UC-03 and UC-16; «include» Send Notification added for UC-02, UC-07 and Reset Password; Reset Password added as an «extend» of UC-01. Actor table (2.2) updated to match. Source in `docs/diagrams/`. |
+| 0.16 | 22/12/2026 | Adam | System architecture diagram (Section 5) redrawn as an image, replacing the Mermaid version. Same tiers, modules and connections as before. Source in `docs/diagrams/`. |
+| 0.17 | 22/12/2026 | Adam | Adam's AI tracker entries for Weeks 4 and 7 added to Section 9, and the Week 6 reflection completed. Cover page version updated. |
+| 0.18 | 22/12/2026 | Adam | ERD (4.1) redrawn as an image in crow's-foot notation, replacing the Mermaid version. Same 11 entities, columns and 20 relationships; nullable and unique columns marked, and enum values moved to a table under the diagram. Source in `docs/diagrams/`. |
+| 0.19 | 22/12/2026 | Adam | References checked: Mermaid now cited in Section 1.6, and the old draw.io note removed from Section 8. |
 
 ---
 
@@ -79,11 +93,11 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 | M4 Collection Scheduling and Assignment | Create recurring collection schedules per point and waste type; generate daily collection tasks; assign tasks to workers; workers update task status and record collected weight |
 | M5 Recycling Performance Reporting and Notifications | Dashboard and reports on collected weight by waste type, point and period; report response times; in-app and email notifications for status changes and assignments |
 
-**Level 5 extensions (the four listed in the project brief; one per member, started after that member's core FRs pass testing)**
-- Recycling rewards and points-based recognition for resolved reports (OPT-01, Member 3)
+**Level 5 extensions (the four listed in the project brief (Multimedia University, 2026); one per member, started after that member's core FRs pass testing)**
+- Recycling rewards and points-based recognition for resolved reports (OPT-01, Aidan)
 - Interactive recycling location map and collection status tracking (OPT-02, Adam)
-- Waste generation trend analysis by week and month (OPT-03, Member 2)
-- Collection route optimisation: suggested visiting order for a worker's tasks based on bin locations (OPT-04, Member 4)
+- Waste generation trend analysis by week and month (OPT-03, Tian Yang)
+- Collection route optimisation: suggested visiting order for a worker's tasks based on bin locations (OPT-04, Hafiy)
 
 **Excluded**
 - Real IoT fill-level sensors. Fill status is updated manually by workers and through reports.
@@ -93,7 +107,7 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 - Integration with MMU's real student information system or CAMSYS login. Registration uses MMU email addresses only.
 
 ### 1.5 Development Process
-We will use an **incremental model with weekly iterations**, run in a light Scrum style (weekly planning on Monday, a short check-in mid-week, a review with the tutor during the tutorial).
+We will use an **incremental model with weekly iterations**, run in a light Scrum style (weekly planning on Monday, a short check-in mid-week, a review with the tutor during the tutorial). Both are process models described by Pressman and Maxim (2020).
 
 Reasons for this choice:
 - The project has two hard submission points. Part I (Week 7) needs stable requirements and design, and Part II (Week 12) needs working software. An incremental model lets us fix the requirements baseline in Part I and then build and test one module increment at a time in Part II.
@@ -109,20 +123,20 @@ Reasons for this choice:
 |---|---|---|---|
 | 1.1 | Form group, agree on roles and tools (GitHub, WhatsApp) | All | 1–2 |
 | 1.2 | Background, problem statement, scope, development process | Adam | 2 |
-| 1.3 | Requirements elicitation (short survey of 10+ students, interview with facilities if possible) | Member 3 | 2–3 |
+| 1.3 | Requirements elicitation (student survey). Dropped on 21/12/2026 because the project brief does not require it; the requirements come from the brief and the group's own analysis (see R7). | Aidan | — |
 | 1.4 | FR/NFR list and prioritisation | Each member for own modules; Adam merges | 3 |
-| 1.5 | Use case diagram and use case descriptions | Member 3 (diagram, Section 2), each member (own UCs) | 3–4 |
-| 1.6 | ERD and data dictionary | Member 2 | 4–5 |
+| 1.5 | Use case diagram and use case descriptions | Aidan (diagram, Section 2), each member (own UCs) | 3–4 |
+| 1.6 | ERD and data dictionary | Tian Yang | 4–5 |
 | 1.7 | System architecture | Adam | 5 |
-| 1.8 | Wireframes and navigation flow | Member 4 | 5–6 |
+| 1.8 | Wireframes and navigation flow | Hafiy | 5–6 |
 | 1.9 | Traceability table and consistency check | Adam | 6 |
-| 1.9a | Gantt chart and risk register (kept updated weekly) | Member 4 | 2–7 |
-| 1.9b | References and citation check | Member 3 | 6 |
+| 1.9a | Gantt chart and risk register (kept updated weekly) | Hafiy | 2–7 |
+| 1.9b | References and citation check | Aidan | 6 |
 | 1.10 | Final review, PDF export, submission | All | 7 |
 | 2.1 | Project setup, M1 authentication and role guard | Adam | 8 |
-| 2.1a | Database schema script (from ERD) and seed data | Member 2 | 8 |
-| 2.2 | Module implementation: M2 + M5 reporting (Member 2), M3 (Member 3), M4 (Member 4), M5 notifications (Adam) | Module owners | 8–11 |
-| 2.2a | Level 5 features: OPT-01 rewards (Member 3), OPT-02 map and status tracking (Adam), OPT-03 trend analysis (Member 2), OPT-04 route optimisation (Member 4) | Feature owners | 10–11 |
+| 2.1a | Database schema script (from ERD) and seed data | Tian Yang | 8 |
+| 2.2 | Module implementation: M2 + M5 reporting (Tian Yang), M3 (Aidan), M4 (Hafiy), M5 notifications (Adam) | Module owners | 8–11 |
+| 2.2a | Level 5 features: OPT-01 rewards (Aidan), OPT-02 map and status tracking (Adam), OPT-03 trend analysis (Tian Yang), OPT-04 route optimisation (Hafiy) | Feature owners | 10–11 |
 | 2.3 | Integration and testing | All | 11–12 |
 | 2.4 | Individual reports and oral defence prep | Each member | 12–13 |
 
@@ -140,43 +154,55 @@ Reasons for this choice:
 
 **Gantt chart**
 
+The Gantt chart and the navigation flow in Section 6 are drawn with Mermaid (Mermaid, n.d.).
+
 ```mermaid
 gantt
-    title EcoBin MMU project schedule (Nov 2026 to Feb 2027)
+    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 21/12/2026 (Week 7)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
+    todayMarker off
     section Part I
-    Group formation              :done,   p1, 2026-11-10, 2026-11-20
-    Background and scope         :active, p2, 2026-11-16, 7d
-    Requirements elicitation     :        p3, 2026-11-16, 14d
-    FR/NFR and prioritisation    :        p4, 2026-11-23, 7d
-    Use case model               :        p5, 2026-11-23, 14d
-    MS2 requirements baseline    :milestone, m2, 2026-12-06, 0d
-    ERD and data dictionary      :        p6, 2026-11-30, 14d
-    Architecture                 :        p7, 2026-12-07, 7d
-    Wireframes                   :        p8, 2026-12-07, 14d
-    Traceability and review      :        p9, 2026-12-14, 7d
-    Final review and submit      :        p10, 2026-12-21, 7d
-    MS4 Part I submitted         :milestone, m4, 2026-12-27, 0d
+    Group formation                      :done,   p1, 2026-11-10, 2026-11-20
+    Background and scope                 :done,   p2, 2026-11-16, 7d
+    FR/NFR and prioritisation            :done,   p4, after p2, 7d
+    Use case diagram and principal UCs   :done,   p5, after p2, 14d
+    MS2 requirements baseline            :done, milestone, m2, 2026-12-06, 0d
+    Remaining use case descriptions      :done,   p5b, 2026-12-14, 2026-12-21
+    ERD and data dictionary              :done,   p6, after p4, 14d
+    Architecture                         :done,   p7, 2026-12-07, 7d
+    Wireframes                           :done,   p8, 2026-12-07, 2026-12-19
+    Traceability and review              :active, p9, 2026-12-14, 2026-12-20
+    MS3 design complete                  :milestone, m3, 2026-12-20, 0d
+    Diagrams redrawn as images           :active, p11, 2026-12-14, 2026-12-22
+    Final review, PDF export and submit  :        p10, after p9, 7d
+    MS4 Part I submitted                 :milestone, m4, 2026-12-27, 0d
     section Part II
-    Setup and M1 authentication  :        q1, 2026-12-28, 7d
-    M2 to M5 implementation      :        q2, 2027-01-04, 21d
-    Level 5 features             :        q5, 2027-01-11, 14d
-    Integration and testing      :        q3, 2027-01-18, 14d
-    MS6 Part II submitted        :milestone, m6, 2027-01-31, 0d
-    Oral defence                 :        q4, 2027-02-01, 5d
+    Project skeleton (set up early)      :done,   q0, 2026-11-23, 7d
+    Setup and M1 authentication          :        q1, after p10, 7d
+    M2 to M5 implementation              :        q2, after q1, 21d
+    Level 5 features                     :        q5, 2027-01-11, 14d
+    MS5 core modules integrated          :milestone, m5, 2027-01-24, 0d
+    Integration and testing              :        q3, 2027-01-18, 14d
+    MS6 Part II submitted                :milestone, m6, 2027-01-31, 0d
+    Oral defence                         :        q4, 2027-02-01, 5d
 ```
+
+**Progress at Week 7 (21/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 13 wireframes (each in a laptop and an iPhone version, finished 19/12/2026) are done. Descriptions for all 16 use cases were finished on 21/12/2026, one day after MS3. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and redrawing the diagrams as images are still in progress and are due before the final review. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
-| ID | Risk | Likelihood | Impact | Mitigation |
-|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history |
-| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only |
-| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History |
-| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member |
-| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing |
-| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, MySQL); Adam sets up the project skeleton in Week 8 |
+| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 6) |
+|---|---|---|---|---|---|
+| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active. |
+| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Open. Design is almost complete for MS3 (20/12/2026): ERD, architecture and all 13 wireframes are done. Week 7 is kept for review and PDF export. |
+| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Open. Changes since MS2 are logged in the Revision History. |
+| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. On 16/12/2026 two pull requests based on old copies of the report (PR #2, PR #4) were closed without merging so they did not undo newer work; members now pull `main` before starting. |
+| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11. |
+| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
+| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
+| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | New in Week 6. |
 
 ---
 
@@ -200,8 +226,8 @@ On top of these core processes, the system adds the four Level 5 features from t
 | Student/Staff | UC-01 Log In, UC-02 Register Account, UC-03 Manage Own Profile, UC-07 Submit Waste Report, UC-08 Track Report Status, UC-16 View Notifications |
 | Collection Worker | UC-01 Log In, UC-03 Manage Own Profile, UC-11 View Assigned Tasks, UC-12 Update Task and Record Collection, UC-16 View Notifications |
 | Sustainability Officer | UC-01 Log In, UC-03 Manage Own Profile, UC-05 Manage Recycling Points, UC-06 Manage Bins, UC-13 Review and Resolve Reports, UC-09 Manage Collection Schedules, UC-10 Assign Collection Tasks, UC-14 View Performance Dashboard, UC-15 Generate Performance Report, UC-16 View Notifications |
-| Administrator | UC-01 Log In, UC-04 Manage User Accounts, UC-14 View Performance Dashboard, plus all officer use cases if needed |
-| Email Service (external system) | Sends emails triggered by UC-02, UC-08, UC-10 and UC-13 |
+| Administrator | UC-01 Log In, UC-03 Manage Own Profile, UC-04 Manage User Accounts, UC-14 View Performance Dashboard, UC-16 View Notifications, plus all officer use cases if needed |
+| Email Service (external system) | Sends emails triggered by UC-02, UC-07, UC-10, UC-12, UC-13 and Reset Password |
 
 ### 2.3 Assumptions and Dependencies
 - **A1.** The system covers one campus (MMU Cyberjaya) with up to 30 recycling points, 150 bins, 10 collection workers, 5 officers and around 5,000 registered users.
@@ -211,14 +237,16 @@ On top of these core processes, the system adds the four Level 5 features from t
 - **A5.** Users access the system from a modern browser (Chrome, Safari, Edge, Firefox) on a laptop or phone with internet access.
 - **A6.** Collections happen during working hours (8 am to 6 pm, Monday to Saturday). Tasks are generated each day at 6 am.
 - **D1.** The system depends on an SMTP email service (for example Gmail SMTP or a free transactional email tier) for email notifications and password reset.
-- **D2.** Built with permitted technologies: React (frontend), Node.js with Express (backend), MySQL (database).
+- **D2.** Built with permitted technologies: React (frontend), Node.js with Express (backend), SQLite (database).
 - **D3.** Photo uploads are stored on the server file system for the prototype. A production version would need cloud storage.
 
 ---
 
 ## 3 Requirements Specification
 
-Priority uses MoSCoW: **M** = Must, **S** = Should, **C** = Could.
+The requirements are organised following the IEEE recommended practice for software requirements specifications (IEEE, 1998). Functional requirements state what the system must do, and non-functional requirements state constraints on how well it does it, such as performance, security and usability (Sommerville, 2016).
+
+Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must, **S** = Should, **C** = Could.
 
 ### 3.1 Functional and Non-Functional Requirements
 
@@ -282,47 +310,14 @@ Priority uses MoSCoW: **M** = Must, **S** = Should, **C** = Could.
 
 **Use case diagram**
 
-```mermaid
-flowchart LR
-    SS(["👤 Student/Staff"])
-    CW(["👤 Collection Worker"])
-    SO(["👤 Sustainability Officer"])
-    AD(["👤 Administrator"])
-    EM[["Email Service"]]
+The diagram uses standard UML use case notation: actors, use cases, a system boundary, and «include» and «extend» relationships (uml-diagrams.org, n.d.). Lines between actors and use cases are plain associations; only «include» and «extend» relationships have arrows.
 
-    subgraph SYS["EcoBin MMU (system boundary)"]
-        UC01((UC-01 Log In))
-        UC02((UC-02 Register Account))
-        UC03((UC-03 Manage Own Profile))
-        UC04((UC-04 Manage User Accounts))
-        UC05((UC-05 Manage Recycling Points))
-        UC06((UC-06 Manage Bins))
-        UC07((UC-07 Submit Waste Report))
-        UC08((UC-08 Track Report Status))
-        UC13((UC-13 Review and Resolve Reports))
-        UC09((UC-09 Manage Collection Schedules))
-        UC10((UC-10 Assign Collection Tasks))
-        UC11((UC-11 View Assigned Tasks))
-        UC12((UC-12 Update Task and Record Collection))
-        UC14((UC-14 View Performance Dashboard))
-        UC15((UC-15 Generate Performance Report))
-        UC16((UC-16 View Notifications))
-        UCN((Send Notification))
-    end
+![Use case diagram for EcoBin MMU](diagrams/use-case-diagram.png)
 
-    SS --- UC02 & UC01 & UC03 & UC07 & UC08 & UC16
-    CW --- UC01 & UC03 & UC11 & UC12 & UC16
-    SO --- UC01 & UC03 & UC05 & UC06 & UC13 & UC09 & UC10 & UC14 & UC15 & UC16
-    AD --- UC01 & UC04 & UC14
-
-    UC13 -. "«include»" .-> UCN
-    UC10 -. "«include»" .-> UCN
-    UC12 -. "«include»" .-> UCN
-    UC15 -. "«extend»" .-> UC14
-    UCN --- EM
-```
-
-> Note for the final PDF: redraw this in draw.io or StarUML with proper stick-figure actors and ovals. Mermaid has no native UML use case shapes. All use cases except UC-02 require the actor to be logged in (UC-01).
+**Relationships shown**
+- **«include» Send Notification:** UC-02 Register Account (verification email), UC-07 Submit Waste Report, UC-10 Assign Collection Tasks, UC-12 Update Task and Record Collection, UC-13 Review and Resolve Reports, and Reset Password (reset link). Send Notification uses the Email Service, an external system outside the boundary.
+- **«extend»:** Reset Password extends UC-01 Log In (alternative flow A3 in 3.2.1), and UC-15 Generate Performance Report extends UC-14 View Performance Dashboard.
+- All four actors are linked to UC-01 Log In. All use cases except UC-02 and Reset Password require the actor to be logged in.
 
 #### 3.2.1 Use Case 1: Log In
 
@@ -348,7 +343,7 @@ flowchart LR
 | Normal Flow | Description | 1. System shows the report form. If opened from a QR code, the point and bin are pre-filled.<br>2. User selects the recycling point and, optionally, the bin.<br>3. User selects a category and types a short description (max 500 characters).<br>4. User optionally attaches a photo.<br>5. User clicks **Submit**.<br>6. System validates the input, saves the report with status Submitted and a timestamp, and shows a reference number.<br>7. System notifies officers of the new report (include: Send Notification). |
 | | Postconditions | A new report exists with status Submitted and appears in the reporter's My Reports and the officer's review queue. |
 | Alternative flows and exceptions | | **A1 Possible duplicate:** at step 5, if an open report for the same bin and category exists from the last 24 hours, the system shows it and asks "Submit anyway?" The user can cancel or continue (FR-18).<br>**E1 Invalid photo:** if the file is not JPG/PNG or is over 5 MB, the system rejects it and keeps the other fields filled in.<br>**E2 Missing fields:** system highlights the missing point or category and does not submit. |
-| Non-functional requirements | | NFR-04, NFR-07, NFR-08, NFR-09 |
+| Non-functional requirements | | NFR-04, NFR-05, NFR-07, NFR-08, NFR-09 |
 
 #### 3.2.3 Use Case 3: Review and Resolve Reports
 
@@ -389,21 +384,148 @@ flowchart LR
 | Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task goes back to the officer's unassigned list for the next day.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09, NFR-10 |
 
-#### 3.2.6 Other use cases (brief)
+#### 3.2.6 Use Case 6: Manage Collection Schedules
 
-| ID | Name | Actor | Summary |
-|---|---|---|---|
-| UC-02 | Register Account | Student/Staff | Fill in registration form with MMU email; system sends verification email (FR-01, FR-02). |
-| UC-03 | Manage Own Profile | All | View and update name, phone, password, email notification setting (FR-06). |
-| UC-04 | Manage User Accounts | Administrator | Search users, create worker/officer accounts, change role, activate/deactivate (FR-07). |
-| UC-05 | Manage Recycling Points | Officer | Add, edit, deactivate points (FR-09, FR-12). |
-| UC-06 | Manage Bins | Officer | Add, edit, deactivate bins, print QR codes (FR-10, FR-11). |
-| UC-08 | Track Report Status | Student/Staff | View own reports and status history (FR-14, FR-15). |
-| UC-09 | Manage Collection Schedules | Officer | Create, edit, deactivate recurring schedules (FR-19, FR-20). |
-| UC-11 | View Assigned Tasks | Worker | See today's and upcoming tasks (FR-22). |
-| UC-14 | View Performance Dashboard | Officer, Admin | Weight by type/point, open reports, overdue tasks, response time (FR-26, FR-27). |
-| UC-15 | Generate Performance Report | Officer | Export monthly report as PDF/CSV (FR-28). |
-| UC-16 | View Notifications | All | List and mark notifications as read (FR-29, FR-30). |
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-09** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens **Schedules** from the dashboard. |
+| Preconditions | | Officer is logged in (UC-01). At least one active recycling point exists, with an active bin of the waste type to be scheduled. |
+| Normal Flow | Description | 1. System lists the existing schedules with point, waste type, days, time slot and status.<br>2. Officer clicks **Add Schedule**.<br>3. Officer selects a recycling point and a waste type.<br>4. Officer selects one or more days of the week and a time slot.<br>5. Officer clicks **Save**.<br>6. System validates the input, saves the schedule and its days, and shows it in the list as Active.<br>7. System generates collection tasks from the schedule on the chosen days (FR-20). |
+| | Postconditions | An active schedule exists, and collection tasks for it are generated automatically on the chosen days. |
+| Alternative flows and exceptions | | **A1 Edit:** officer selects a schedule and changes the days, time slot or waste type. The change applies to tasks not yet generated, not to existing ones.<br>**A2 Deactivate:** officer deactivates a schedule. No new tasks are generated from it, but existing tasks and records are kept. Schedules are deactivated, not deleted.<br>**E1 No day selected:** system highlights the field and does not save.<br>**E2 Duplicate schedule:** if the same point, waste type, day and time already exist, the system rejects it and shows a message.<br>**E3 Point inactive or no bin of that waste type:** system shows an error and does not save. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.7 Use Case 7: View Assigned Tasks
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-11** |
+| Actors | | Collection Worker |
+| Trigger | | Worker logs in (**Today's Tasks** is the worker's home page) or opens **Upcoming Tasks**. |
+| Preconditions | | Worker is logged in (UC-01) and has an active account. |
+| Normal Flow | Description | 1. System shows the worker's assigned tasks for today, sorted by time slot and then priority.<br>2. Each task shows the recycling point, waste type, time slot, source (scheduled, or from a report), priority and current status.<br>3. Worker selects a task.<br>4. System opens the task details, where the worker can update the task and record the collection (UC-12). |
+| | Postconditions | The worker has seen their assigned tasks. No data is changed. |
+| Alternative flows and exceptions | | **A1 No tasks:** system shows a message that no tasks are assigned for today.<br>**A2 Upcoming tasks:** worker opens **Upcoming Tasks** and sees tasks assigned for the next 7 days (FR-22).<br>**A3 Suggested order (OPT-04):** worker taps **Suggest visiting order** and the system lists today's open tasks in a suggested order based on the recycling points' locations. The order is only a suggestion and does not change any task.<br>**E1 Task reassigned or changed meanwhile:** when the worker refreshes, the system shows the latest list, and a task reassigned to someone else no longer appears. |
+| Non-functional requirements | | NFR-05, NFR-06, NFR-08 |
+
+#### 3.2.8 Use Case 8: Track Report Status
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-08** |
+| Actors | | Student/Staff |
+| Trigger | | User clicks **My Reports** from the main menu, or clicks a report status notification. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. User opens the **My Reports** page.<br>2. System retrieves and displays all reports submitted by the logged-in user, sorted by submission date (newest first).<br>3. User selects a report to view detailed information.<br>4. System displays the report details, category, optional photo, current status, officer assignment, and complete status transition timeline (STATUS_LOG).<br>5. System displays total reward points earned by the user and current leaderboard standing (OPT-01). |
+| | Postconditions | User has viewed report status, history, and reward points progress. |
+| Alternative flows and exceptions | | **A1 No reports submitted:** at step 2, if the user has no submitted reports, the system displays an empty state with a shortcut button to **Report a Problem**.<br>**E1 Unauthorized access:** at step 3, if a user attempts to access a report belonging to another user, the system denies access and shows an error message. |
+| Non-functional requirements | | NFR-05, NFR-08, NFR-09 |
+
+#### 3.2.9 Use Case 9: Register Account
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-02** |
+| Actors | | Student/Staff, Email Service |
+| Trigger | | A new user opens the system and clicks **Register** on the login page. |
+| Preconditions | | The user is not logged in and has an MMU email address (`@student.mmu.edu.my` or `@mmu.edu.my`). |
+| Normal Flow | Description | 1. System shows the registration form.<br>2. User enters name, MMU email, phone number and password, then types the password again to confirm it.<br>3. User clicks **Register**.<br>4. System checks that the email is in an MMU domain and is not already registered, and that the password meets the minimum length.<br>5. System saves the account with role Student/Staff and status Unverified, with the password stored as a bcrypt hash.<br>6. System sends a verification link to the email address through the Email Service (FR-02).<br>7. User opens the link. System sets the account to Active and shows a message saying they can now log in. |
+| | Postconditions | A verified Student/Staff account exists, and the user can log in (UC-01). |
+| Alternative flows and exceptions | | **A1 Link expired or lost:** user asks for a new link from the login page (UC-01 A2). The system sends a new link and the old one stops working.<br>**E1 Email outside MMU domains:** at step 4 the system shows "Please use your MMU email" and does not save (FR-01).<br>**E2 Email already registered:** system shows a message and offers a link to the login page.<br>**E3 Passwords do not match, or password too short:** system highlights the field and does not save. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
+
+#### 3.2.10 Use Case 10: Manage Own Profile
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-03** |
+| Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
+| Trigger | | User clicks **My Profile** in the main menu. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. System shows the user's name, email, phone number and role. Email and role are read-only.<br>2. User edits their name or phone number.<br>3. User clicks **Save**.<br>4. System validates the input, saves the changes and shows a confirmation. |
+| | Postconditions | The user's profile shows the new details. |
+| Alternative flows and exceptions | | **A1 Change password:** at step 2 the user clicks **Change Password**, enters their current password and the new one twice. The system checks the current password, saves the new hash and keeps the user logged in.<br>**E1 Wrong current password:** system shows an error and keeps the old password.<br>**E2 Invalid input:** an empty name or a badly formatted phone number is highlighted and not saved. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
+
+#### 3.2.11 Use Case 11: Manage User Accounts
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-04** |
+| Actors | | Administrator |
+| Trigger | | Administrator opens **User Management**. |
+| Preconditions | | Administrator is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists all users with name, email, role and status. The administrator can search by name or email and filter by role.<br>2. Administrator clicks **Add User** to create a Collection Worker or Sustainability Officer account.<br>3. Administrator enters name, email, phone, role and a temporary password.<br>4. System validates the input, stores the password as a bcrypt hash and creates the account as Active.<br>5. System shows the new account in the list, and the administrator gives the temporary password to the new user, who changes it in UC-03. |
+| | Postconditions | The new staff account exists with the chosen role and can log in (UC-01). |
+| Alternative flows and exceptions | | **A1 Change role:** administrator selects a user and picks a new role. The new role applies from the user's next request (FR-08).<br>**A2 Deactivate:** administrator deactivates an account. The user can no longer log in, and if they are a worker, their open tasks go back to the unassigned list (UC-10 E2). Accounts are deactivated, not deleted, so their reports and records stay in the history.<br>**A3 Reactivate:** administrator sets an inactive account back to Active.<br>**E1 Email already in use:** system shows a message and does not create the account.<br>**E2 Own account:** the system does not let the administrator deactivate their own account or remove their own Administrator role. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-09 |
+
+#### 3.2.12 Use Case 12: Manage Recycling Points
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-05** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens **Points and Bins**. |
+| Preconditions | | Officer is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists recycling points with name, building, floor or area, number of bins and status.<br>2. Officer clicks **Add Point**.<br>3. Officer enters name, building, floor or area description, and map coordinates (typed in or picked on the campus map).<br>4. Officer clicks **Save**.<br>5. System validates the input, saves the point as Active, and shows it in the list and on the campus map (OPT-02). |
+| | Postconditions | The new point is active and can have bins added to it (UC-06). Students see it in the Recycling Points list (FR-12). |
+| Alternative flows and exceptions | | **A1 Edit:** officer changes a point's details. Existing reports, tasks and records keep their link to the point.<br>**A2 Deactivate:** officer deactivates a point. It no longer appears in the report form or the public list, and no new tasks are generated for it. Points are deactivated, not deleted.<br>**E1 Missing name or building:** system highlights the field and does not save.<br>**E2 Duplicate name:** if an active point with the same name already exists, the system shows a message and does not save.<br>**E3 Open tasks on deactivation:** if the point has tasks that are not finished, the system warns the officer and asks them to confirm. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.13 Use Case 13: Manage Bins
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-06** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens a recycling point from **Points and Bins** and goes to its bins. |
+| Preconditions | | Officer is logged in (UC-01). The recycling point exists and is active. |
+| Normal Flow | Description | 1. System lists the bins at the point with waste type, capacity, fill status and status.<br>2. Officer clicks **Add Bin**.<br>3. Officer selects a waste type (paper, plastic, metal, glass, e-waste, general) and enters the capacity in litres.<br>4. Officer clicks **Save**.<br>5. System saves the bin as Active with fill status Empty and generates a unique QR code for it (FR-11).<br>6. Officer downloads or prints the QR code to stick on the bin. |
+| | Postconditions | The bin is active at the point, and scanning its QR code opens the report form with the bin already selected (UC-07). |
+| Alternative flows and exceptions | | **A1 Edit:** officer changes the capacity or sets the fill status by hand, for example after a check on site.<br>**A2 Deactivate:** officer deactivates a removed bin. Its QR code then shows a message that the bin is no longer in use. Bins are deactivated, not deleted.<br>**A3 Reprint QR code:** officer opens a bin and downloads its existing QR code again. The code itself does not change.<br>**E1 Invalid capacity:** a capacity of zero or less is rejected.<br>**E2 Missing waste type:** system highlights the field and does not save. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.14 Use Case 14: View Performance Dashboard
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-14** |
+| Actors | | Sustainability Officer, Administrator |
+| Trigger | | Officer or administrator logs in (the dashboard is their home page) or clicks **Dashboard**. |
+| Preconditions | | User is logged in (UC-01) as a Sustainability Officer or Administrator. |
+| Normal Flow | Description | 1. System shows the dashboard for the current month by default.<br>2. System shows the total weight collected by waste type and by recycling point (FR-26).<br>3. System shows the number of open reports, the overdue tasks, and the average time to resolve a report (FR-27).<br>4. User picks a different date range.<br>5. System recalculates and redraws all figures for that range. |
+| | Postconditions | The user has seen the performance figures for the chosen range. No data is changed. |
+| Alternative flows and exceptions | | **A1 Trend analysis (OPT-03):** user opens the **Trends** tab. The system shows weekly and monthly charts of weight by waste type and flags any point whose weekly weight is more than 30% above its 4-week average.<br>**A2 Drill down:** user clicks an overdue task or an open report and the system opens it (UC-10 or UC-13).<br>**A3 Export:** user clicks **Export** (extend: UC-15).<br>**E1 No data in range:** system shows zero totals and a message that no collections were recorded.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
+| Non-functional requirements | | NFR-05, NFR-08 |
+
+#### 3.2.15 Use Case 15: Generate Performance Report
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-15** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer clicks **Export** on the dashboard (extends UC-14). |
+| Preconditions | | Officer is logged in (UC-01) and is viewing the dashboard. |
+| Normal Flow | Description | 1. System asks for the month to report on and the format (PDF or CSV).<br>2. Officer picks the month and format and clicks **Generate**.<br>3. System collects the weight collected by waste type and point, the number of tasks completed and missed, and the report figures for that month.<br>4. System creates the file and the browser downloads it. |
+| | Postconditions | The officer has a monthly performance report file. No data in the system is changed. |
+| Alternative flows and exceptions | | **A1 Current month:** if the officer picks the current month, the report covers the 1st up to today and its title says it is partial.<br>**E1 No data for the month:** system still creates the file, with zero totals and a note that no collections were recorded.<br>**E2 Generation fails:** system shows an error and asks the officer to try again. No partial file is downloaded. |
+| Non-functional requirements | | NFR-03, NFR-05 |
+
+#### 3.2.16 Use Case 16: View Notifications
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-16** |
+| Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
+| Trigger | | User clicks the bell icon in the top bar, which shows the number of unread notifications. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists the user's notifications, newest first, with unread ones highlighted.<br>2. User clicks a notification.<br>3. System marks it as read and opens the related item: a report for a reporter or officer (UC-08 or UC-13), or a task for a worker (UC-11).<br>4. System lowers the unread count on the bell icon. |
+| | Postconditions | The opened notification is marked as read (FR-30). |
+| Alternative flows and exceptions | | **A1 Mark all as read:** user clicks **Mark all as read** and the system sets every notification to read.<br>**A2 No notifications:** system shows a message that there is nothing new.<br>**A3 Escalation notice (officers):** an officer sees a notification for a High priority report that has had no action for 4 working hours (FR-31) and opens it to review the report.<br>**E1 Item no longer available:** if the linked report or task has been reassigned away from the user, the system shows a message and only marks the notification as read. |
+| Non-functional requirements | | NFR-06, NFR-08 |
 
 ---
 
@@ -411,141 +533,21 @@ flowchart LR
 
 ### 4.1 ERD
 
-```mermaid
-erDiagram
-    USER ||--o{ WASTE_REPORT : "submits"
-    USER |o--o{ COLLECTION_TASK : "is assigned"
-    USER ||--o{ COLLECTION_SCHEDULE : "creates"
-    USER ||--o{ NOTIFICATION : "receives"
-    USER ||--o{ STATUS_LOG : "makes change"
-    WASTE_REPORT |o--o{ STATUS_LOG : "has history"
-    COLLECTION_TASK |o--o{ STATUS_LOG : "has history"
-    RECYCLING_POINT ||--o{ BIN : "contains"
-    RECYCLING_POINT ||--o{ WASTE_REPORT : "is location of"
-    RECYCLING_POINT ||--o{ COLLECTION_SCHEDULE : "has"
-    RECYCLING_POINT ||--o{ COLLECTION_TASK : "is collected in"
-    BIN |o--o{ WASTE_REPORT : "is subject of"
-    BIN ||--o{ COLLECTION_RECORD : "has"
-    COLLECTION_SCHEDULE ||--|{ SCHEDULE_DAY : "runs on"
-    COLLECTION_SCHEDULE |o--o{ COLLECTION_TASK : "generates"
-    WASTE_REPORT |o--o| COLLECTION_TASK : "creates"
-    WASTE_REPORT |o--o{ WASTE_REPORT : "duplicate of"
-    COLLECTION_TASK ||--o{ COLLECTION_RECORD : "produces"
-    USER ||--o{ REWARD_TRANSACTION : "earns"
-    WASTE_REPORT |o--o| REWARD_TRANSACTION : "awards"
+![Entity relationship diagram for EcoBin MMU](diagrams/erd-diagram.png)
 
-    USER {
-        int user_id PK
-        varchar name
-        varchar email UK
-        varchar password_hash
-        varchar phone
-        enum role "STUDENT_STAFF, WORKER, OFFICER, ADMIN"
-        enum status "PENDING, ACTIVE, LOCKED, INACTIVE"
-        int failed_logins
-        datetime locked_until "nullable"
-        varchar verify_token_hash "nullable"
-        varchar reset_token_hash "nullable"
-        datetime reset_expires_at "nullable"
-        boolean email_notify
-        datetime created_at
-    }
-    RECYCLING_POINT {
-        int point_id PK
-        varchar name
-        varchar building
-        varchar area_description
-        decimal latitude
-        decimal longitude
-        boolean is_active
-    }
-    BIN {
-        int bin_id PK
-        int point_id FK
-        enum waste_type "PAPER, PLASTIC, METAL, GLASS, EWASTE, GENERAL"
-        int capacity_litres
-        enum fill_status "EMPTY, HALF, FULL, OVERFLOWING, DAMAGED"
-        varchar qr_code UK
-        datetime last_emptied_at
-        boolean is_active
-    }
-    WASTE_REPORT {
-        int report_id PK
-        int reporter_id FK
-        int point_id FK
-        int bin_id FK "nullable"
-        int duplicate_of_id FK "nullable"
-        enum category "FULL_BIN, OVERFLOW, DAMAGED_BIN, CONTAMINATION, ILLEGAL_DUMPING, OTHER"
-        varchar description
-        varchar photo_path "nullable"
-        enum priority "LOW, MEDIUM, HIGH"
-        enum status "SUBMITTED, UNDER_REVIEW, ASSIGNED, RESOLVED, REJECTED, DUPLICATE"
-        datetime created_at
-        datetime resolved_at
-    }
-    COLLECTION_SCHEDULE {
-        int schedule_id PK
-        int point_id FK
-        int created_by FK
-        enum waste_type
-        time time_slot
-        boolean is_active
-    }
-    SCHEDULE_DAY {
-        int schedule_id PK, FK
-        enum day_of_week PK "MON, TUE, WED, THU, FRI, SAT"
-    }
-    COLLECTION_TASK {
-        int task_id PK
-        int point_id FK
-        int schedule_id FK "nullable"
-        int report_id FK "nullable, unique"
-        int worker_id FK "nullable"
-        enum waste_type "nullable = all bins at point"
-        date scheduled_date
-        enum priority "LOW, MEDIUM, HIGH"
-        enum status "UNASSIGNED, ASSIGNED, IN_PROGRESS, COMPLETED, MISSED"
-        datetime started_at
-        datetime completed_at
-        varchar remarks
-    }
-    COLLECTION_RECORD {
-        int record_id PK
-        int task_id FK "UK with bin_id"
-        int bin_id FK
-        decimal weight_kg
-        enum fill_status_after
-        datetime recorded_at
-    }
-    NOTIFICATION {
-        int notification_id PK
-        int user_id FK
-        varchar type
-        varchar message
-        varchar link
-        boolean is_read
-        datetime created_at
-    }
-    REWARD_TRANSACTION {
-        int txn_id PK
-        int user_id FK
-        int report_id FK "nullable, unique"
-        int points
-        varchar reason
-        datetime created_at
-    }
-    STATUS_LOG {
-        int log_id PK
-        int report_id FK "nullable"
-        int task_id FK "nullable"
-        varchar old_status
-        varchar new_status
-        int changed_by FK
-        datetime changed_at
-    }
-```
+The diagram uses crow's-foot notation, with a key at the bottom. Columns of type `enum` accept only these values:
 
-> Note for the final PDF: export this as an image, or redraw in draw.io with crow's foot notation.
+| Column | Allowed values |
+|---|---|
+| `USER.role` | STUDENT_STAFF, WORKER, OFFICER, ADMIN |
+| `USER.status` | PENDING, ACTIVE, LOCKED, INACTIVE |
+| `waste_type` (BIN, COLLECTION_SCHEDULE, COLLECTION_TASK) | PAPER, PLASTIC, METAL, GLASS, EWASTE, GENERAL |
+| `BIN.fill_status`, `COLLECTION_RECORD.fill_status_after` | EMPTY, HALF, FULL, OVERFLOWING, DAMAGED |
+| `WASTE_REPORT.category` | FULL_BIN, OVERFLOW, DAMAGED_BIN, CONTAMINATION, ILLEGAL_DUMPING, OTHER |
+| `priority` (WASTE_REPORT, COLLECTION_TASK) | LOW, MEDIUM, HIGH |
+| `WASTE_REPORT.status` | SUBMITTED, UNDER_REVIEW, ASSIGNED, RESOLVED, REJECTED, DUPLICATE |
+| `COLLECTION_TASK.status` | UNASSIGNED, ASSIGNED, IN_PROGRESS, COMPLETED, MISSED |
+| `SCHEDULE_DAY.day_of_week` | MON, TUE, WED, THU, FRI, SAT |
 
 ### 4.2 Entities
 
@@ -575,67 +577,24 @@ erDiagram
 
 ## 5 High-level System Architecture
 
-EcoBin MMU uses a three-tier architecture: a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a MySQL database.
+EcoBin MMU uses a three-tier architecture, a form of the layered architectural style (Pressman and Maxim, 2020): a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a SQLite database.
 
-```mermaid
-flowchart TB
-    subgraph P["Presentation tier (browser)"]
-        direction LR
-        UI1["Student/Staff pages<br/>Report form, My Reports, Points list, Campus Map, Leaderboard"]
-        UI2["Worker pages<br/>Today's Tasks with suggested order, Task detail"]
-        UI3["Officer/Admin pages<br/>Dashboard with trends, Reports queue, Bins, Schedules, Users, Campus Map"]
-    end
-
-    subgraph A["Application tier (Node.js + Express REST API)"]
-        direction TB
-        MW["Middleware: auth token check, role guard, input validation, error handler"]
-        subgraph MOD[" "]
-            direction LR
-            M1["M1 User Mgmt<br/>/api/auth, /api/users"]
-            M2["M2 Points and Bins<br/>/api/points, /api/bins"]
-            M3["M3 Waste Reports<br/>/api/reports"]
-            M4["M4 Scheduling and Tasks<br/>/api/schedules, /api/tasks"]
-            M5["M5 Reporting and Notifications<br/>/api/dashboard, /api/notifications"]
-        end
-        JOB["Scheduler job (node-cron)<br/>06:00 daily task generation, 4-hour escalation check"]
-        DAL["Data access layer (parameterised SQL)"]
-    end
-
-    subgraph D["Data tier"]
-        direction LR
-        DB[("MySQL database")]
-        FS[("Photo storage<br/>server file system")]
-    end
-
-    EXT[["SMTP email service"]]
-
-    P -- "HTTPS, JSON" --> MW
-    MW --> M1 & M2 & M3 & M4 & M5
-    M3 -- "create task from report" --> M4
-    M4 -- "resolve linked report" --> M3
-    M3 & M4 -- "raise event" --> M5
-    JOB --> M4 & M5
-    M1 & M2 & M3 & M4 & M5 --> DAL
-    DAL --> DB
-    M3 --> FS
-    M5 -- "send email" --> EXT
-    M1 -- "verification / reset email" --> EXT
-```
+![System architecture diagram for EcoBin MMU](diagrams/architecture-diagram.png)
 
 **Subsystem ownership and interaction**
 
 | Subsystem | Owner | Provides | Uses |
 |---|---|---|---|
 | M1 User Management | Adam | Login, token issue and check, role guard used by all other modules | Email service |
-| M2 Recycling Point and Bin Management | Member 2 | Point and bin data, QR codes, bin status updates | M1 (auth) |
-| M3 Waste Reporting | Member 3 | Report create/review/close; "create task from report" call to M4 | M1, M2 (point/bin lookup), M4, M5 notifications |
-| M4 Collection Scheduling and Assignment | Member 4 | Schedules, task generation, assignment, collection records; "resolve report" call to M3 | M1, M2 (bin list, fill status), M3, M5 notifications |
-| M5 Reporting (dashboard and export) | Member 2 | Dashboard queries, PDF/CSV export | Reads data from M2 to M4 |
+| M2 Recycling Point and Bin Management | Tian Yang | Point and bin data, QR codes, bin status updates | M1 (auth) |
+| M3 Waste Reporting | Aidan | Report create/review/close; "create task from report" call to M4 | M1, M2 (point/bin lookup), M4, M5 notifications |
+| M4 Collection Scheduling and Assignment | Hafiy | Schedules, task generation, assignment, collection records; "resolve report" call to M3 | M1, M2 (bin list, fill status), M3, M5 notifications |
+| M5 Reporting (dashboard and export) | Tian Yang | Dashboard queries, PDF/CSV export | Reads data from M2 to M4 |
 | M5 Notifications | Adam | Notification creation, in-app list, email sending, 4-hour escalation job | Events from M3 and M4; email service |
-| Level 5: OPT-01 Rewards | Member 3 | Award points when a report is resolved, leaderboard | M3 events |
+| Level 5: OPT-01 Rewards | Aidan | Award points when a report is resolved, leaderboard | M3 events |
 | Level 5: OPT-02 Campus Map and Status Tracking | Adam | Map page with points, bin fill status and today's collection status | Reads M2 (points, bins) and M4 (tasks) |
-| Level 5: OPT-03 Trend Analysis | Member 2 | Weekly/monthly trend charts, spike flags | Reads collection records (M4) |
-| Level 5: OPT-04 Route Optimisation | Member 4 | Suggested visiting order for a worker's daily tasks | Point coordinates (M2), tasks (M4) |
+| Level 5: OPT-03 Trend Analysis | Tian Yang | Weekly/monthly trend charts, spike flags | Reads collection records (M4) |
+| Level 5: OPT-04 Route Optimisation | Hafiy | Suggested visiting order for a worker's daily tasks | Point coordinates (M2), tasks (M4) |
 
 **Design rationale**
 - **Three tiers** keep the UI separate from business rules and data, so each member can work on their module's API and pages without touching other modules' code.
@@ -643,7 +602,7 @@ flowchart TB
 - **REST with JSON** is simple to test with Postman and to call from React.
 - **Notifications go through M5 only.** Other modules raise an event (for example `report.statusChanged`) and M5 decides who to notify, so notification logic is in one place.
 - **Shared data access layer** enforces parameterised queries (NFR-03) and lets the transaction for task completion (NFR-10) be handled in one place.
-- **Stack choice** (React, Express, MySQL) is from the permitted list and is the stack most of the group already knows.
+- **Stack choice** (React, Express, SQLite) is from the permitted list. SQLite stores the whole database in one file with no separate server to install, so every member can run the project on their own laptop.
 
 ---
 
@@ -681,106 +640,153 @@ flowchart LR
     S1 & W1 & O1 --> PR[Profile]
 ```
 
-**Wireframe 1: Report a Problem (UC-07, Student/Staff, mobile)**
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 13 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, and notifications. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
-```
-┌──────────────────────────────┐
-│ ☰  EcoBin MMU          🔔 2  │
-├──────────────────────────────┤
-│ Report a Problem             │
-│                              │
-│ Recycling point *            │
-│ [ FCI Building Lobby     ▼ ] │ ← pre-filled when opened from QR code
-│ Bin (optional)               │
-│ [ Plastic - B-014        ▼ ] │
-│ Category *                   │
-│ ( ) Full bin  (•) Overflow   │
-│ ( ) Damaged   ( ) Dumping    │
-│ ( ) Contamination ( ) Other  │
-│ Description                  │
-│ [ Bags piled next to bin...] │ ← max 500 characters
-│ Photo                        │
-│ [ 📷 Take / upload photo ]   │ ← JPG/PNG, max 5 MB
-│                              │
-│ [        SUBMIT REPORT     ] │
-└──────────────────────────────┘
- After submit: "Report #R-1042 submitted" + link to My Reports
-```
+**Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
-**Wireframe 2: Reports Queue and Review (UC-13, Officer, desktop)**
+*Laptop:*
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ EcoBin MMU  | Dashboard | Reports | Tasks | Points & Bins | Schedules │
-├──────────────────────────────────────────────────────────────────────┤
-│ Reports queue   Filter: [Open ▼] [All points ▼] [Priority ▼]  🔍     │
-│ ┌────┬──────────────┬───────────┬──────────┬─────────┬────────────┐ │
-│ │ ID │ Point        │ Category  │ Priority │ Status  │ Submitted  │ │
-│ ├────┼──────────────┼───────────┼──────────┼─────────┼────────────┤ │
-│ │1042│ FCI Lobby    │ Overflow  │  HIGH ●  │Submitted│ 10:12 today│ │
-│ │1041│ Library L1   │ Full bin  │  MED  ●  │Review   │ 09:40 today│ │
-│ └────┴──────────────┴───────────┴──────────┴─────────┴────────────┘ │
-│ ── Report #1042 ───────────────────────────────────────────────────  │
-│ [ photo ]  Reporter: Ali (student)   Bin: B-014 Plastic              │
-│            "Bags piled next to bin..."                               │
-│ Priority: [High ▼]                                                   │
-│ [Create collection task] [Resolve] [Mark duplicate of #__] [Reject]  │
-│ Status history: Submitted 10:12 → Under Review 10:20 (Officer Siti)  │
-└──────────────────────────────────────────────────────────────────────┘
-```
+![Wireframe 1: Report a Problem, laptop](wireframes/wf1-report-a-problem-laptop.svg)
 
-**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, Worker, mobile)**
+*iPhone:*
 
-```
-┌──────────────────────────────┐   ┌──────────────────────────────┐
-│ Today's Tasks   Wed 13 Jan   │   │ ← Task T-311  IN PROGRESS    │
-├──────────────────────────────┤   ├──────────────────────────────┤
-│ 🔴 HIGH  FCI Lobby           │   │ FCI Building Lobby           │
-│    From report #1042  10:30  │──▶│ Bin B-014 Plastic            │
-│    [ Start ]                 │   │  Weight (kg) [ 6.4 ]         │
-│ ⚪ Library L1 - Paper 11:00  │   │  Status after [ Empty ▼ ]    │
-│    Scheduled   [ Start ]     │   │ Bin B-015 Paper              │
-│ ⚪ Cafeteria - General 14:00 │   │  Weight (kg) [ 3.1 ]         │
-│    Scheduled   [ Start ]     │   │  Status after [ Empty ▼ ]    │
-│                              │   │ Remarks [               ]    │
-│ 3 tasks · 0 completed        │   │ [ Missed ]   [ COMPLETE ]    │
-└──────────────────────────────┘   └──────────────────────────────┘
-```
+![Wireframe 1: Report a Problem, iPhone](wireframes/wf1-report-a-problem-iphone.svg)
 
-**Wireframe 4: Performance Dashboard (UC-14, Officer/Admin, desktop)**
+**Wireframe 2: Reports Queue and Review (UC-13, Officer)**
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ Dashboard        Date range: [01/01/2027] – [31/01/2027]  [Export ▼] │
-├───────────────┬───────────────┬───────────────┬──────────────────────┤
-│ Collected     │ Open reports  │ Overdue tasks │ Avg resolution time  │
-│ 1,284.5 kg    │ 12            │ 3             │ 5.2 hours            │
-├───────────────┴───────────────┴───────────────┴──────────────────────┤
-│ Weight by waste type (bar)        │ Top 5 points by weight (table)   │
-│ Paper   ████████████ 520 kg       │ 1. Library L1       310 kg       │
-│ Plastic ████████ 360 kg           │ 2. FCI Lobby        205 kg       │
-│ Metal   ███ 120 kg                │ 3. Cafeteria        190 kg       │
-│ Glass   ██ 84 kg                  │ ...                              │
-│ General ████ 200 kg               │                                  │
-└───────────────────────────────────┴──────────────────────────────────┘
- Export ▼ → Monthly report (PDF) / Raw data (CSV)   (UC-15)
-```
+*Laptop:*
+
+![Wireframe 2: Reports Queue and Review, laptop](wireframes/wf2-reports-queue-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 2: Reports Queue and Review, iPhone](wireframes/wf2-reports-queue-iphone.svg)
+
+**Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker)**
+
+*Laptop:*
+
+![Wireframe 3: Today's Tasks and Record Collection, laptop](wireframes/wf3-todays-tasks-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 3: Today's Tasks and Record Collection, iPhone](wireframes/wf3-todays-tasks-iphone.svg)
+
+**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer/Admin)**
+
+*Laptop:*
+
+![Wireframe 4: Performance Dashboard, laptop](wireframes/wf4-dashboard-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 4: Performance Dashboard, iPhone](wireframes/wf4-dashboard-iphone.svg)
+
+**Wireframe 5: Collection Schedules (UC-09, Officer)**
+
+*Laptop:*
+
+![Wireframe 5: Collection Schedules, laptop](wireframes/wf5-schedules-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 5: Collection Schedules, iPhone](wireframes/wf5-schedules-iphone.svg)
+
+**Wireframe 6: Task Assignment (UC-10, Officer)**
+
+*Laptop:*
+
+![Wireframe 6: Task Assignment, laptop](wireframes/wf6-task-assignment-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 6: Task Assignment, iPhone](wireframes/wf6-task-assignment-iphone.svg)
+
+**Wireframe 7: My Reports and Report Detail (UC-08, OPT-01, Student/Staff)**
+
+*Laptop:*
+
+![Wireframe 7: My Reports and Report Detail, laptop](wireframes/wf7-my-reports-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 7: My Reports and Report Detail, iPhone](wireframes/wf7-my-reports-iphone.svg)
+
+**Wireframe 8: Leaderboard (OPT-01, Student/Staff)**
+
+*Laptop:*
+
+![Wireframe 8: Leaderboard, laptop](wireframes/wf8-leaderboard-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 8: Leaderboard, iPhone](wireframes/wf8-leaderboard-iphone.svg)
+
+**Wireframe 9: Log In, Register and Forgot Password (UC-01, UC-02, All users)**
+
+*Laptop:*
+
+![Wireframe 9: Log In, Register and Forgot Password, laptop](wireframes/wf9-login-register-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 9: Log In, Register and Forgot Password, iPhone](wireframes/wf9-login-register-iphone.svg)
+
+**Wireframe 10: User Management (UC-04, Administrator)**
+
+*Laptop:*
+
+![Wireframe 10: User Management, laptop](wireframes/wf10-user-management-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 10: User Management, iPhone](wireframes/wf10-user-management-iphone.svg)
+
+**Wireframe 11: Campus Map (OPT-02, All users)**
+
+*Laptop:*
+
+![Wireframe 11: Campus Map, laptop](wireframes/wf11-campus-map-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 11: Campus Map, iPhone](wireframes/wf11-campus-map-iphone.svg)
+
+**Wireframe 12: Recycling Points and Bins (UC-05, UC-06, Officer)**
+
+*Laptop:*
+
+![Wireframe 12: Recycling Points and Bins, laptop](wireframes/wf12-points-and-bins-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 12: Recycling Points and Bins, iPhone](wireframes/wf12-points-and-bins-iphone.svg)
+
+**Wireframe 13: Notifications (UC-16, All users)**
+
+*Laptop:*
+
+![Wireframe 13: Notifications, laptop](wireframes/wf13-notifications-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.svg)
 
 | Screen | Use cases | Owner |
 |---|---|---|
 | Login, Register, Forgot Password, Profile | UC-01, UC-02, UC-03 | Adam |
 | User Management | UC-04 | Adam |
-| Points and Bins, Recycling Points list | UC-05, UC-06 | Member 2 |
-| Report a Problem, My Reports, Report Detail, Reports Queue, Report Review | UC-07, UC-08, UC-13 | Member 3 |
-| Schedules, Task Assignment, Today's Tasks, Task Detail | UC-09 to UC-12 | Member 4 |
-| Dashboard, Export | UC-14, UC-15 | Member 2 |
+| Points and Bins, Recycling Points list | UC-05, UC-06 | Tian Yang |
+| Report a Problem, My Reports, Report Detail, Reports Queue, Report Review | UC-07, UC-08, UC-13 | Aidan |
+| Schedules, Task Assignment, Today's Tasks, Task Detail | UC-09 to UC-12 | Hafiy |
+| Dashboard, Export | UC-14, UC-15 | Tian Yang |
 | Notifications | UC-16 | Adam |
 | Campus Map (OPT-02) | Recycling Points list, UC-11 | Adam |
-| Trend charts on Dashboard (OPT-03) | UC-14 | Member 2 |
-| Leaderboard, points on My Reports (OPT-01) | UC-08 | Member 3 |
-| Suggested order on Today's Tasks (OPT-04) | UC-11 | Member 4 |
+| Trend charts on Dashboard (OPT-03) | UC-14 | Tian Yang |
+| Leaderboard, points on My Reports (OPT-01) | UC-08 | Aidan |
+| Suggested order on Today's Tasks (OPT-04) | UC-11 | Hafiy |
 
-> Note for the final PDF: these text wireframes are placeholders. Redraw them in Figma or draw.io and keep the annotations.
+> The wireframe source files are in `docs/wireframes/` as SVG, one `-laptop` and one `-iphone` file per screen. They can be dragged into Figma, where every box and label becomes an editable layer, and are regenerated with `python docs/wireframes/generate.py docs/wireframes`.
 
 ---
 
@@ -811,9 +817,15 @@ flowchart LR
 | OPT-04 | UC-11 | COLLECTION_TASK, RECYCLING_POINT | M4 / Today's Tasks (suggested order) |
 | NFR-01 to NFR-04 | UC-01, UC-07 | USER, WASTE_REPORT | M1 middleware, data access layer |
 | NFR-09, NFR-10 | UC-12, UC-13 | STATUS_LOG, COLLECTION_RECORD | Data access layer |
+| NFR-05 | UC-07, UC-08, UC-10, UC-11, UC-12, UC-14, UC-15 | WASTE_REPORT, COLLECTION_TASK, COLLECTION_RECORD | M3, M4, M5 / Report a Problem, Today's Tasks, Dashboard |
+| NFR-06 | UC-10, UC-11, UC-13, UC-16, Send Notification | NOTIFICATION | M5 notifications / Notifications (bell icon) |
+| NFR-07 | UC-07 | WASTE_REPORT | M3 / Report a Problem (Wireframe 1) |
+| NFR-08 | UC-02, UC-03, UC-07, UC-08, UC-11, UC-12, UC-14, UC-16 | None (layout only) | Client / all screens (laptop and iPhone wireframes) |
+| NFR-11 | All | All | Backend modules M1 to M5 and the shared data access layer (Section 5) |
 
 **Consistency check**
 - Every FR maps to at least one use case, one entity and one subsystem.
+- Every NFR maps to at least one use case or subsystem. NFR-11 applies to the whole backend rather than to one use case.
 - Every use case in the diagram appears in the actor table (2.2) and the traceability table.
 - Every entity in the ERD is used by at least one FR.
 
@@ -833,7 +845,11 @@ flowchart LR
 
 ## 8 References
 
+Agile Business Consortium (n.d.) *DSDM Agile Project Framework Handbook*. Available at: https://www.agilebusiness.org/wp-content/uploads/2026/05/DSDM-Agile-Project-Framework-Handbook.pdf (Accessed: 16 December 2026).
+
 IEEE (1998) *IEEE Recommended Practice for Software Requirements Specifications* (IEEE Std 830-1998). New York: IEEE.
+
+Mermaid (n.d.) *Mermaid: diagramming and charting tool*. Available at: https://mermaid.js.org/ (Accessed: 16 December 2026).
 
 Multimedia University (2026) *CSE6214 Software Engineering Fundamentals: Project Description, November 2026 (Term 2630)*. Cyberjaya: Multimedia University.
 
@@ -843,32 +859,270 @@ Sommerville, I. (2016) *Software Engineering*. 10th edn. Harlow: Pearson.
 
 uml-diagrams.org (n.d.) *UML Use Case Diagrams*. Available at: https://www.uml-diagrams.org/use-case-diagrams.html (Accessed: 18 November 2026).
 
-> Add any survey or interview carried out in Week 2–3, and cite any tools used for diagrams (draw.io, Figma, Mermaid).
-
 ---
 
 ## 9 Weekly Progress Monitoring
 
-### AI Thought Partner Tracker — Week 2
+### AI Thought Partner Tracker — Week 2 (Adam)
 
 | Tutorial & Group Name | Date |
 |---|---|
-| TT6L / G[xx] | 18/11/2026 |
+| TT6L / G03 | 18/11/2026 |
 
 **1. What was the task, and why did you decide to use AI to help?**
-> Produce a first full draft of the Part I report for the TT6L project so the group has a starting structure to review and divide up.
+> Produce a first full draft of the Part I report for the TT6L project so the group has a starting structure to review and divide up. The group had not been formed yet, and I wanted something concrete to show the others instead of an empty template.
 
 **2. What prompt(s) did you use?**
-> "Draft me a report and push to GitHub as md file" (asked Claude to fill the Part I template for the TT6L Campus Recycling and Waste Collection Management System).
+> "Draft me a report and push to GitHub as md file" (asked Claude to fill the Part I template for the TT6L Campus Recycling and Waste Collection Management System).<br>
+> Follow-ups on the same day asked it to check the draft against the official template and project description, fix the ERD, and divide the work among four members.
 
 **3. What did the AI tool say?**
-> It produced a full draft covering scope, schedule, requirements, use cases, ERD, architecture, wireframes and traceability, with placeholder group members.
+> It produced a full draft covering scope, schedule, requirements, use cases, ERD, architecture, wireframes and traceability, with placeholder group members. When asked to check it, it found problems in its own draft: wrong ERD cardinalities, schedule days stored in one column (not 1NF), missing columns, and only three of the four Level 5 features from the brief.
 
 **4. What did you think of the output?**
-> \<To fill in: what was useful, what was wrong or too generic, what the group changed.\>
+> The structure was useful because it followed the template section by section, so we could see the whole report at once. But the first version was not correct. The ERD had cardinality mistakes and a column that broke first normal form, and one Level 5 feature from the brief was missing. Some parts, like the background on how MMU handles bins today, are assumptions that still need checking with real users.
 
 **5. What did you do with the output?**
-> \<To fill in: which parts the group kept, revised or rewrote.\>
+> I kept the structure and used it to split the report and the modules between the four members, one actor and one Level 5 feature each. I fixed the ERD (SCHEDULE_DAY table, optional worker on a task, real foreign keys in STATUS_LOG) and added route optimisation (OPT-04). Every change is logged in the Revision History (versions 0.1 to 0.5). The background assumptions are listed in 2.3 and will be checked by the student survey.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [x] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The first draft looked finished, but it had mistakes I only found because I asked the AI to check it against the official documents. Next time I will give it the template and the brief at the start, not after.
+
+### AI Thought Partner Tracker — Week 3 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 25/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Pick the programming language and framework for the project, and set up a team Git workflow now that the group was formed. I used AI because the brief allows five different stacks and I wanted the trade-offs laid out before the group committed to one, and because I had not run pull requests in a team before.
+
+**2. What prompt(s) did you use?**
+> "What language should I use"<br>
+> "What language and framework suitable for this project"<br>
+> "What does it mean by open a pull request when ready in GitHub"
+
+**3. What did the AI tool say?**
+> It compared the five permitted stacks for our project and suggested Node.js with Express and React, because I already know React and SQL and one language for front and back end makes the modules easier to split. It said the group's skills matter more than which framework is "best", since everyone defends their own code in Week 13. For pull requests, it explained the branch, push, pull request, review and merge steps, and why this protects `main`.
+
+**4. What did you think of the output?**
+> The comparison table was clear and the advice to check the group's skills first was fair. It suggested MySQL or PostgreSQL for the database; the project ended up on SQLite instead, so every member can run it without installing a database server. The pull request explanation was easy to follow.
+
+**5. What did you do with the output?**
+> We chose React, Node.js with Express and SQLite (assumption D2 in 2.3). I set up the project skeleton early, in Week 3 instead of Week 8, and added an onboarding section to the README that tells each member to work on a branch named after them and their module and open a pull request into `main`. Hafiy's Part I update came in that way as PR #5.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The AI gave options, but the final choice depended on what my teammates could build and defend, which only the group could decide.
+
+### AI Thought Partner Tracker — Week 4 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 02/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Review the backend code for bugs and security problems, then fix the serious ones. I used AI because I was not confident in the security side.
+
+**2. What prompt(s) did you use?**
+> The exact prompt was not saved. I asked Claude Code to review the backend code and fix the serious problems it found.
+
+**3. What did the AI tool say?**
+> The review found seven high-severity problems. The login token had a default secret, roles were not rechecked on each request, and task and report actions were missing ownership and status checks. The build also crashed because `schema.sql` was not copied.
+
+**4. What did you think of the output?**
+> It found problems I had missed.
+
+**5. What did you do with the output?**
+> I put the fixes in PR #3 and merged it on 16/12/2026. One fix broke `npm run dev` on Windows, and Hafiy corrected it on 19/12/2026.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> I need to learn more about security.
+
+### AI Thought Partner Tracker — Week 6 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 16/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Check how much of Part I is finished, eleven days before the deadline. The report is over 900 lines with four people editing it, and I wanted a full check against the template and rubric instead of skimming it myself.
+
+**2. What prompt(s) did you use?**
+> "Checkup whats done in this project. Part 1 due next week"<br>
+> "Are the report done"
+
+**3. What did the AI tool say?**
+> It listed what is done (all sections written, 7 full use case descriptions, ERD, architecture, wireframes) and what is missing: nine use cases with no description after an earlier merge removed the brief table, no requirements survey, no citation in 1.1, placeholders on the cover page, blank tracker entries, and diagrams that still need redrawing as images. It also warned that two open pull requests were based on old copies of the report and would undo newer work if merged as they are.
+
+**4. What did you think of the output?**
+> The check was useful. I had not noticed that the brief use case table had been lost in a merge, and that one gap affects the requirements marks. The warning about the old pull requests stopped me from merging them. It could only see what was on GitHub, so it could not tell me about work my teammates had not pushed yet.
+
+**5. What did you do with the output?**
+> I am using its list as the group's finishing plan, with an owner and date for each item before the 27/12/2026 deadline. I started with my own parts: this tracker, then the cover page and the brief use case table.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> A full check of a long report took minutes, but I still had to decide which gaps cost the most marks and who should fix them.
+
+### AI Thought Partner Tracker — Week 7 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 22/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Check what was left in Part I five days before the deadline, and prepare the architecture diagram for the PDF. I used AI because I was worried I had missed something.
+
+**2. What prompt(s) did you use?**
+> "check what havent done"<br>
+> "just breakdown for part 1 only"<br>
+> "isnt it already got"
+
+**3. What did the AI tool say?**
+> It listed the remaining work for each member: diagrams still in Mermaid, missing tracker entries, and an old version number on the cover. It redrew the architecture diagram as an image.
+
+**4. What did you think of the output?**
+> It listed the architecture diagram as work to do, but the report already had one. When I questioned it, it explained that only the format needed changing, because Mermaid may not show in a PDF. The first list also mixed in Part II and my teammates' tasks, so I had to ask again to narrow it down to Part I and then to my own part.
+
+**5. What did you do with the output?**
+> I had the new diagram put into `main`, so my teammates can pull it and continue their work. I then asked for a list of only my own unfinished tasks.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Next time I will check our progress earlier.
+
+### AI Thought Partner Tracker — Week 3 (Hafiy)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 25/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Connect my laptop to the group's GitHub repository and learn the team workflow: pulling the latest changes, pushing my own work, and opening merge (pull) requests from my feature branch. I used AI because I had not used Git and GitHub together in a team before, and wanted to avoid breaking the shared repository.
+
+**2. What prompt(s) did you use?**
+> Asked the AI to connect my local folder to our GitHub repository, then to pull the latest changes, push my updates, and create a merge request from my branch.
+
+**3. What did the AI tool say?**
+> It connected the local repository to GitHub and ran the pull and push commands for me, explaining each step. It created my feature branch and opened a merge request so another member could review my changes before they go into `main`.
+
+**4. What did you think of the output?**
+> it really helpful i dont neeed to type one by one for it to pull and commit usning the command promt.
+
+**5. What did you do with the output?**
+> I now work only on my own branch (`hafiy/M4-Collection-Scheduling-and-Assignment`), pull the latest `main` before I start, and push my changes to that branch. My Part I work went into `main` through a pull request (PR #5) instead of being pushed to `main` directly.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+>
+
+### AI Thought Partner Tracker — Week 5 (Hafiy)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 09/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Three tasks. (a) Get the project code running on my laptop: the server would not install. (b) Check my own Part I progress against my assigned sections, use cases and diagrams. 
+
+**2. What prompt(s) did you use?**
+> "Can you install what is needed to run this software smoothly?"<br>
+> "As member number 4, can you do a checklist of what I have already done and what has not been done yet, so that I know my progress for Part I?"<br>
+> 
+
+**3. What did the AI tool say?**
+> (a) The server package `better-sqlite3` has no ready-made Windows build for our version, so it needs a C++ compiler. It offered two fixes (downgrade the package, or install Visual Studio Build Tools); I chose the Build Tools so the shared package version stays the same. It also explained two PowerShell errors (`&&` is not supported in Windows PowerShell 5.1, and the script execution policy blocks `npm`).<br>
+> (b) A checklist showing my 1.6 schedule, M4 FRs, UC-10 and UC-12, navigation flow and wireframes were done, and listing what was left: commit my work, match the use case table format, update the Gantt chart and risks, fix the MySQL/SQLite mismatch, redraw the wireframes and write my own tracker entries.<br>
+
+**4. What did you think of the output?**
+> it was really helpful i was confius as to why i cant run the project becouse i have install all the software, i ask ai its say that i need an older version of the software becouse im on a windows 11 system. it was really easy and nice knowing that it help me fix it without any headache.<br>
+
+**5. What did you do with the output?**
+> I installed the Build Tools so the shared package version stays the same, and used the checklist as my to-do list: I matched UC-09 and UC-11 to the group's table format, updated the Gantt chart and risks, changed MySQL to SQLite to match the code, redrew the wireframes and added my tracker entries. I committed the work and merged it into `main` through PR #5.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+>
+
+### AI Thought Partner Tracker — Week 6 (Tian Yang)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 20/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Draw the Entity-Relationship Diagram (ERD) for the TT6L Campus Recycling and Waste Collection Management System using draw.io. I didn't rely heavily on AI for the actual design—I just used it to generate a visual reference image so I had a clearer layout to follow while drawing it manually.
+
+**2. What prompt(s) did you use?**
+> Asked AI to generate a reference ERD image for the Campus Recycling and Waste Collection Management System showing the main entities, attributes, PK/FK keys, and relationships.
+
+**3. What did the AI tool say?**
+> It generated a reference ERD layout showing entities including `USER`, `RECYCLING_POINT`, `BIN`, `WASTE_REPORT`, `COLLECTION_TASK`, `COLLECTION_RECORD`, `COLLECTION_SCHEDULE`, `SCHEDULE_DAY`, `STATUS_LOG`, `NOTIFICATION`, and `REWARD_TRANSACTION` along with their suggested attributes and crow's-foot relationships.
+
+**4. What did you think of the output?**
+> The layout was useful as a visual starting point so I didn't have to guess how to arrange 11 tables cleanly on a canvas. However, I still had to verify and manually rebuild the entities, data types, enums, nullability notes, and relationship lines in draw.io myself.
+
+**5. What did you do with the output?**
+> I used the AI-generated image strictly as a visual guide and drew the full ERD from scratch in draw.io, mapping out all 11 tables, their PK/FK/UK constraints, enums (e.g., `waste_type`, `fill_status`, `role`, `status`), and crow's-foot relationships.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
@@ -881,3 +1135,178 @@ Tick all that apply and add comments below.
 
 **Comments:**
 >
+
+---
+
+### AI Thought Partner Tracker — Week 2 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 18/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Understand my assigned role in the project (Student/Staff actor, M3 Waste Reporting, OPT-01 rewards) and start planning the requirements survey. Terms like "actor", "use case" and "module" were new to me, and I wanted to know what my part actually involved before starting.
+
+**2. What prompt(s) did you use?**
+> "Explain what an actor and a use case are, using our recycling system as the example."<br>
+> "What should a short survey of students ask to find requirements for a campus waste reporting system?"
+
+**3. What did the AI tool say?**
+> It explained that an actor is a role outside the system (Student/Staff, Collection Worker, Sustainability Officer, Administrator) and a use case is one goal the actor achieves, such as Submit Waste Report. For the survey it suggested asking how often students see full or damaged bins, whether they would report problems from their phone, what would stop them reporting, and whether reward points would motivate them.
+
+**4. What did you think of the output?**
+> The explanations matched Lecture 03 and made my role much clearer. The survey ideas were useful as a starting point, but some questions were too long or leading (for example "Would rewards motivate you?" pushes students to say yes), so they need rewording.
+
+**5. What did you do with the output?**
+> I used the explanations to read my use cases (UC-07, UC-08, UC-13) in the report draft. I kept the survey topics as a draft list to turn into a short form with neutral wording.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Asking for examples from our own system worked better than asking for general definitions.
+
+### AI Thought Partner Tracker — Week 3 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 25/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Review the use case diagram, which is assigned to me. I was not sure about the difference between «include» and «extend», or which way the arrows should point.
+
+**2. What prompt(s) did you use?**
+> "What is the difference between include and extend in a use case diagram? Give an example of each."<br>
+> "Check our use case diagram against the actor table in Section 2.2. Is anything missing?"
+
+**3. What did the AI tool say?**
+> It explained that «include» means the base use case always performs the other one (arrow from the base to the included use case), and «extend» means the other use case is optional and only happens under a condition (arrow from the extending use case to the base).
+
+**4. What did you think of the output?**
+> The include/extend explanation matched the Sample Use Case Diagram from Dr. Mohana (Compose Post includes Add Image; Select Seat extends Book Flight), so I trusted it. I still had to check the arrow directions myself against the sample, because this is an easy mistake to make.
+
+**5. What did you do with the output?**
+> I used it to check the relationships in our diagram, for example that UC-15 Generate Performance Report correctly extends UC-14 View Performance Dashboard.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Comparing the AI's answer with the lecturer's sample diagram was the best way to be sure it was right.
+
+### AI Thought Partner Tracker — Week 4 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 02/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Make my first change to the group report on GitHub: adding my name and student ID to the cover table. I had never edited a shared repository before and did not want to break anyone else's work.
+
+**2. What prompt(s) did you use?**
+> "How do I edit a Markdown file on GitHub and commit the change?"<br>
+> "What does a commit message do, and what should I write?"
+
+**3. What did the AI tool say?**
+> It explained how to open the file on GitHub, edit it, and commit with a short message that says what changed. It explained that each commit is a saved snapshot with the author's name, so the group can see who changed what.
+
+**4. What did you think of the output?**
+> Clear and easy to follow. It did not mention that the group prefers working on branches and pull requests instead of committing straight to `main`, so I learned that later from Adam's README.
+
+**5. What did you do with the output?**
+> I added my name and ID to the cover table and committed it (2 Dec). Later I set up my own branch so my future changes go through a pull request.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [x] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The AI answered exactly what I asked but not what I should have asked. I need to give it more context about how my team works.
+
+### AI Thought Partner Tracker — Week 5 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 09/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Understand the functional requirements for my module (FR-13 to FR-18 and OPT-01) well enough to explain them, since I will have to implement and defend M3 in Part II.
+
+**2. What prompt(s) did you use?**
+> "Explain FR-13 to FR-18 one by one in simple words, and tell me what MoSCoW priority means."<br>
+> "Are these requirements testable? How would I test FR-18?"
+
+**3. What did the AI tool say?**
+> It explained each requirement (submit a report, report statuses, list own reports, officer review, no deleting reports, duplicate warning) and that MoSCoW means Must, Should, Could, Won't. For FR-18 it suggested a test: submit two reports for the same bin and category within 24 hours and check that the second one shows a warning.
+
+**4. What did you think of the output?**
+> Useful. Thinking about how to test each requirement helped me see why requirements must be specific; for example "within 24 hours" in FR-18 makes it testable. I noticed the explanation of OPT-01 did not say how many points a report earns; the report lists this as an open issue to confirm with the tutor.
+
+**5. What did you do with the output?**
+> I used it to understand my module before checking the UC-07 and UC-13 descriptions, and noted the OPT-01 points question as something to confirm.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Asking "how would I test this?" taught me more than asking "what does this mean?".
+
+### AI Thought Partner Tracker — Week 6 (Aidan)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 16/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Find out exactly what my part of Part I still needed before the 27/12 deadline, set up Git properly on my laptop, add the missing UC-08 description to the report, and fix the references, which were listed in Section 8 but never cited in the text. I used AI because the rubric has two parts (technical and documentation) and I wanted to see which template sections each mark comes from, and because I had not set up a Git branch or pull request on my own before.
+
+**2. What prompt(s) did you use?**
+> "Break down the Project Part I rubric and report template so I know exactly what my part needs."<br>
+> "Go through our GitHub repo and explain my role and my groupmates' roles."<br>
+> "Guide me on how to clone the repo, create my own branch and never commit to main."<br>
+> "Check my Tutorial 3 submission. I'm pretty sure the use case specifications for my parts are there."<br>
+> "Add in-text citations, but make sure to check the sources and make sure they're actually legit."
+
+**3. What did the AI tool say?**
+> It mapped each template section to the rubric marks (for example Section 3 links to Requirements analysis 6, Requirements modelling 3 and SRS 6) and to the lecture that teaches it, and summarised my role from the cover table. It walked me through `git clone`, `git checkout -b aidan/m3-waste-reports`, `git push` and opening a pull request. It found that my Tutorial 3 already had a full UC-08 description, so it added my own version to the report as Section 3.2.8 instead of writing a new one. For the references, it checked each source, added in-text citations in Sections 1.4, 1.5, 3, 3.2 and 5, and replaced Sommerville as the source for MoSCoW with the DSDM handbook, because it could not confirm that Sommerville covers MoSCoW.
+
+**4. What did you think of the output?**
+> Very useful. The rubric table showed that requirements and design carry most of the marks. It also made mistakes I had to correct: it suggested redrawing the use case diagram, but our lecturer had already approved it, and it first drafted its own UC-08 when I had already written one in Tutorial 3. Checking with Adam and my own tutorial work stopped me from doing unnecessary work.
+
+**5. What did you do with the output?**
+> I set up my branch, added UC-08 and the citations, and opened PR #6 for Adam to review instead of merging it myself. I asked Adam about the student survey, which the AI listed as my task; we found it comes from our own work breakdown, not the project brief, and it is on hold while Adam decides.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [x] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The AI does not know what the lecturer or my group has already decided, so I have to tell it. Asking it to check sources made me trust the references more.
