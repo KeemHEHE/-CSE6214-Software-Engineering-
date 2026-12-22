@@ -1,0 +1,535 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1050" viewBox="0 0 2100 1050" font-family="Inter, Roboto, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="462,190 325,190" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="452" y1="181" x2="452" y2="199" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="445" y1="181" x2="445" y2="199" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="342" y1="190" x2="325" y2="199" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="342" y1="190" x2="325" y2="181" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="349" cy="190" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="393.5" y="178" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">earns</text>
+<polyline points="462,425 325,425" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="452" y1="416" x2="452" y2="434" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="445" y1="416" x2="445" y2="434" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="342" y1="425" x2="325" y2="434" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="342" y1="425" x2="325" y2="416" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="349" cy="425" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="393.5" y="413" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">receives</text>
+<polyline points="762,190 899,190" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="772" y1="199" x2="772" y2="181" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="779" y1="199" x2="779" y2="181" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="882" y1="190" x2="899" y2="181" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="882" y1="190" x2="899" y2="199" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="875" cy="190" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="830.5" y="178" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">submits</text>
+<polyline points="612.0,490 612.0,650" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="603.0" y1="500" x2="621.0" y2="500" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="603.0" y1="507" x2="621.0" y2="507" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="612.0" y1="633" x2="621.0" y2="650" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="612.0" y1="633" x2="603.0" y2="650" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="612.0" cy="626" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="626.0" y="576.0" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">makes change</text>
+<polyline points="762,470 852.5,470 852.5,640 899,640" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="772" y1="479" x2="772" y2="461" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="785" cy="470" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="882" y1="640" x2="899" y2="631" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="882" y1="640" x2="899" y2="649" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="875" cy="640" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="862.5" y="515" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">is assigned</text>
+<polyline points="899,400 808.5,400 808.5,700 762,700" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="889" y1="391" x2="889" y2="409" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="876" cy="400" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="779" y1="700" x2="762" y2="709" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="779" y1="700" x2="762" y2="691" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="786" cy="700" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="825.5" y="388" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">has history</text>
+<polyline points="899,810 762,810" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="889" y1="801" x2="889" y2="819" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="876" cy="810" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="779" y1="810" x2="762" y2="819" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="779" y1="810" x2="762" y2="801" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="786" cy="810" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="830.5" y="798" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">has history</text>
+<polyline points="462,470 393.5,470 393.5,985 1486.0,985 1486.0,892" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="452" y1="461" x2="452" y2="479" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="445" y1="461" x2="445" y2="479" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1486.0" y1="909" x2="1477.0" y2="892" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1486.0" y1="909" x2="1495.0" y2="892" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1486.0" cy="916" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="612.0" y="973" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">creates</text>
+<polyline points="989.0,90 989.0,42 175.0,42 175.0,90" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="998.0" y1="80" x2="980.0" y2="80" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="989.0" cy="67" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="184.0" y1="80" x2="166.0" y2="80" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="175.0" cy="67" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="612.0" y="30" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">awards</text>
+<polyline points="1923.0,90 1923.0,42 1109.0,42 1109.0,90" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1932.0" y1="80" x2="1914.0" y2="80" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1923.0" cy="67" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1109.0" y1="73" x2="1118.0" y2="90" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1109.0" y1="73" x2="1100.0" y2="90" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1109.0" cy="66" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1486.0" y="30" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">is subject of</text>
+<polyline points="1049.0,438 1049.0,565" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1040.0" y1="448" x2="1058.0" y2="448" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1049.0" cy="461" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1058.0" y1="555" x2="1040.0" y2="555" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1049.0" cy="542" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1063.0" y="507.5" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">creates</text>
+<polyline points="1199,120 1261,120 1261,178 1199,178" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1209" y1="129" x2="1209" y2="111" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1222" cy="120" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="178" x2="1199" y2="187" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="178" x2="1199" y2="169" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1223" cy="178" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1267" y="110" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">duplicate of</text>
+<polyline points="1336,255 1199,255" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1326" y1="246" x2="1326" y2="264" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1319" y1="246" x2="1319" y2="264" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="255" x2="1199" y2="264" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="255" x2="1199" y2="246" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1223" cy="255" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1267.5" y="243" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">is location of</text>
+<polyline points="1336,300 1267.5,300 1267.5,590 1199,590" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1326" y1="291" x2="1326" y2="309" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1319" y1="291" x2="1319" y2="309" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="590" x2="1199" y2="599" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="590" x2="1199" y2="581" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1223" cy="590" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1277.5" y="440" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">is collected in</text>
+<polyline points="1486.0,328 1486.0,700" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1477.0" y1="338" x2="1495.0" y2="338" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1477.0" y1="345" x2="1495.0" y2="345" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1486.0" y1="683" x2="1495.0" y2="700" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1486.0" y1="683" x2="1477.0" y2="700" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1486.0" cy="676" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1500.0" y="520" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">has</text>
+<polyline points="1636,225 1773,225" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1646" y1="234" x2="1646" y2="216" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1653" y1="234" x2="1653" y2="216" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1756" y1="225" x2="1773" y2="216" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1756" y1="225" x2="1773" y2="234" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1749" cy="225" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1704.5" y="213" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">contains</text>
+<polyline points="1923.0,334 1923.0,455" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1914.0" y1="344" x2="1932.0" y2="344" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1914.0" y1="351" x2="1932.0" y2="351" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1923.0" y1="438" x2="1932.0" y2="455" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1923.0" y1="438" x2="1914.0" y2="455" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1923.0" cy="431" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1937.0" y="400.5" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">has</text>
+<polyline points="1199,630 1773,630" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1209" y1="639" x2="1209" y2="621" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="639" x2="1216" y2="621" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1756" y1="630" x2="1773" y2="621" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1756" y1="630" x2="1773" y2="639" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1749" cy="630" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1704.5" y="618" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">produces</text>
+<polyline points="1336,790 1199,790" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1326" y1="781" x2="1326" y2="799" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1313" cy="790" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="790" x2="1199" y2="799" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1216" y1="790" x2="1199" y2="781" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="1223" cy="790" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1267.5" y="778" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">generates</text>
+<polyline points="1636,790 1773,790" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1646" y1="799" x2="1646" y2="781" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1653" y1="799" x2="1653" y2="781" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1756" y1="790" x2="1773" y2="781" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1756" y1="790" x2="1773" y2="799" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="1753" y1="781" x2="1753" y2="799" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="1704.5" y="778" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">runs on</text>
+<rect x="462" y="90" width="300" height="400" fill="white"/><rect x="462" y="90" width="300" height="36" fill="#e8eef9"/>
+<text x="612.0" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">USER</text>
+<text x="470" y="145" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="520" y="146" font-size="19" fill="#1f1f1f" font-weight="700">user_id</text>
+<text x="754" y="146" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="462" y1="152" x2="762" y2="152" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="171" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="172" font-size="19" fill="#1f1f1f">name</text>
+<text x="754" y="172" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="178" x2="762" y2="178" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="197" font-size="15" font-weight="700" fill="#3b6fd4">UK</text>
+<text x="520" y="198" font-size="19" fill="#1f1f1f">email</text>
+<text x="754" y="198" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="204" x2="762" y2="204" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="223" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="224" font-size="19" fill="#1f1f1f">password_hash</text>
+<text x="754" y="224" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="230" x2="762" y2="230" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="249" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="250" font-size="19" fill="#1f1f1f">phone</text>
+<text x="754" y="250" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="256" x2="762" y2="256" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="275" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="276" font-size="19" fill="#1f1f1f">role</text>
+<text x="754" y="276" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="462" y1="282" x2="762" y2="282" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="301" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="302" font-size="19" fill="#1f1f1f">status</text>
+<text x="754" y="302" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="462" y1="308" x2="762" y2="308" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="327" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="328" font-size="19" fill="#1f1f1f">failed_logins</text>
+<text x="754" y="328" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="462" y1="334" x2="762" y2="334" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="353" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="354" font-size="19" fill="#1f1f1f">locked_until*</text>
+<text x="754" y="354" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="462" y1="360" x2="762" y2="360" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="379" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="380" font-size="19" fill="#1f1f1f">verify_token_hash*</text>
+<text x="754" y="380" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="386" x2="762" y2="386" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="405" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="406" font-size="19" fill="#1f1f1f">reset_token_hash*</text>
+<text x="754" y="406" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="412" x2="762" y2="412" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="431" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="432" font-size="19" fill="#1f1f1f">reset_expires_at*</text>
+<text x="754" y="432" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="462" y1="438" x2="762" y2="438" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="457" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="458" font-size="19" fill="#1f1f1f">email_notify</text>
+<text x="754" y="458" text-anchor="end" font-size="16" fill="#6f6f6f">boolean</text>
+<line x1="462" y1="464" x2="762" y2="464" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="483" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="484" font-size="19" fill="#1f1f1f">created_at</text>
+<text x="754" y="484" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="462" y1="126" x2="762" y2="126" stroke="#3b6fd4" stroke-width="2"/><rect x="462" y="90" width="300" height="400" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="1336" y="110" width="300" height="218" fill="white"/><rect x="1336" y="110" width="300" height="36" fill="#e8eef9"/>
+<text x="1486.0" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">RECYCLING_POINT</text>
+<text x="1344" y="165" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="1394" y="166" font-size="19" fill="#1f1f1f" font-weight="700">point_id</text>
+<text x="1628" y="166" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1336" y1="172" x2="1636" y2="172" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="191" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="192" font-size="19" fill="#1f1f1f">name</text>
+<text x="1628" y="192" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="1336" y1="198" x2="1636" y2="198" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="217" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="218" font-size="19" fill="#1f1f1f">building</text>
+<text x="1628" y="218" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="1336" y1="224" x2="1636" y2="224" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="243" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="244" font-size="19" fill="#1f1f1f">area_description</text>
+<text x="1628" y="244" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="1336" y1="250" x2="1636" y2="250" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="269" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="270" font-size="19" fill="#1f1f1f">latitude</text>
+<text x="1628" y="270" text-anchor="end" font-size="16" fill="#6f6f6f">decimal</text>
+<line x1="1336" y1="276" x2="1636" y2="276" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="295" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="296" font-size="19" fill="#1f1f1f">longitude</text>
+<text x="1628" y="296" text-anchor="end" font-size="16" fill="#6f6f6f">decimal</text>
+<line x1="1336" y1="302" x2="1636" y2="302" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="321" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="322" font-size="19" fill="#1f1f1f">is_active</text>
+<text x="1628" y="322" text-anchor="end" font-size="16" fill="#6f6f6f">boolean</text>
+<line x1="1336" y1="146" x2="1636" y2="146" stroke="#3b6fd4" stroke-width="2"/><rect x="1336" y="110" width="300" height="218" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="1773" y="90" width="300" height="244" fill="white"/><rect x="1773" y="90" width="300" height="36" fill="#e8eef9"/>
+<text x="1923.0" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">BIN</text>
+<text x="1781" y="145" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="1831" y="146" font-size="19" fill="#1f1f1f" font-weight="700">bin_id</text>
+<text x="2065" y="146" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1773" y1="152" x2="2073" y2="152" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="171" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="1831" y="172" font-size="19" fill="#1f1f1f">point_id</text>
+<text x="2065" y="172" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1773" y1="178" x2="2073" y2="178" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="197" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="198" font-size="19" fill="#1f1f1f">waste_type</text>
+<text x="2065" y="198" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="1773" y1="204" x2="2073" y2="204" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="223" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="224" font-size="19" fill="#1f1f1f">capacity_litres</text>
+<text x="2065" y="224" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1773" y1="230" x2="2073" y2="230" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="249" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="250" font-size="19" fill="#1f1f1f">fill_status</text>
+<text x="2065" y="250" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="1773" y1="256" x2="2073" y2="256" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="275" font-size="15" font-weight="700" fill="#3b6fd4">UK</text>
+<text x="1831" y="276" font-size="19" fill="#1f1f1f">qr_code</text>
+<text x="2065" y="276" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="1773" y1="282" x2="2073" y2="282" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="301" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="302" font-size="19" fill="#1f1f1f">last_emptied_at*</text>
+<text x="2065" y="302" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="1773" y1="308" x2="2073" y2="308" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="327" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="328" font-size="19" fill="#1f1f1f">is_active</text>
+<text x="2065" y="328" text-anchor="end" font-size="16" fill="#6f6f6f">boolean</text>
+<line x1="1773" y1="126" x2="2073" y2="126" stroke="#3b6fd4" stroke-width="2"/><rect x="1773" y="90" width="300" height="244" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="899" y="90" width="300" height="348" fill="white"/><rect x="899" y="90" width="300" height="36" fill="#e8eef9"/>
+<text x="1049.0" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">WASTE_REPORT</text>
+<text x="907" y="145" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="957" y="146" font-size="19" fill="#1f1f1f" font-weight="700">report_id</text>
+<text x="1191" y="146" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="152" x2="1199" y2="152" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="171" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="957" y="172" font-size="19" fill="#1f1f1f">reporter_id</text>
+<text x="1191" y="172" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="178" x2="1199" y2="178" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="197" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="957" y="198" font-size="19" fill="#1f1f1f">point_id</text>
+<text x="1191" y="198" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="204" x2="1199" y2="204" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="223" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="957" y="224" font-size="19" fill="#1f1f1f">bin_id*</text>
+<text x="1191" y="224" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="230" x2="1199" y2="230" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="249" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="957" y="250" font-size="19" fill="#1f1f1f">duplicate_of_id*</text>
+<text x="1191" y="250" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="256" x2="1199" y2="256" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="275" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="276" font-size="19" fill="#1f1f1f">category</text>
+<text x="1191" y="276" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="899" y1="282" x2="1199" y2="282" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="301" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="302" font-size="19" fill="#1f1f1f">description</text>
+<text x="1191" y="302" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="899" y1="308" x2="1199" y2="308" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="327" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="328" font-size="19" fill="#1f1f1f">photo_path*</text>
+<text x="1191" y="328" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="899" y1="334" x2="1199" y2="334" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="353" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="354" font-size="19" fill="#1f1f1f">priority</text>
+<text x="1191" y="354" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="899" y1="360" x2="1199" y2="360" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="379" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="380" font-size="19" fill="#1f1f1f">status</text>
+<text x="1191" y="380" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="899" y1="386" x2="1199" y2="386" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="405" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="406" font-size="19" fill="#1f1f1f">created_at</text>
+<text x="1191" y="406" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="899" y1="412" x2="1199" y2="412" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="431" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="432" font-size="19" fill="#1f1f1f">resolved_at*</text>
+<text x="1191" y="432" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="899" y1="126" x2="1199" y2="126" stroke="#3b6fd4" stroke-width="2"/><rect x="899" y="90" width="300" height="348" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="1336" y="700" width="300" height="192" fill="white"/><rect x="1336" y="700" width="300" height="36" fill="#e8eef9"/>
+<text x="1486.0" y="725" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">COLLECTION_SCHEDULE</text>
+<text x="1344" y="755" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="1394" y="756" font-size="19" fill="#1f1f1f" font-weight="700">schedule_id</text>
+<text x="1628" y="756" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1336" y1="762" x2="1636" y2="762" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="781" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="1394" y="782" font-size="19" fill="#1f1f1f">point_id</text>
+<text x="1628" y="782" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1336" y1="788" x2="1636" y2="788" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="807" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="1394" y="808" font-size="19" fill="#1f1f1f">created_by</text>
+<text x="1628" y="808" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1336" y1="814" x2="1636" y2="814" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="833" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="834" font-size="19" fill="#1f1f1f">waste_type</text>
+<text x="1628" y="834" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="1336" y1="840" x2="1636" y2="840" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="859" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="860" font-size="19" fill="#1f1f1f">time_slot</text>
+<text x="1628" y="860" text-anchor="end" font-size="16" fill="#6f6f6f">time</text>
+<line x1="1336" y1="866" x2="1636" y2="866" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1344" y="885" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1394" y="886" font-size="19" fill="#1f1f1f">is_active</text>
+<text x="1628" y="886" text-anchor="end" font-size="16" fill="#6f6f6f">boolean</text>
+<line x1="1336" y1="736" x2="1636" y2="736" stroke="#3b6fd4" stroke-width="2"/><rect x="1336" y="700" width="300" height="192" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="1773" y="745" width="300" height="88" fill="white"/><rect x="1773" y="745" width="300" height="36" fill="#e8eef9"/>
+<text x="1923.0" y="770" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">SCHEDULE_DAY</text>
+<text x="1781" y="800" font-size="15" font-weight="700" fill="#3b6fd4">PK FK</text>
+<text x="1831" y="801" font-size="19" fill="#1f1f1f" font-weight="700">schedule_id</text>
+<text x="2065" y="801" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1773" y1="807" x2="2073" y2="807" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="826" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="1831" y="827" font-size="19" fill="#1f1f1f" font-weight="700">day_of_week</text>
+<text x="2065" y="827" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="1773" y1="781" x2="2073" y2="781" stroke="#3b6fd4" stroke-width="2"/><rect x="1773" y="745" width="300" height="88" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="899" y="565" width="300" height="348" fill="white"/><rect x="899" y="565" width="300" height="36" fill="#e8eef9"/>
+<text x="1049.0" y="590" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">COLLECTION_TASK</text>
+<text x="907" y="620" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="957" y="621" font-size="19" fill="#1f1f1f" font-weight="700">task_id</text>
+<text x="1191" y="621" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="627" x2="1199" y2="627" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="646" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="957" y="647" font-size="19" fill="#1f1f1f">point_id</text>
+<text x="1191" y="647" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="653" x2="1199" y2="653" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="672" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="957" y="673" font-size="19" fill="#1f1f1f">schedule_id*</text>
+<text x="1191" y="673" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="679" x2="1199" y2="679" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="698" font-size="15" font-weight="700" fill="#3b6fd4">FK UK</text>
+<text x="957" y="699" font-size="19" fill="#1f1f1f">report_id*</text>
+<text x="1191" y="699" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="705" x2="1199" y2="705" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="724" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="957" y="725" font-size="19" fill="#1f1f1f">worker_id*</text>
+<text x="1191" y="725" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="899" y1="731" x2="1199" y2="731" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="750" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="751" font-size="19" fill="#1f1f1f">waste_type*</text>
+<text x="1191" y="751" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="899" y1="757" x2="1199" y2="757" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="776" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="777" font-size="19" fill="#1f1f1f">scheduled_date</text>
+<text x="1191" y="777" text-anchor="end" font-size="16" fill="#6f6f6f">date</text>
+<line x1="899" y1="783" x2="1199" y2="783" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="802" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="803" font-size="19" fill="#1f1f1f">priority</text>
+<text x="1191" y="803" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="899" y1="809" x2="1199" y2="809" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="828" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="829" font-size="19" fill="#1f1f1f">status</text>
+<text x="1191" y="829" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="899" y1="835" x2="1199" y2="835" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="854" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="855" font-size="19" fill="#1f1f1f">started_at*</text>
+<text x="1191" y="855" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="899" y1="861" x2="1199" y2="861" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="880" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="881" font-size="19" fill="#1f1f1f">completed_at*</text>
+<text x="1191" y="881" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="899" y1="887" x2="1199" y2="887" stroke="#e6e5e0" stroke-width="1"/>
+<text x="907" y="906" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="957" y="907" font-size="19" fill="#1f1f1f">remarks*</text>
+<text x="1191" y="907" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="899" y1="601" x2="1199" y2="601" stroke="#3b6fd4" stroke-width="2"/><rect x="899" y="565" width="300" height="348" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="1773" y="455" width="300" height="192" fill="white"/><rect x="1773" y="455" width="300" height="36" fill="#e8eef9"/>
+<text x="1923.0" y="480" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">COLLECTION_RECORD</text>
+<text x="1781" y="510" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="1831" y="511" font-size="19" fill="#1f1f1f" font-weight="700">record_id</text>
+<text x="2065" y="511" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1773" y1="517" x2="2073" y2="517" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="536" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="1831" y="537" font-size="19" fill="#1f1f1f">task_id</text>
+<text x="2065" y="537" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1773" y1="543" x2="2073" y2="543" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="562" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="1831" y="563" font-size="19" fill="#1f1f1f">bin_id</text>
+<text x="2065" y="563" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="1773" y1="569" x2="2073" y2="569" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="588" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="589" font-size="19" fill="#1f1f1f">weight_kg</text>
+<text x="2065" y="589" text-anchor="end" font-size="16" fill="#6f6f6f">decimal</text>
+<line x1="1773" y1="595" x2="2073" y2="595" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="614" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="615" font-size="19" fill="#1f1f1f">fill_status_after</text>
+<text x="2065" y="615" text-anchor="end" font-size="16" fill="#6f6f6f">enum</text>
+<line x1="1773" y1="621" x2="2073" y2="621" stroke="#e6e5e0" stroke-width="1"/>
+<text x="1781" y="640" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="1831" y="641" font-size="19" fill="#1f1f1f">recorded_at</text>
+<text x="2065" y="641" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="1773" y1="491" x2="2073" y2="491" stroke="#3b6fd4" stroke-width="2"/><rect x="1773" y="455" width="300" height="192" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="25" y="385" width="300" height="218" fill="white"/><rect x="25" y="385" width="300" height="36" fill="#e8eef9"/>
+<text x="175.0" y="410" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">NOTIFICATION</text>
+<text x="33" y="440" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="83" y="441" font-size="19" fill="#1f1f1f" font-weight="700">notification_id</text>
+<text x="317" y="441" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="25" y1="447" x2="325" y2="447" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="466" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="83" y="467" font-size="19" fill="#1f1f1f">user_id</text>
+<text x="317" y="467" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="25" y1="473" x2="325" y2="473" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="492" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="493" font-size="19" fill="#1f1f1f">type</text>
+<text x="317" y="493" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="25" y1="499" x2="325" y2="499" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="518" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="519" font-size="19" fill="#1f1f1f">message</text>
+<text x="317" y="519" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="25" y1="525" x2="325" y2="525" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="544" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="545" font-size="19" fill="#1f1f1f">link*</text>
+<text x="317" y="545" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="25" y1="551" x2="325" y2="551" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="570" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="571" font-size="19" fill="#1f1f1f">is_read</text>
+<text x="317" y="571" text-anchor="end" font-size="16" fill="#6f6f6f">boolean</text>
+<line x1="25" y1="577" x2="325" y2="577" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="596" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="597" font-size="19" fill="#1f1f1f">created_at</text>
+<text x="317" y="597" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="25" y1="421" x2="325" y2="421" stroke="#3b6fd4" stroke-width="2"/><rect x="25" y="385" width="300" height="218" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="25" y="90" width="300" height="192" fill="white"/><rect x="25" y="90" width="300" height="36" fill="#e8eef9"/>
+<text x="175.0" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">REWARD_TRANSACTION</text>
+<text x="33" y="145" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="83" y="146" font-size="19" fill="#1f1f1f" font-weight="700">txn_id</text>
+<text x="317" y="146" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="25" y1="152" x2="325" y2="152" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="171" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="83" y="172" font-size="19" fill="#1f1f1f">user_id</text>
+<text x="317" y="172" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="25" y1="178" x2="325" y2="178" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="197" font-size="15" font-weight="700" fill="#3b6fd4">FK UK</text>
+<text x="83" y="198" font-size="19" fill="#1f1f1f">report_id*</text>
+<text x="317" y="198" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="25" y1="204" x2="325" y2="204" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="223" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="224" font-size="19" fill="#1f1f1f">points</text>
+<text x="317" y="224" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="25" y1="230" x2="325" y2="230" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="249" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="250" font-size="19" fill="#1f1f1f">reason</text>
+<text x="317" y="250" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="25" y1="256" x2="325" y2="256" stroke="#e6e5e0" stroke-width="1"/>
+<text x="33" y="275" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="83" y="276" font-size="19" fill="#1f1f1f">created_at</text>
+<text x="317" y="276" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="25" y1="126" x2="325" y2="126" stroke="#3b6fd4" stroke-width="2"/><rect x="25" y="90" width="300" height="192" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<rect x="462" y="650" width="300" height="218" fill="white"/><rect x="462" y="650" width="300" height="36" fill="#e8eef9"/>
+<text x="612.0" y="675" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">STATUS_LOG</text>
+<text x="470" y="705" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
+<text x="520" y="706" font-size="19" fill="#1f1f1f" font-weight="700">log_id</text>
+<text x="754" y="706" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="462" y1="712" x2="762" y2="712" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="731" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="520" y="732" font-size="19" fill="#1f1f1f">report_id*</text>
+<text x="754" y="732" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="462" y1="738" x2="762" y2="738" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="757" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="520" y="758" font-size="19" fill="#1f1f1f">task_id*</text>
+<text x="754" y="758" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="462" y1="764" x2="762" y2="764" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="783" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="784" font-size="19" fill="#1f1f1f">old_status*</text>
+<text x="754" y="784" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="790" x2="762" y2="790" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="809" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="810" font-size="19" fill="#1f1f1f">new_status</text>
+<text x="754" y="810" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
+<line x1="462" y1="816" x2="762" y2="816" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="835" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="520" y="836" font-size="19" fill="#1f1f1f">changed_by</text>
+<text x="754" y="836" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="462" y1="842" x2="762" y2="842" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="861" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="862" font-size="19" fill="#1f1f1f">changed_at</text>
+<text x="754" y="862" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="462" y1="686" x2="762" y2="686" stroke="#3b6fd4" stroke-width="2"/><rect x="462" y="650" width="300" height="218" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="30" y="1028" font-size="17" font-weight="700" fill="#1f1f1f">Key</text>
+<line x1="90" y1="1022" x2="135" y2="1022" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="90" y1="1011" x2="90" y2="1033" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="100" y1="1031" x2="100" y2="1013" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="107" y1="1031" x2="107" y2="1013" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="145" y="1028" font-size="17" fill="#1f1f1f">exactly one</text>
+<line x1="300" y1="1022" x2="345" y2="1022" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="300" y1="1011" x2="300" y2="1033" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="310" y1="1031" x2="310" y2="1013" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="323" cy="1022" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="355" y="1028" font-size="17" fill="#1f1f1f">zero or one</text>
+<line x1="510" y1="1022" x2="555" y2="1022" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="510" y1="1011" x2="510" y2="1033" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="527" y1="1022" x2="510" y2="1031" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="527" y1="1022" x2="510" y2="1013" stroke="#6f6f6f" stroke-width="2.2"/>
+<circle cx="534" cy="1022" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="565" y="1028" font-size="17" fill="#1f1f1f">zero or many</text>
+<line x1="735" y1="1022" x2="780" y2="1022" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="735" y1="1011" x2="735" y2="1033" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="752" y1="1022" x2="735" y2="1031" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="752" y1="1022" x2="735" y2="1013" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="755" y1="1031" x2="755" y2="1013" stroke="#6f6f6f" stroke-width="2.2"/>
+<text x="790" y="1028" font-size="17" fill="#1f1f1f">one or many</text>
+<text x="965" y="1028" font-size="17" fill="#1f1f1f">PK primary key, FK foreign key, UK unique key, * nullable</text>
+</svg>
