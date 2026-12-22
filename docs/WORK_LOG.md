@@ -5,6 +5,34 @@ Each entry links to the commit so you can open it on GitHub and see the exact li
 
 ---
 
+## Tuesday 22/12/2026 (Week 7), Adam
+
+### What I did
+
+| Time | Commit | Change |
+|---|---|---|
+| 16:53 | [`b50cc90`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/b50cc90) | **Architecture diagram (Section 5).** Mermaid version replaced with an image, so it shows correctly in the PDF. Same tiers, modules and connections. Source and generator script in `docs/diagrams/`. Version 0.16. In `main`. |
+| 16:56 | [`dc3ac95`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/dc3ac95) | **AI tracker (Section 9).** Draft entries for my Weeks 4 and 7. In [PR #8](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/pull/8), not in `main` yet. |
+| 17:03 | [`f68fe9f`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/f68fe9f) | **AI tracker.** Filled in more of the Week 4 and 7 answers. In PR #8. |
+| — | (check) | Checked what is left in Part I for each member (list below). |
+
+### Things I found (not fixed yet)
+
+- Still Mermaid, need to be images for the PDF: Gantt chart (1.6), ERD (4.1), navigation flow (6).
+- Risk table (1.6) still says Week 6.
+- Mermaid is in the references (Section 8) but no longer cited in the text.
+- Cover page still says version 0.8, 16/12/2026.
+- The code uses `/api/scheduling` and `/api/reporting`, but the report has `/api/schedules`, `/api/tasks`, `/api/dashboard` and `/api/notifications`. To fix in Part II.
+
+### Left for Part I (due 27/12/2026, 11:59 PM)
+
+- Adam: finish the Week 4, 6 and 7 trackers and merge PR #8; Week 5 tracker; ask the tutor the two open issues in Section 7; cover page to 1.0; final PDF.
+- Tian Yang: ERD image; trackers for Weeks 2, 3, 4, 5 and 7; tick the Week 6 boxes.
+- Hafiy: Gantt chart and navigation flow images; risk table; trackers for Weeks 2, 4, 6 and 7; blank comments in Weeks 3 and 5.
+- Aidan: Week 7 tracker; Mermaid and draw.io references.
+
+---
+
 ## Wednesday 16/12/2026 (Week 6), Adam
 
 ### What I did
