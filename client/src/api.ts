@@ -131,14 +131,28 @@ export const api = {
   getSuggestedOrder: () => request<CollectionTask[]>('/scheduling/tasks/suggested-order'),
 
   // M5
-  getDashboard: () =>
+  getDashboard: (from?: string, to?: string) =>
     request<{
+      totalKg: number;
       weightByType: { waste_type: string; total_kg: number }[];
       weightByPoint: { point_name: string; total_kg: number }[];
       openReports: number;
       overdueTasks: number;
       avgResolutionHours: number;
-    }>('/reporting/dashboard'),
+    }>(`/reporting/dashboard${from && to ? `?from=${from}&to=${to}` : ''}`),
+
+  // Fetch the monthly CSV with the auth header and return it as a Blob for download.
+  exportCsv: async (month: string): Promise<Blob> => {
+    const token = localStorage.getItem('token');
+    const res = await fetch(`${API_BASE}/reporting/export.csv?month=${month}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.error || `Export failed with status ${res.status}`);
+    }
+    return res.blob();
+  },
 
   getTrends: () =>
     request<{ week: string; total_kg: number; trailingAverage: number | null; spike: boolean }[]>(

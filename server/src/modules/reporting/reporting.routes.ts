@@ -7,10 +7,23 @@ import { requireAuth, requireRole } from '../../middleware/auth';
 
 export const reportingRouter = Router();
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MONTH_RE = /^\d{4}-\d{2}$/;
+
+// Quote a CSV field if it contains a comma, quote or newline.
+function csvField(value: unknown): string {
+  const text = value === null || value === undefined ? '' : String(value);
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 // FR-26, FR-27: performance dashboard.
 reportingRouter.get('/dashboard', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
   const from = (req.query.from as string) ?? '2000-01-01';
   const to = (req.query.to as string) ?? '2100-01-01';
+  if (!DATE_RE.test(from) || !DATE_RE.test(to)) {
+    return res.status(400).json({ error: 'from and to must be dates in YYYY-MM-DD format' });
+  }
+  if (from > to) return res.status(400).json({ error: 'from must not be after to' });
 
   const weightByType = db
     .prepare(
@@ -52,7 +65,10 @@ reportingRouter.get('/dashboard', requireAuth, requireRole('OFFICER', 'ADMIN'), 
     )
     .get() as { avg_hours: number | null };
 
+  const totalKg = (weightByType as { total_kg: number }[]).reduce((sum, w) => sum + w.total_kg, 0);
+
   res.json({
+    totalKg,
     weightByType,
     weightByPoint,
     openReports: openReports.count,
@@ -64,6 +80,7 @@ reportingRouter.get('/dashboard', requireAuth, requireRole('OFFICER', 'ADMIN'), 
 // FR-28: export monthly collection records as CSV (PDF export left as a follow-up).
 reportingRouter.get('/export.csv', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
   const month = (req.query.month as string) ?? new Date().toISOString().slice(0, 7); // YYYY-MM
+  if (!MONTH_RE.test(month)) return res.status(400).json({ error: 'month must be in YYYY-MM format' });
 
   const rows = db
     .prepare(
@@ -77,7 +94,7 @@ reportingRouter.get('/export.csv', requireAuth, requireRole('OFFICER', 'ADMIN'),
     .all(month) as Record<string, unknown>[];
 
   const header = 'record_id,point_name,waste_type,weight_kg,fill_status_after,recorded_at';
-  const csv = [header, ...rows.map((r) => Object.values(r).join(','))].join('\n');
+  const csv = [header, ...rows.map((r) => Object.values(r).map(csvField).join(','))].join('\n');
 
   res.setHeader('Content-Type', 'text/csv');
   res.setHeader('Content-Disposition', `attachment; filename="collection-report-${month}.csv"`);
