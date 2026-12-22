@@ -119,13 +119,17 @@ export function OfficerDashboard() {
           <button type="submit">Add Point</button>
         </form>
         {points.map((p) => (
-          <div key={p.point_id}>
-            <strong>{p.name}</strong> ({p.building})
-            {WASTE_TYPES.map((wt) => (
-              <button key={wt} onClick={() => handleAddBin(p.point_id, wt)}>
-                + {wt} bin
-              </button>
-            ))}
+          <div className="point-row" key={p.point_id}>
+            <span className="point-row-label">
+              <strong>{p.name}</strong> ({p.building})
+            </span>
+            <span className="point-row-actions">
+              {WASTE_TYPES.map((wt) => (
+                <button className="pill-button" key={wt} onClick={() => handleAddBin(p.point_id, wt)}>
+                  + {wt}
+                </button>
+              ))}
+            </span>
           </div>
         ))}
       </section>
