@@ -78,6 +78,11 @@ export const api = {
   createSchedule: (data: { point_id: number; waste_type?: string; time_slot: string; days: string[] }) =>
     request<{ scheduleId: number }>('/scheduling/schedules', { method: 'POST', body: JSON.stringify(data) }),
 
+  getSchedules: () => request<Schedule[]>('/scheduling/schedules'),
+
+  deleteSchedule: (id: number) =>
+    request<{ deactivated: boolean }>(`/scheduling/schedules/${id}`, { method: 'DELETE' }),
+
   generateTasks: (date?: string) =>
     request<{ generated: number; date: string }>('/scheduling/tasks/generate', {
       method: 'POST',
@@ -174,6 +179,14 @@ export interface WasteReport {
   status: string;
   created_at: string;
   resolved_at: string | null;
+}
+
+export interface Schedule {
+  schedule_id: number;
+  point_id: number;
+  waste_type: string | null;
+  time_slot: string;
+  days: string | null; // comma-separated day codes, e.g. "MON,WED"
 }
 
 export interface CollectionTask {
