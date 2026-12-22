@@ -59,6 +59,7 @@
 | 0.14 | 21/12/2026 | Adam | Traceability table (Section 7) completed with rows for NFR-05, NFR-06, NFR-07, NFR-08 and NFR-11, so every NFR is traced. NFR-05 added to UC-07, because NFR-05 names the report form. |
 | 0.15 | 21/12/2026 | Adam | Use case diagram (3.2) redrawn as an image with UML stick-figure actors, replacing the Mermaid version. Administrator linked to UC-03 and UC-16; «include» Send Notification added for UC-02, UC-07 and Reset Password; Reset Password added as an «extend» of UC-01. Actor table (2.2) updated to match. Source in `docs/diagrams/`. |
 | 0.16 | 22/12/2026 | Adam | System architecture diagram (Section 5) redrawn as an image, replacing the Mermaid version. Same tiers, modules and connections as before. Source in `docs/diagrams/`. |
+| 0.17 | 22/12/2026 | Adam | Draft AI tracker entries for Weeks 4 and 7 added to Section 9. Parts marked [ADAM: ...] still to be completed. |
 
 ---
 
@@ -1049,6 +1050,39 @@ Tick all that apply and add comments below.
 **Comments:**
 > The AI gave options, but the final choice depended on what my teammates could build and defend, which only the group could decide.
 
+### AI Thought Partner Tracker — Week 4 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 02/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Review the backend code for bugs and security problems, then fix the serious ones. [ADAM: why you used AI for this]
+
+**2. What prompt(s) did you use?**
+> [ADAM: copy these from your Claude Code history around 2 Dec]
+
+**3. What did the AI tool say?**
+> The review found seven high-severity problems. The login token had a default secret, roles were not rechecked on each request, and task and report actions were missing ownership and status checks. The build also crashed because `schema.sql` was not copied.
+
+**4. What did you think of the output?**
+> [ADAM: which finding surprised you? Was anything hard to follow?]
+
+**5. What did you do with the output?**
+> I put the fixes in PR #3 and merged it on 16/12/2026. One fix broke `npm run dev` on Windows, and Hafiy corrected it on 19/12/2026.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> [ADAM: tick the boxes above and write one line here]
+
 ### AI Thought Partner Tracker — Week 6 (Adam)
 
 | Tutorial & Group Name | Date |
@@ -1082,6 +1116,41 @@ Tick all that apply and add comments below.
 
 **Comments:**
 > A full check of a long report took minutes, but I still had to decide which gaps cost the most marks and who should fix them.
+
+### AI Thought Partner Tracker — Week 7 (Adam)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 22/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Check what was left in Part I five days before the deadline, and prepare the architecture diagram for the PDF. [ADAM: why you used AI]
+
+**2. What prompt(s) did you use?**
+> "check what havent done"<br>
+> "just breakdown for part 1 only"<br>
+> "isnt it already got"
+
+**3. What did the AI tool say?**
+> It listed the remaining work for each member: diagrams still in Mermaid, missing tracker entries, and an old version number on the cover. It redrew the architecture diagram as an image.
+
+**4. What did you think of the output?**
+> It listed the architecture diagram as work to do, but the report already had one. When I questioned it, it explained that only the format needed changing, because Mermaid may not show in a PDF. [ADAM: was the list useful?]
+
+**5. What did you do with the output?**
+> The new diagram is in PR #8. [ADAM: what you did next]
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [ ] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> [ADAM: tick the boxes above and write one line here]
 
 ### AI Thought Partner Tracker — Week 3 (Hafiy)
 
