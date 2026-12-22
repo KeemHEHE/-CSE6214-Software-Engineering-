@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.18 (draft) / 22/12/2026
+- **Version:** 0.19 (draft) / 22/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -61,6 +61,7 @@
 | 0.16 | 22/12/2026 | Adam | System architecture diagram (Section 5) redrawn as an image, replacing the Mermaid version. Same tiers, modules and connections as before. Source in `docs/diagrams/`. |
 | 0.17 | 22/12/2026 | Adam | Adam's AI tracker entries for Weeks 4 and 7 added to Section 9, and the Week 6 reflection completed. Cover page version updated. |
 | 0.18 | 22/12/2026 | Adam | ERD (4.1) redrawn as an image in crow's-foot notation, replacing the Mermaid version. Same 11 entities, columns and 20 relationships; nullable and unique columns marked, and enum values moved to a table under the diagram. Source in `docs/diagrams/`. |
+| 0.19 | 22/12/2026 | Adam | References checked: Mermaid now cited in Section 1.6, and the old draw.io note removed from Section 8. |
 
 ---
 
@@ -152,6 +153,8 @@ Reasons for this choice:
 | MS7 | Individual oral defence | 01–05/02/2027 (Wk 13) |
 
 **Gantt chart**
+
+The Gantt chart and the navigation flow in Section 6 are drawn with Mermaid (Mermaid, n.d.).
 
 ```mermaid
 gantt
@@ -855,8 +858,6 @@ Pressman, R.S. and Maxim, B.R. (2020) *Software Engineering: A Practitioner's Ap
 Sommerville, I. (2016) *Software Engineering*. 10th edn. Harlow: Pearson.
 
 uml-diagrams.org (n.d.) *UML Use Case Diagrams*. Available at: https://www.uml-diagrams.org/use-case-diagrams.html (Accessed: 18 November 2026).
-
-> Add a draw.io reference once the use case diagram and ERD are redrawn as images.
 
 ---
 
