@@ -77,6 +77,33 @@ schedulingRouter.post('/tasks/generate', requireAuth, requireRole('OFFICER', 'AD
   res.json({ generated: created.length, date });
 });
 
+// UC-13: officer creates a collection task directly from a report.
+schedulingRouter.post('/tasks/from-report', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
+  const { report_id } = req.body as { report_id: number };
+  const report = db
+    .prepare(
+      `SELECT r.point_id, r.priority, r.status, b.waste_type
+       FROM WASTE_REPORT r LEFT JOIN BIN b ON b.bin_id = r.bin_id
+       WHERE r.report_id = ?`
+    )
+    .get(report_id) as { point_id: number; priority: string; status: string; waste_type: string | null } | undefined;
+  if (!report) return res.status(404).json({ error: 'Report not found' });
+  if (['RESOLVED', 'REJECTED', 'DUPLICATE'].includes(report.status)) {
+    return res.status(409).json({ error: `Cannot create a task for a ${report.status.toLowerCase()} report` });
+  }
+  if (db.prepare('SELECT task_id FROM COLLECTION_TASK WHERE report_id = ?').get(report_id)) {
+    return res.status(409).json({ error: 'A task already exists for this report' });
+  }
+
+  const date = new Date().toISOString().slice(0, 10);
+  const result = db
+    .prepare(
+      'INSERT INTO COLLECTION_TASK (point_id, report_id, waste_type, scheduled_date, priority) VALUES (?, ?, ?, ?, ?)'
+    )
+    .run(report.point_id, report_id, report.waste_type, date, report.priority);
+  res.status(201).json({ taskId: Number(result.lastInsertRowid) });
+});
+
 // FR-21: officer assigns unassigned tasks (including report-triggered ones) to a worker.
 schedulingRouter.patch('/tasks/:id/assign', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
   const { worker_id } = req.body as { worker_id: number };

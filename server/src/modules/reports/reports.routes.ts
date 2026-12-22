@@ -72,7 +72,13 @@ reportsRouter.get('/', requireAuth, (req, res) => {
 
 reportsRouter.get('/:id/history', requireAuth, (req, res) => {
   const history = db
-    .prepare('SELECT * FROM STATUS_LOG WHERE report_id = ? ORDER BY changed_at')
+    .prepare(
+      `SELECT l.*, u.name AS changed_by_name
+       FROM STATUS_LOG l
+       LEFT JOIN USER u ON u.user_id = l.changed_by
+       WHERE l.report_id = ?
+       ORDER BY l.changed_at, l.log_id`
+    )
     .all(req.params.id);
   res.json(history);
 });
@@ -80,10 +86,19 @@ reportsRouter.get('/:id/history', requireAuth, (req, res) => {
 // FR-16: officer reviews and resolves/rejects/marks duplicate/sets priority.
 reportsRouter.patch('/:id/priority', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
   const { priority } = req.body as { priority: 'LOW' | 'MEDIUM' | 'HIGH' };
-  db.prepare("UPDATE WASTE_REPORT SET priority = ?, status = 'UNDER_REVIEW' WHERE report_id = ?").run(
+  const report = db.prepare('SELECT status FROM WASTE_REPORT WHERE report_id = ?').get(req.params.id) as
+    | { status: string }
+    | undefined;
+  if (!report) return res.status(404).json({ error: 'Report not found' });
+
+  // Only a newly submitted report moves to UNDER_REVIEW; later statuses are left alone.
+  const newStatus = report.status === 'SUBMITTED' ? 'UNDER_REVIEW' : report.status;
+  db.prepare('UPDATE WASTE_REPORT SET priority = ?, status = ? WHERE report_id = ?').run(
     priority,
+    newStatus,
     req.params.id
   );
+  if (newStatus !== report.status) logStatusChange(Number(req.params.id), report.status, newStatus, req.user!.id);
   res.json({ updated: true });
 });
 
@@ -157,4 +172,21 @@ reportsRouter.get('/leaderboard', requireAuth, (_req, res) => {
     )
     .all();
   res.json(leaderboard);
+});
+
+// UC-13: report detail for review, with reporter, point and bin names.
+// Declared after /leaderboard so '/:id' does not shadow it.
+reportsRouter.get('/:id', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
+  const report = db
+    .prepare(
+      `SELECT r.*, u.name AS reporter_name, p.name AS point_name, b.waste_type AS bin_waste_type
+       FROM WASTE_REPORT r
+       JOIN USER u ON u.user_id = r.reporter_id
+       JOIN RECYCLING_POINT p ON p.point_id = r.point_id
+       LEFT JOIN BIN b ON b.bin_id = r.bin_id
+       WHERE r.report_id = ?`
+    )
+    .get(req.params.id);
+  if (!report) return res.status(404).json({ error: 'Report not found' });
+  res.json(report);
 });

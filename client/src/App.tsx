@@ -10,6 +10,7 @@ import { WorkerDashboard } from './pages/WorkerDashboard';
 import { OfficerDashboard } from './pages/OfficerDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { SchedulesPage } from './pages/SchedulesPage';
+import { ReportsQueuePage } from './pages/ReportsQueuePage';
 import './App.css';
 
 function NavBar() {
@@ -21,6 +22,7 @@ function NavBar() {
         <>
           {user.role === 'OFFICER' && <Link to="/officer">Dashboard</Link>}
           {user.role === 'ADMIN' && <Link to="/admin">Users</Link>}
+          <Link to="/reports">Reports</Link>
           <Link to="/schedules">Schedules</Link>
         </>
       )}
@@ -66,6 +68,22 @@ export default function App() {
               element={
                 <ProtectedRoute roles={['OFFICER']}>
                   <OfficerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reports"
+              element={
+                <ProtectedRoute roles={['OFFICER', 'ADMIN']}>
+                  <ReportsQueuePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/reports/:id"
+              element={
+                <ProtectedRoute roles={['OFFICER', 'ADMIN']}>
+                  <ReportsQueuePage />
                 </ProtectedRoute>
               }
             />

@@ -72,6 +72,22 @@ export const api = {
   setReportPriority: (id: number, priority: 'LOW' | 'MEDIUM' | 'HIGH') =>
     request<{ updated: boolean }>(`/reports/${id}/priority`, { method: 'PATCH', body: JSON.stringify({ priority }) }),
 
+  getReport: (id: number) => request<ReportDetail>(`/reports/${id}`),
+
+  getReportHistory: (id: number) => request<StatusLogEntry[]>(`/reports/${id}/history`),
+
+  markDuplicate: (id: number, duplicateOfId: number) =>
+    request<{ markedDuplicate: boolean }>(`/reports/${id}/mark-duplicate`, {
+      method: 'PATCH',
+      body: JSON.stringify({ duplicateOfId }),
+    }),
+
+  createTaskFromReport: (reportId: number) =>
+    request<{ taskId: number }>('/scheduling/tasks/from-report', {
+      method: 'POST',
+      body: JSON.stringify({ report_id: reportId }),
+    }),
+
   getLeaderboard: () => request<LeaderboardEntry[]>('/reports/leaderboard'),
 
   // M4
@@ -187,6 +203,22 @@ export interface Schedule {
   waste_type: string | null;
   time_slot: string;
   days: string | null; // comma-separated day codes, e.g. "MON,WED"
+}
+
+export interface ReportDetail extends WasteReport {
+  reporter_name: string;
+  point_name: string;
+  bin_waste_type: string | null;
+  photo_path: string | null;
+  duplicate_of_id: number | null;
+}
+
+export interface StatusLogEntry {
+  log_id: number;
+  old_status: string | null;
+  new_status: string;
+  changed_by_name: string | null;
+  changed_at: string;
 }
 
 export interface CollectionTask {
