@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.8 (draft) / 16/12/2026
+- **Version:** 0.17 (draft) / 22/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -59,7 +59,7 @@
 | 0.14 | 21/12/2026 | Adam | Traceability table (Section 7) completed with rows for NFR-05, NFR-06, NFR-07, NFR-08 and NFR-11, so every NFR is traced. NFR-05 added to UC-07, because NFR-05 names the report form. |
 | 0.15 | 21/12/2026 | Adam | Use case diagram (3.2) redrawn as an image with UML stick-figure actors, replacing the Mermaid version. Administrator linked to UC-03 and UC-16; «include» Send Notification added for UC-02, UC-07 and Reset Password; Reset Password added as an «extend» of UC-01. Actor table (2.2) updated to match. Source in `docs/diagrams/`. |
 | 0.16 | 22/12/2026 | Adam | System architecture diagram (Section 5) redrawn as an image, replacing the Mermaid version. Same tiers, modules and connections as before. Source in `docs/diagrams/`. |
-| 0.17 | 22/12/2026 | Adam | Draft AI tracker entries for Weeks 4 and 7 added to Section 9. Parts marked [ADAM: ...] still to be completed. |
+| 0.17 | 22/12/2026 | Adam | Adam's AI tracker entries for Weeks 4 and 7 added to Section 9, and the Week 6 reflection completed. Cover page version updated. |
 
 ---
 
@@ -1060,7 +1060,7 @@ Tick all that apply and add comments below.
 > Review the backend code for bugs and security problems, then fix the serious ones. I used AI because I was not confident in the security side.
 
 **2. What prompt(s) did you use?**
-> [ADAM: copy these from your Claude Code history around 2 Dec]
+> The exact prompt was not saved. I asked Claude Code to review the backend code and fix the serious problems it found.
 
 **3. What did the AI tool say?**
 > The review found seven high-severity problems. The login token had a default secret, roles were not rechecked on each request, and task and report actions were missing ownership and status checks. The build also crashed because `schema.sql` was not copied.
@@ -1074,14 +1074,14 @@ Tick all that apply and add comments below.
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
 
-- [ ] I feel like I learned more deeply by using AI
+- [x] I feel like I learned more deeply by using AI
 - [ ] I want to get better at prompting
 - [ ] I had to do a lot of my own thinking
 - [ ] I'm not sure how to tell when the AI tool is wrong
 - [ ] I relied too much on the AI
 
 **Comments:**
-> [ADAM: tick the boxes above and write one line here]
+> I need to learn more about security.
 
 ### AI Thought Partner Tracker — Week 6 (Adam)
 
@@ -1110,7 +1110,7 @@ Tick all that apply and add comments below.
 
 - [ ] I feel like I learned more deeply by using AI
 - [ ] I want to get better at prompting
-- [ ] I had to do a lot of my own thinking
+- [x] I had to do a lot of my own thinking
 - [ ] I'm not sure how to tell when the AI tool is wrong
 - [ ] I relied too much on the AI
 
@@ -1143,14 +1143,14 @@ Tick all that apply and add comments below.
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
 
-- [ ] I feel like I learned more deeply by using AI
+- [x] I feel like I learned more deeply by using AI
 - [ ] I want to get better at prompting
 - [ ] I had to do a lot of my own thinking
 - [ ] I'm not sure how to tell when the AI tool is wrong
 - [ ] I relied too much on the AI
 
 **Comments:**
-> [ADAM: tick the boxes above and write one line here]
+> Next time I will check our progress earlier.
 
 ### AI Thought Partner Tracker — Week 3 (Hafiy)
 
