@@ -58,6 +58,7 @@
 | 0.13 | 21/12/2026 | Adam | Student survey dropped because the project brief does not require it: removed from the Gantt chart, WBS task 1.3 marked as dropped, risk R7 closed, survey note removed from Section 8 and from Aidan's responsibilities on the cover page. Remaining use case descriptions marked done on the Gantt chart and the progress note updated to Week 7. |
 | 0.14 | 21/12/2026 | Adam | Traceability table (Section 7) completed with rows for NFR-05, NFR-06, NFR-07, NFR-08 and NFR-11, so every NFR is traced. NFR-05 added to UC-07, because NFR-05 names the report form. |
 | 0.15 | 21/12/2026 | Adam | Use case diagram (3.2) redrawn as an image with UML stick-figure actors, replacing the Mermaid version. Administrator linked to UC-03 and UC-16; «include» Send Notification added for UC-02, UC-07 and Reset Password; Reset Password added as an «extend» of UC-01. Actor table (2.2) updated to match. Source in `docs/diagrams/`. |
+| 0.16 | 22/12/2026 | Adam | System architecture diagram (Section 5) redrawn as an image, replacing the Mermaid version. Same tiers, modules and connections as before. Source in `docs/diagrams/`. |
 
 ---
 
@@ -693,50 +694,7 @@ erDiagram
 
 EcoBin MMU uses a three-tier architecture, a form of the layered architectural style (Pressman and Maxim, 2020): a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a SQLite database.
 
-```mermaid
-flowchart TB
-    subgraph P["Presentation tier (browser)"]
-        direction LR
-        UI1["Student/Staff pages<br/>Report form, My Reports, Points list, Campus Map, Leaderboard"]
-        UI2["Worker pages<br/>Today's Tasks with suggested order, Task detail"]
-        UI3["Officer/Admin pages<br/>Dashboard with trends, Reports queue, Bins, Schedules, Users, Campus Map"]
-    end
-
-    subgraph A["Application tier (Node.js + Express REST API)"]
-        direction TB
-        MW["Middleware: auth token check, role guard, input validation, error handler"]
-        subgraph MOD[" "]
-            direction LR
-            M1["M1 User Mgmt<br/>/api/auth, /api/users"]
-            M2["M2 Points and Bins<br/>/api/points, /api/bins"]
-            M3["M3 Waste Reports<br/>/api/reports"]
-            M4["M4 Scheduling and Tasks<br/>/api/schedules, /api/tasks"]
-            M5["M5 Reporting and Notifications<br/>/api/dashboard, /api/notifications"]
-        end
-        JOB["Scheduler job (node-cron)<br/>06:00 daily task generation, 4-hour escalation check"]
-        DAL["Data access layer (parameterised SQL)"]
-    end
-
-    subgraph D["Data tier"]
-        direction LR
-        DB[("SQLite database")]
-        FS[("Photo storage<br/>server file system")]
-    end
-
-    EXT[["SMTP email service"]]
-
-    P -- "HTTPS, JSON" --> MW
-    MW --> M1 & M2 & M3 & M4 & M5
-    M3 -- "create task from report" --> M4
-    M4 -- "resolve linked report" --> M3
-    M3 & M4 -- "raise event" --> M5
-    JOB --> M4 & M5
-    M1 & M2 & M3 & M4 & M5 --> DAL
-    DAL --> DB
-    M3 --> FS
-    M5 -- "send email" --> EXT
-    M1 -- "verification / reset email" --> EXT
-```
+![System architecture diagram for EcoBin MMU](diagrams/architecture-diagram.png)
 
 **Subsystem ownership and interaction**
 

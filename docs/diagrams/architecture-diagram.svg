@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2070" height="1370" viewBox="0 0 2070 1370" font-family="Inter, Roboto, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="arr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#6f6f6f"/></marker></defs>
+<rect x="40" y="30" width="1600" height="220" rx="14" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="70" y="72" font-size="27" fill="#1f1f1f"><tspan font-weight="700">Presentation tier</tspan><tspan fill="#6f6f6f" font-size="22" dx="12">React single-page application in the browser</tspan></text>
+<rect x="95" y="95" width="464" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="327.0" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Student/Staff pages</text>
+<text x="327.0" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Report form, My Reports, Points list,</text>
+<text x="327.0" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Campus Map, Leaderboard</text>
+<rect x="608" y="95" width="464" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="840.0" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Collection Worker pages</text>
+<text x="840.0" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Today's Tasks with suggested order,</text>
+<text x="840.0" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Task Detail</text>
+<rect x="1121" y="95" width="464" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1353.0" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Officer/Admin pages</text>
+<text x="1353.0" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Dashboard with trends, Reports Queue,</text>
+<text x="1353.0" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Bins, Schedules, Users, Campus Map</text>
+<rect x="40" y="330" width="1600" height="710" rx="14" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="70" y="372" font-size="27" fill="#1f1f1f"><tspan font-weight="700">Application tier</tspan><tspan fill="#6f6f6f" font-size="22" dx="12">Node.js + Express REST API</tspan></text>
+<rect x="95" y="400" width="1490" height="80" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="840.0" y="434.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Middleware</text>
+<text x="840.0" y="464.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Auth token check, role guard, input validation, error handler</text>
+<path d="M840,480 V518" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="70" y="520" width="1540" height="330" rx="12" fill="#fafaf8" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="95" y="556" text-anchor="start" font-size="22" font-weight="700" fill="#1f1f1f">One module per subsystem</text>
+<rect x="95" y="675" width="232" height="150" rx="10" fill="#e8eef9" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="211.0" y="716.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">M1 User</text>
+<text x="211.0" y="746.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Management</text>
+<text x="211.0" y="776.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/auth</text>
+<text x="211.0" y="803.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/users</text>
+<rect x="351" y="675" width="232" height="150" rx="10" fill="#e8eef9" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="467.0" y="716.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">M2 Points</text>
+<text x="467.0" y="746.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">and Bins</text>
+<text x="467.0" y="776.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/points</text>
+<text x="467.0" y="803.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/bins</text>
+<rect x="607" y="675" width="232" height="150" rx="10" fill="#e8eef9" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="723.0" y="729.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">M3 Waste</text>
+<text x="723.0" y="759.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Reporting</text>
+<text x="723.0" y="789.5" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/reports</text>
+<rect x="989" y="675" width="232" height="150" rx="10" fill="#e8eef9" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="1105.0" y="716.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">M4 Scheduling</text>
+<text x="1105.0" y="746.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">and Tasks</text>
+<text x="1105.0" y="776.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/schedules</text>
+<text x="1105.0" y="803.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/tasks</text>
+<rect x="1353" y="675" width="232" height="150" rx="10" fill="#e8eef9" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="1469.0" y="716.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">M5 Reporting and</text>
+<text x="1469.0" y="746.0" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Notifications</text>
+<text x="1469.0" y="776.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/dashboard</text>
+<text x="1469.0" y="803.0" text-anchor="middle" font-size="21" fill="#6f6f6f">/api/notifications</text>
+<path d="M840,250 V398" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="858" y="297" text-anchor="start" font-size="21" fill="#6f6f6f">HTTPS, JSON</text>
+<path d="M839,725 H987" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="913" y="714" text-anchor="middle" font-size="20" fill="#6f6f6f">create task</text>
+<path d="M989,775 H841" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="913" y="802" text-anchor="middle" font-size="20" fill="#6f6f6f">resolve report</text>
+<path d="M1221,750 H1351" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1286" y="739" text-anchor="middle" font-size="20" fill="#6f6f6f">raise event</text>
+<path d="M723.0,675 V638 H1469.0 V673" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="628" text-anchor="middle" font-size="20" fill="#6f6f6f">raise event</text>
+<path d="M211.0,675 V590 H1778" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="580" text-anchor="middle" font-size="20" fill="#6f6f6f">verification and reset emails</text>
+<path d="M1585,750 H1778" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1711" y="739" text-anchor="middle" font-size="20" fill="#6f6f6f">send email</text>
+<rect x="95" y="920" width="488" height="90" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="339.0" y="959.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Data access layer</text>
+<text x="339.0" y="989.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Parameterised SQL, transactions</text>
+<path d="M339,850 V918" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="357" y="892" text-anchor="start" font-size="20" fill="#6f6f6f">all modules</text>
+<rect x="989" y="920" width="596" height="90" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1287.0" y="959.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Scheduler job (node-cron)</text>
+<text x="1287.0" y="989.5" text-anchor="middle" font-size="21" fill="#6f6f6f">06:00 task generation, 4-hour escalation check</text>
+<path d="M1105.0,920 V827" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M1469.0,920 V827" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="40" y="1110" width="1600" height="230" rx="14" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="70" y="1152" font-size="27" fill="#1f1f1f"><tspan font-weight="700">Data tier</tspan><tspan fill="#6f6f6f" font-size="22" dx="12"></tspan></text>
+<path d="M182,1188 v108 a156.5,16 0 0 0 313,0 v-108" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<ellipse cx="338.5" cy="1188" rx="156.5" ry="16" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="338.5" y="1244" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">SQLite database</text>
+<text x="338.5" y="1273" text-anchor="middle" font-size="21" fill="#6f6f6f">all entities in Section 4</text>
+<path d="M566,1188 v108 a156.5,16 0 0 0 313,0 v-108" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<ellipse cx="722.5" cy="1188" rx="156.5" ry="16" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="722.5" y="1244" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Photo storage</text>
+<text x="722.5" y="1273" text-anchor="middle" font-size="21" fill="#6f6f6f">server file system</text>
+<path d="M339,1010 V1170" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="357" y="1082" text-anchor="start" font-size="20" fill="#6f6f6f">SQL</text>
+<path d="M723.0,825 V1170" fill="none" stroke="#6f6f6f" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="741.0" y="1082" text-anchor="start" font-size="20" fill="#6f6f6f">report photos</text>
+<rect x="1780" y="540" width="250" height="260" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1905" y="640" text-anchor="middle" font-size="20" fill="#6f6f6f">«system»</text>
+<text x="1905" y="674" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Email Service</text>
+<text x="1905" y="704" text-anchor="middle" font-size="21" fill="#6f6f6f">SMTP, external</text>
+</svg>
