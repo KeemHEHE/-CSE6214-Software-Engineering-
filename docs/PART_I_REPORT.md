@@ -1057,7 +1057,7 @@ Tick all that apply and add comments below.
 | TT6L / G03 | 02/12/2026 |
 
 **1. What was the task, and why did you decide to use AI to help?**
-> Review the backend code for bugs and security problems, then fix the serious ones. [ADAM: why you used AI for this]
+> Review the backend code for bugs and security problems, then fix the serious ones. I used AI because I was not confident in the security side.
 
 **2. What prompt(s) did you use?**
 > [ADAM: copy these from your Claude Code history around 2 Dec]
@@ -1066,7 +1066,7 @@ Tick all that apply and add comments below.
 > The review found seven high-severity problems. The login token had a default secret, roles were not rechecked on each request, and task and report actions were missing ownership and status checks. The build also crashed because `schema.sql` was not copied.
 
 **4. What did you think of the output?**
-> [ADAM: which finding surprised you? Was anything hard to follow?]
+> It found problems I had missed.
 
 **5. What did you do with the output?**
 > I put the fixes in PR #3 and merged it on 16/12/2026. One fix broke `npm run dev` on Windows, and Hafiy corrected it on 19/12/2026.
@@ -1124,7 +1124,7 @@ Tick all that apply and add comments below.
 | TT6L / G03 | 22/12/2026 |
 
 **1. What was the task, and why did you decide to use AI to help?**
-> Check what was left in Part I five days before the deadline, and prepare the architecture diagram for the PDF. [ADAM: why you used AI]
+> Check what was left in Part I five days before the deadline, and prepare the architecture diagram for the PDF. I used AI because I was worried I had missed something.
 
 **2. What prompt(s) did you use?**
 > "check what havent done"<br>
@@ -1135,10 +1135,10 @@ Tick all that apply and add comments below.
 > It listed the remaining work for each member: diagrams still in Mermaid, missing tracker entries, and an old version number on the cover. It redrew the architecture diagram as an image.
 
 **4. What did you think of the output?**
-> It listed the architecture diagram as work to do, but the report already had one. When I questioned it, it explained that only the format needed changing, because Mermaid may not show in a PDF. [ADAM: was the list useful?]
+> It listed the architecture diagram as work to do, but the report already had one. When I questioned it, it explained that only the format needed changing, because Mermaid may not show in a PDF. The first list also mixed in Part II and my teammates' tasks, so I had to ask again to narrow it down to Part I and then to my own part.
 
 **5. What did you do with the output?**
-> The new diagram is in PR #8. [ADAM: what you did next]
+> I had the new diagram put into `main`, so my teammates can pull it and continue their work. I then asked for a list of only my own unfinished tasks.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
