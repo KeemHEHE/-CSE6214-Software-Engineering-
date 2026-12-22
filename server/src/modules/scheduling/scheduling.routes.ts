@@ -129,13 +129,16 @@ schedulingRouter.patch('/tasks/:id/assign', requireAuth, requireRole('OFFICER', 
 // FR-22: worker views assigned tasks, soonest and highest priority first.
 schedulingRouter.get('/tasks', requireAuth, (req, res) => {
   const { role, id } = req.user!;
-  const priorityOrder = "CASE priority WHEN 'HIGH' THEN 0 WHEN 'MEDIUM' THEN 1 ELSE 2 END";
+  const priorityOrder = "CASE t.priority WHEN 'HIGH' THEN 0 WHEN 'MEDIUM' THEN 1 ELSE 2 END";
+  const base = `SELECT t.*, p.name AS point_name, s.time_slot
+       FROM COLLECTION_TASK t
+       JOIN RECYCLING_POINT p ON p.point_id = t.point_id
+       LEFT JOIN COLLECTION_SCHEDULE s ON s.schedule_id = t.schedule_id`;
+  const order = `ORDER BY t.scheduled_date, ${priorityOrder}, s.time_slot`;
   const tasks =
     role === 'WORKER'
-      ? db
-          .prepare(`SELECT * FROM COLLECTION_TASK WHERE worker_id = ? ORDER BY scheduled_date, ${priorityOrder}`)
-          .all(id)
-      : db.prepare(`SELECT * FROM COLLECTION_TASK ORDER BY scheduled_date, ${priorityOrder}`).all();
+      ? db.prepare(`${base} WHERE t.worker_id = ? ${order}`).all(id)
+      : db.prepare(`${base} ${order}`).all();
   res.json(tasks);
 });
 
@@ -148,8 +151,18 @@ schedulingRouter.patch('/tasks/:id/start', requireAuth, requireRole('WORKER'), (
 
 schedulingRouter.patch('/tasks/:id/miss', requireAuth, requireRole('WORKER'), (req, res) => {
   const { remarks } = req.body as { remarks: string };
+  if (!remarks || !remarks.trim()) return res.status(400).json({ error: 'Remarks are required to mark a task missed' });
+
+  const task = db.prepare('SELECT worker_id, status FROM COLLECTION_TASK WHERE task_id = ?').get(req.params.id) as
+    | { worker_id: number | null; status: string }
+    | undefined;
+  if (!task || task.worker_id !== req.user!.id) return res.status(404).json({ error: 'Task not found' });
+  if (task.status !== 'ASSIGNED' && task.status !== 'IN_PROGRESS') {
+    return res.status(409).json({ error: `Cannot mark a ${task.status.toLowerCase()} task as missed` });
+  }
+
   db.prepare("UPDATE COLLECTION_TASK SET status = 'MISSED', remarks = ? WHERE task_id = ?").run(
-    remarks,
+    remarks.trim(),
     req.params.id
   );
   res.json({ missed: true });
@@ -158,7 +171,10 @@ schedulingRouter.patch('/tasks/:id/miss', requireAuth, requireRole('WORKER'), (r
 // FR-23, FR-24, FR-25: complete a task, recording weight per bin and updating
 // fill status in a single transaction; auto-resolves a linked report.
 schedulingRouter.post('/tasks/:id/complete', requireAuth, requireRole('WORKER'), (req, res) => {
-  const { records } = req.body as { records: { bin_id: number; weight_kg: number; fill_status_after: string }[] };
+  const { records, remarks } = req.body as {
+    records: { bin_id: number; weight_kg: number; fill_status_after: string }[];
+    remarks?: string;
+  };
   const taskId = Number(req.params.id);
 
   const task = db.prepare('SELECT report_id FROM COLLECTION_TASK WHERE task_id = ?').get(taskId) as
@@ -177,9 +193,9 @@ schedulingRouter.post('/tasks/:id/complete', requireAuth, requireRole('WORKER'),
       updateBin.run(r.fill_status_after, r.bin_id);
     }
 
-    db.prepare("UPDATE COLLECTION_TASK SET status = 'COMPLETED', completed_at = datetime('now') WHERE task_id = ?").run(
-      taskId
-    );
+    db.prepare(
+      "UPDATE COLLECTION_TASK SET status = 'COMPLETED', completed_at = datetime('now'), remarks = ? WHERE task_id = ?"
+    ).run(remarks?.trim() || null, taskId);
 
     if (task.report_id) {
       db.prepare(

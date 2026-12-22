@@ -109,11 +109,18 @@ export const api = {
 
   startTask: (id: number) => request<{ started: boolean }>(`/scheduling/tasks/${id}/start`, { method: 'PATCH' }),
 
-  completeTask: (id: number, records: { bin_id: number; weight_kg: number; fill_status_after: string }[]) =>
+  completeTask: (
+    id: number,
+    records: { bin_id: number; weight_kg: number; fill_status_after: string }[],
+    remarks?: string
+  ) =>
     request<{ completed: boolean }>(`/scheduling/tasks/${id}/complete`, {
       method: 'POST',
-      body: JSON.stringify({ records }),
+      body: JSON.stringify({ records, remarks }),
     }),
+
+  missTask: (id: number, remarks: string) =>
+    request<{ missed: boolean }>(`/scheduling/tasks/${id}/miss`, { method: 'PATCH', body: JSON.stringify({ remarks }) }),
 
   assignTask: (id: number, workerId: number) =>
     request<{ assigned: boolean }>(`/scheduling/tasks/${id}/assign`, {
@@ -225,7 +232,10 @@ export interface CollectionTask {
   task_id: number;
   point_id: number;
   worker_id: number | null;
+  report_id?: number | null;
   waste_type: string | null;
+  time_slot?: string | null;
+  remarks?: string | null;
   scheduled_date: string;
   priority: string;
   status: string;
