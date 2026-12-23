@@ -14,22 +14,68 @@ usersRouter.get('/me', requireAuth, (req, res) => {
   res.json(user);
 });
 
+const MIN_PASSWORD_LENGTH = 8;
+const PHONE_RE = /^\+?[0-9][0-9 -]{6,14}$/;
+
+// UC-03 / FR-06: edit own name, phone and notification preference, or change password.
+// Everything is validated first so a bad field never leaves the profile half-updated.
 usersRouter.patch('/me', requireAuth, async (req, res) => {
-  const { name, phone, password, email_notify } = req.body as {
-    name?: string;
-    phone?: string;
-    password?: string;
-    email_notify?: boolean;
+  const { name, phone, password, current_password, email_notify } = (req.body ?? {}) as {
+    name?: unknown;
+    phone?: unknown;
+    password?: unknown;
+    current_password?: unknown;
+    email_notify?: unknown;
   };
 
-  if (name !== undefined) db.prepare('UPDATE USER SET name = ? WHERE user_id = ?').run(name, req.user!.id);
-  if (phone !== undefined) db.prepare('UPDATE USER SET phone = ? WHERE user_id = ?').run(phone, req.user!.id);
-  if (email_notify !== undefined)
-    db.prepare('UPDATE USER SET email_notify = ? WHERE user_id = ?').run(email_notify ? 1 : 0, req.user!.id);
-  if (password) {
-    const passwordHash = await bcrypt.hash(password, 10);
-    db.prepare('UPDATE USER SET password_hash = ? WHERE user_id = ?').run(passwordHash, req.user!.id);
+  let cleanName: string | undefined;
+  if (name !== undefined) {
+    if (typeof name !== 'string' || name.trim() === '' || name.trim().length > 100) {
+      return res.status(400).json({ error: 'Name is required (1-100 characters)' });
+    }
+    cleanName = name.trim();
   }
+
+  let cleanPhone: string | null | undefined;
+  if (phone !== undefined) {
+    if (phone === null || phone === '') {
+      cleanPhone = null;
+    } else if (typeof phone !== 'string' || !PHONE_RE.test(phone.trim())) {
+      return res.status(400).json({ error: 'Phone number format is invalid' });
+    } else {
+      cleanPhone = phone.trim();
+    }
+  }
+
+  if (email_notify !== undefined && typeof email_notify !== 'boolean') {
+    return res.status(400).json({ error: 'email_notify must be true or false' });
+  }
+
+  let newHash: string | undefined;
+  if (password !== undefined && password !== '') {
+    if (typeof password !== 'string' || password.length < MIN_PASSWORD_LENGTH) {
+      return res.status(400).json({ error: `New password must be at least ${MIN_PASSWORD_LENGTH} characters` });
+    }
+    if (typeof current_password !== 'string' || current_password === '') {
+      return res.status(400).json({ error: 'Current password is required to set a new password' });
+    }
+    const row = db.prepare('SELECT password_hash FROM USER WHERE user_id = ?').get(req.user!.id) as
+      | { password_hash: string }
+      | undefined;
+    if (!row || !(await bcrypt.compare(current_password, row.password_hash))) {
+      return res.status(400).json({ error: 'Current password is incorrect' });
+    }
+    newHash = await bcrypt.hash(password, 10);
+  }
+
+  db.transaction(() => {
+    const id = req.user!.id;
+    if (cleanName !== undefined) db.prepare('UPDATE USER SET name = ? WHERE user_id = ?').run(cleanName, id);
+    if (cleanPhone !== undefined) db.prepare('UPDATE USER SET phone = ? WHERE user_id = ?').run(cleanPhone, id);
+    if (email_notify !== undefined)
+      db.prepare('UPDATE USER SET email_notify = ? WHERE user_id = ?').run(email_notify ? 1 : 0, id);
+    if (newHash) db.prepare('UPDATE USER SET password_hash = ? WHERE user_id = ?').run(newHash, id);
+  })();
 
   res.json({ updated: true });
 });

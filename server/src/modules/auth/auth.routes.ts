@@ -114,7 +114,10 @@ authRouter.post('/login', async (req, res) => {
 
 // FR-05: request a password reset link (valid 30 minutes).
 authRouter.post('/request-reset', (req, res) => {
-  const { email } = req.body as { email: string };
+  const { email } = (req.body ?? {}) as { email?: unknown };
+  if (typeof email !== 'string' || email.trim() === '') {
+    return res.status(400).json({ error: 'email is required' });
+  }
   const user = db.prepare('SELECT user_id FROM USER WHERE email = ?').get(email) as
     | { user_id: number }
     | undefined;
@@ -135,7 +138,13 @@ authRouter.post('/request-reset', (req, res) => {
 });
 
 authRouter.post('/reset-password', async (req, res) => {
-  const { email, token, newPassword } = req.body as { email: string; token: string; newPassword: string };
+  const { email, token, newPassword } = (req.body ?? {}) as { email?: unknown; token?: unknown; newPassword?: unknown };
+  if (typeof email !== 'string' || typeof token !== 'string' || email === '' || token === '') {
+    return res.status(400).json({ error: 'email and token are required' });
+  }
+  if (typeof newPassword !== 'string' || newPassword.length < 8) {
+    return res.status(400).json({ error: 'New password must be at least 8 characters' });
+  }
   const hash = hashToken(token);
 
   const user = db

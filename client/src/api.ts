@@ -39,6 +39,22 @@ export const api = {
   verify: (data: { email: string; token: string }) =>
     request<{ verified: boolean }>('/auth/verify', { method: 'POST', body: JSON.stringify(data) }),
 
+  requestReset: (email: string) =>
+    request<{ message: string }>('/auth/request-reset', { method: 'POST', body: JSON.stringify({ email }) }),
+
+  resetPassword: (data: { email: string; token: string; newPassword: string }) =>
+    request<{ reset: boolean }>('/auth/reset-password', { method: 'POST', body: JSON.stringify(data) }),
+
+  getMe: () => request<Profile>('/users/me'),
+
+  updateMe: (data: {
+    name?: string;
+    phone?: string | null;
+    email_notify?: boolean;
+    current_password?: string;
+    password?: string;
+  }) => request<{ updated: boolean }>('/users/me', { method: 'PATCH', body: JSON.stringify(data) }),
+
   // M2
   getPoints: () => request<RecyclingPoint[]>('/points'),
 
@@ -183,6 +199,17 @@ export const api = {
   setUserStatus: (id: number, status: 'ACTIVE' | 'INACTIVE') =>
     request<{ updated: boolean }>(`/users/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
 };
+
+export interface Profile {
+  user_id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: Role;
+  status: string;
+  email_notify: number;
+  created_at: string;
+}
 
 export interface AppUser {
   user_id: number;

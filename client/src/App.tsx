@@ -13,6 +13,9 @@ import { SchedulesPage } from './pages/SchedulesPage';
 import { ReportsQueuePage } from './pages/ReportsQueuePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { NotificationsPage } from './pages/NotificationsPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { NotificationBell } from './components/NotificationBell';
 import './App.css';
 
@@ -31,6 +34,7 @@ function NavBar() {
         </>
       )}
       {user && <NotificationBell />}
+      {user && <Link to="/profile">Profile</Link>}
       {user && (
         <button type="button" onClick={logout}>
           Logout
@@ -52,6 +56,16 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/verify" element={<VerifyPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/reporter"
               element={
