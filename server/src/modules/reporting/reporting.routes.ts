@@ -48,22 +48,29 @@ reportingRouter.get('/dashboard', requireAuth, requireRole('OFFICER', 'ADMIN'), 
     )
     .all(from, to);
 
+  // WF4 note 1: the date range applies to every figure on the page (FR-26).
   const openReports = db
-    .prepare("SELECT COUNT(*) AS count FROM WASTE_REPORT WHERE status IN ('SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED')")
-    .get() as { count: number };
+    .prepare(
+      `SELECT COUNT(*) AS count FROM WASTE_REPORT
+       WHERE status IN ('SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED') AND date(created_at) BETWEEN ? AND ?`
+    )
+    .get(from, to) as { count: number };
 
+  // FR-27: overdue = not completed by the end of the scheduled day.
   const overdueTasks = db
     .prepare(
-      "SELECT COUNT(*) AS count FROM COLLECTION_TASK WHERE status NOT IN ('COMPLETED', 'MISSED') AND scheduled_date < date('now')"
+      `SELECT COUNT(*) AS count FROM COLLECTION_TASK
+       WHERE status NOT IN ('COMPLETED', 'MISSED') AND scheduled_date < date('now')
+         AND scheduled_date BETWEEN ? AND ?`
     )
-    .get() as { count: number };
+    .get(from, to) as { count: number };
 
   const avgResolutionHours = db
     .prepare(
       `SELECT AVG((julianday(resolved_at) - julianday(created_at)) * 24) AS avg_hours
-       FROM WASTE_REPORT WHERE resolved_at IS NOT NULL`
+       FROM WASTE_REPORT WHERE resolved_at IS NOT NULL AND date(resolved_at) BETWEEN ? AND ?`
     )
-    .get() as { avg_hours: number | null };
+    .get(from, to) as { avg_hours: number | null };
 
   const totalKg = (weightByType as { total_kg: number }[]).reduce((sum, w) => sum + w.total_kg, 0);
 
@@ -101,27 +108,60 @@ reportingRouter.get('/export.csv', requireAuth, requireRole('OFFICER', 'ADMIN'),
   res.send(csv);
 });
 
-// OPT-03: weekly waste trend, flagging weeks that rise >30% over the trailing 4-week average.
-reportingRouter.get('/trends', requireAuth, requireRole('OFFICER', 'ADMIN'), (_req, res) => {
-  const weekly = db
+// OPT-03: weekly weight trend for the date range, plus the points whose latest weekly weight is more
+// than 30% above their own average of the previous 4 weeks (WF4 note 4).
+reportingRouter.get('/trends', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
+  const from = (req.query.from as string) ?? '2000-01-01';
+  const to = (req.query.to as string) ?? '2100-01-01';
+  if (!DATE_RE.test(from) || !DATE_RE.test(to)) {
+    return res.status(400).json({ error: 'from and to must be dates in YYYY-MM-DD format' });
+  }
+  if (from > to) return res.status(400).json({ error: 'from must not be after to' });
+
+  // Per point and week, over all history so the 4-week baseline is not cut off by the range.
+  const rows = db
     .prepare(
-      `SELECT strftime('%Y-%W', cr.recorded_at) AS week, SUM(cr.weight_kg) AS total_kg
+      `SELECT p.name AS point_name, strftime('%Y-%W', cr.recorded_at) AS week,
+              MIN(date(cr.recorded_at)) AS first_day, SUM(cr.weight_kg) AS total_kg
        FROM COLLECTION_RECORD cr
-       GROUP BY week
+       JOIN BIN b ON b.bin_id = cr.bin_id
+       JOIN RECYCLING_POINT p ON p.point_id = b.point_id
+       GROUP BY p.point_id, week
        ORDER BY week`
     )
-    .all() as { week: string; total_kg: number }[];
+    .all() as { point_name: string; week: string; first_day: string; total_kg: number }[];
 
-  const withSpikes = weekly.map((entry, i) => {
-    const priorWeeks = weekly.slice(Math.max(0, i - 4), i);
-    const avg = priorWeeks.length
-      ? priorWeeks.reduce((sum, w) => sum + w.total_kg, 0) / priorWeeks.length
-      : null;
-    const spike = avg !== null && avg > 0 && entry.total_kg > avg * 1.3;
-    return { ...entry, trailingAverage: avg, spike };
-  });
+  const weekTotals = new Map<string, number>();
+  const byPoint = new Map<string, { week: string; first_day: string; total_kg: number }[]>();
+  for (const r of rows) {
+    if (r.first_day >= from && r.first_day <= to) weekTotals.set(r.week, (weekTotals.get(r.week) ?? 0) + r.total_kg);
+    byPoint.set(r.point_name, [...(byPoint.get(r.point_name) ?? []), r]);
+  }
+  const weeks = [...weekTotals.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([week, total_kg]) => ({ week, total_kg }));
 
-  res.json(withSpikes);
+  const latestWeek = weeks.length ? weeks[weeks.length - 1].week : null;
+  const flags: { point_name: string; week: string; total_kg: number; average_kg: number; percent: number }[] = [];
+  if (latestWeek) {
+    for (const [pointName, list] of byPoint) {
+      const idx = list.findIndex((w) => w.week === latestWeek);
+      if (idx <= 0) continue;
+      const prior = list.slice(Math.max(0, idx - 4), idx);
+      const average = prior.reduce((sum, w) => sum + w.total_kg, 0) / prior.length;
+      if (average > 0 && list[idx].total_kg > average * 1.3) {
+        flags.push({
+          point_name: pointName,
+          week: latestWeek,
+          total_kg: list[idx].total_kg,
+          average_kg: average,
+          percent: Math.round((list[idx].total_kg / average - 1) * 100),
+        });
+      }
+    }
+  }
+
+  res.json({ weeks, flags });
 });
 
 // FR-29, FR-30: notifications. Optional ?unread=1 returns only unread ones.

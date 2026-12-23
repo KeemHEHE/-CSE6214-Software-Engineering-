@@ -56,12 +56,22 @@ export const api = {
   }) => request<{ updated: boolean }>('/users/me', { method: 'PATCH', body: JSON.stringify(data) }),
 
   // M2
-  getPoints: () => request<RecyclingPoint[]>('/points'),
+  // Officers and admins can include inactive points (WF12); everyone else only gets active ones.
+  getPoints: (includeInactive = false) => request<RecyclingPoint[]>(`/points${includeInactive ? '?all=1' : ''}`),
 
   getBins: (pointId: number) => request<Bin[]>(`/points/${pointId}/bins`),
 
-  createPoint: (data: { name: string; building: string; area_description?: string; latitude?: number; longitude?: number }) =>
+  createPoint: (data: PointInput) =>
     request<{ pointId: number }>('/points', { method: 'POST', body: JSON.stringify(data) }),
+
+  updatePoint: (id: number, data: PointInput) =>
+    request<{ updated: boolean }>(`/points/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+
+  deactivatePoint: (id: number, confirm = false) =>
+    request<{ deactivated: boolean }>(`/points/${id}${confirm ? '?confirm=1' : ''}`, { method: 'DELETE' }),
+
+  deactivateBin: (binId: number) =>
+    request<{ deactivated: boolean }>(`/points/bins/${binId}`, { method: 'DELETE' }),
 
   createBin: (pointId: number, data: { waste_type: string; capacity_litres?: number }) =>
     request<{ binId: number; qrCode: string }>(`/points/${pointId}/bins`, {
@@ -104,8 +114,14 @@ export const api = {
   getLeaderboard: () => request<LeaderboardEntry[]>('/reports/leaderboard'),
 
   // M4
-  createSchedule: (data: { point_id: number; waste_type?: string; time_slot: string; days: string[] }) =>
+  createSchedule: (data: ScheduleInput) =>
     request<{ scheduleId: number }>('/scheduling/schedules', { method: 'POST', body: JSON.stringify(data) }),
+
+  updateSchedule: (id: number, data: ScheduleInput) =>
+    request<{ updated: boolean }>(`/scheduling/schedules/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+
+  activateSchedule: (id: number) =>
+    request<{ activated: boolean }>(`/scheduling/schedules/${id}/activate`, { method: 'PATCH' }),
 
   getSchedules: () => request<Schedule[]>('/scheduling/schedules'),
 
@@ -167,10 +183,11 @@ export const api = {
     return res.blob();
   },
 
-  getTrends: () =>
-    request<{ week: string; total_kg: number; trailingAverage: number | null; spike: boolean }[]>(
-      '/reporting/trends'
-    ),
+  getTrends: (from?: string, to?: string) =>
+    request<{
+      weeks: { week: string; total_kg: number }[];
+      flags: { point_name: string; week: string; total_kg: number; average_kg: number; percent: number }[];
+    }>(`/reporting/trends${from && to ? `?from=${from}&to=${to}` : ''}`),
 
   getNotifications: (unreadOnly = false) =>
     request<Notification[]>(`/reporting/notifications${unreadOnly ? '?unread=1' : ''}`),
@@ -227,6 +244,7 @@ export interface RecyclingPoint {
   latitude: number | null;
   longitude: number | null;
   is_active: number;
+  bin_count?: number;
 }
 
 export interface Bin {
@@ -255,9 +273,27 @@ export interface WasteReport {
 export interface Schedule {
   schedule_id: number;
   point_id: number;
+  point_name: string;
+  building: string;
   waste_type: string | null;
   time_slot: string;
-  days: string | null; // comma-separated day codes, e.g. "MON,WED"
+  is_active: number;
+  days: string | null; // comma-separated day codes in week order, e.g. "MON,WED"
+}
+
+export interface ScheduleInput {
+  point_id: number;
+  waste_type: string;
+  time_slot: string;
+  days: string[];
+}
+
+export interface PointInput {
+  name: string;
+  building: string;
+  area_description?: string;
+  latitude: number;
+  longitude: number;
 }
 
 export interface ReportDetail extends WasteReport {
@@ -288,6 +324,8 @@ export interface CollectionTask {
   priority: string;
   status: string;
   point_name?: string;
+  worker_name?: string | null;
+  started_at?: string | null;
 }
 
 export interface Notification {

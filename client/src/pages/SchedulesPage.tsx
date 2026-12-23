@@ -1,23 +1,39 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { api } from '../api';
 import type { RecyclingPoint, Schedule } from '../api';
+import { formatDays, titleCase } from '../format';
 
 // Matches the CHECK constraint on SCHEDULE_DAY (no Sunday collections).
-const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const DAYS = [
+  ['MON', 'Mon'],
+  ['TUE', 'Tue'],
+  ['WED', 'Wed'],
+  ['THU', 'Thu'],
+  ['FRI', 'Fri'],
+  ['SAT', 'Sat'],
+] as const;
 const WASTE_TYPES = ['PAPER', 'PLASTIC', 'METAL', 'GLASS', 'EWASTE', 'GENERAL'];
 
-// UC-09: officers manage recurring collection schedules and generate tasks from them.
+interface FormState {
+  editingId: number | null;
+  pointId: number | '';
+  wasteType: string;
+  timeSlot: string;
+  days: string[];
+}
+
+const EMPTY_FORM: FormState = { editingId: null, pointId: '', wasteType: '', timeSlot: '09:00', days: [] };
+
+// UC-09 (Wireframe 5): list of schedules with an Add Schedule form that opens beside it.
 export function SchedulesPage() {
   const [points, setPoints] = useState<RecyclingPoint[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
+  const [filter, setFilter] = useState<'ACTIVE' | 'INACTIVE' | 'ALL'>('ACTIVE');
+  const [form, setForm] = useState<FormState | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [fieldError, setFieldError] = useState<'point' | 'waste' | 'days' | 'time' | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-
-  const [pointId, setPointId] = useState<number | ''>('');
-  const [wasteType, setWasteType] = useState('');
-  const [timeSlot, setTimeSlot] = useState('09:00');
-  const [days, setDays] = useState<string[]>([]);
 
   async function refresh() {
     const [p, s] = await Promise.all([api.getPoints(), api.getSchedules()]);
@@ -29,135 +45,213 @@ export function SchedulesPage() {
     refresh().catch((err) => setError(err.message));
   }, []);
 
+  const visible = useMemo(
+    () =>
+      schedules.filter((s) => (filter === 'ALL' ? true : filter === 'ACTIVE' ? s.is_active === 1 : s.is_active === 0)),
+    [schedules, filter]
+  );
+
+  function openAdd() {
+    setForm({ ...EMPTY_FORM });
+    setError(null);
+    setFieldError(null);
+    setMessage(null);
+  }
+
+  function openEdit(s: Schedule) {
+    setForm({
+      editingId: s.schedule_id,
+      pointId: s.point_id,
+      wasteType: s.waste_type ?? '',
+      timeSlot: s.time_slot,
+      days: s.days ? s.days.split(',') : [],
+    });
+    setError(null);
+    setFieldError(null);
+    setMessage(null);
+  }
+
   function toggleDay(day: string) {
-    setDays((prev) => (prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]));
+    setForm((f) => f && { ...f, days: f.days.includes(day) ? f.days.filter((d) => d !== day) : [...f.days, day] });
   }
 
-  async function handleCreate(e: FormEvent) {
+  async function handleSave(e: FormEvent) {
     e.preventDefault();
+    if (!form) return;
     setError(null);
     setMessage(null);
-    if (!pointId) return setError('Select a recycling point');
-    if (days.length === 0) return setError('Select at least one collection day');
+    setFieldError(null);
+
+    if (!form.pointId) {
+      setFieldError('point');
+      return setError('Select a recycling point');
+    }
+    if (!form.wasteType) {
+      setFieldError('waste');
+      return setError('Select a waste type');
+    }
+    if (form.days.length === 0) {
+      setFieldError('days');
+      return setError('Select at least one day');
+    }
+    if (!form.timeSlot) {
+      setFieldError('time');
+      return setError('Select a time slot');
+    }
+
+    const data = { point_id: Number(form.pointId), waste_type: form.wasteType, time_slot: form.timeSlot, days: form.days };
     try {
-      await api.createSchedule({
-        point_id: Number(pointId),
-        waste_type: wasteType || undefined,
-        time_slot: timeSlot,
-        days,
-      });
-      setDays([]);
-      setWasteType('');
-      setMessage('Schedule created.');
+      if (form.editingId) await api.updateSchedule(form.editingId, data);
+      else await api.createSchedule(data);
+      setMessage(form.editingId ? 'Schedule updated. Edits only affect tasks not yet generated.' : 'Schedule saved as Active.');
+      setForm(null);
       await refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create schedule');
+      const text = err instanceof Error ? err.message : 'Failed to save schedule';
+      if (text.startsWith('A schedule')) setFieldError('time');
+      setError(text);
     }
   }
 
-  async function handleDelete(id: number) {
+  async function toggleActive(s: Schedule) {
     setError(null);
     setMessage(null);
     try {
-      await api.deleteSchedule(id);
-      setMessage('Schedule deactivated.');
+      if (s.is_active) await api.deleteSchedule(s.schedule_id);
+      else await api.activateSchedule(s.schedule_id);
+      setMessage(s.is_active ? 'Schedule deactivated. Existing tasks and records are kept.' : 'Schedule activated.');
       await refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to deactivate schedule');
+      setError(err instanceof Error ? err.message : 'Failed to update schedule');
     }
   }
-
-  async function handleGenerate() {
-    setError(null);
-    setMessage(null);
-    try {
-      const result = await api.generateTasks();
-      setMessage(
-        result.generated > 0
-          ? `Generated ${result.generated} task(s) for ${result.date}. Assign them on the Officer dashboard.`
-          : `No new tasks for ${result.date}: no active schedule is due today, or tasks already exist.`
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to generate tasks');
-    }
-  }
-
-  const pointName = (id: number) => points.find((p) => p.point_id === id)?.name ?? `Point #${id}`;
 
   return (
     <div>
-      <h1>Collection Schedules</h1>
-      {error && <p className="error">{error}</p>}
+      <div className="page-head">
+        <h1>Collection schedules</h1>
+        <button onClick={openAdd}>+ Add Schedule</button>
+      </div>
+
       {message && <p>{message}</p>}
+      {error && !form && <p className="error">{error}</p>}
 
-      <section>
-        <h2>New Schedule</h2>
-        <form onSubmit={handleCreate}>
-          <select value={pointId} onChange={(e) => setPointId(Number(e.target.value))} required>
-            <option value="">Select a recycling point</option>
-            {points.map((p) => (
-              <option key={p.point_id} value={p.point_id}>
-                {p.name} ({p.building})
-              </option>
-            ))}
-          </select>
-          <select value={wasteType} onChange={(e) => setWasteType(e.target.value)}>
-            <option value="">All waste types</option>
-            {WASTE_TYPES.map((w) => (
-              <option key={w} value={w}>
-                {w}
-              </option>
-            ))}
-          </select>
-          <input type="time" value={timeSlot} onChange={(e) => setTimeSlot(e.target.value)} required />
-          <div>
-            {DAYS.map((d) => (
-              <label key={d} style={{ marginRight: '0.75rem' }}>
-                <input type="checkbox" checked={days.includes(d)} onChange={() => toggleDay(d)} /> {d}
-              </label>
-            ))}
+      <div className="split">
+        <div>
+          <div className="toolbar">
+            <select value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="ALL">All</option>
+            </select>
           </div>
-          <button type="submit">Add Schedule</button>
-        </form>
-      </section>
-
-      <section>
-        <h2>Active Schedules</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Point</th>
-              <th>Waste type</th>
-              <th>Time</th>
-              <th>Days</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {schedules.length === 0 && (
+          <table>
+            <thead>
               <tr>
-                <td colSpan={5}>No active schedules yet.</td>
+                <th>Point</th>
+                <th>Waste type</th>
+                <th>Days</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th />
               </tr>
-            )}
-            {schedules.map((s) => (
-              <tr key={s.schedule_id}>
-                <td>{pointName(s.point_id)}</td>
-                <td>{s.waste_type ?? 'All'}</td>
-                <td>{s.time_slot}</td>
-                <td>{s.days ? s.days.split(',').join(', ') : '-'}</td>
-                <td>
-                  <button onClick={() => handleDelete(s.schedule_id)}>Deactivate</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+            </thead>
+            <tbody>
+              {visible.length === 0 && (
+                <tr>
+                  <td colSpan={6}>No {filter === 'ALL' ? '' : filter.toLowerCase()} schedules.</td>
+                </tr>
+              )}
+              {visible.map((s) => (
+                <tr key={s.schedule_id} className={s.is_active ? undefined : 'dim'}>
+                  <td>{s.point_name}</td>
+                  <td>{s.waste_type ? titleCase(s.waste_type) : 'All'}</td>
+                  <td>{formatDays(s.days)}</td>
+                  <td>{s.time_slot}</td>
+                  <td>
+                    <span className={`badge ${s.is_active ? '' : 'muted'}`}>{s.is_active ? 'ACTIVE' : 'INACTIVE'}</span>
+                  </td>
+                  <td>
+                    <div className="row-actions">
+                      {s.is_active === 1 && <button onClick={() => openEdit(s)}>Edit</button>}
+                      <button onClick={() => toggleActive(s)}>{s.is_active ? 'Deactivate' : 'Activate'}</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-      <section>
-        <h2>Tasks</h2>
-        <button onClick={handleGenerate}>Generate Today's Tasks From Schedules</button>
-      </section>
+        {form && (
+          <form className="panel" onSubmit={handleSave}>
+            <h2>{form.editingId ? 'Edit schedule' : 'Add schedule'}</h2>
+
+            <label>
+              Recycling point *
+              <select
+                className={fieldError === 'point' ? 'field-error' : undefined}
+                value={form.pointId}
+                onChange={(e) => setForm({ ...form, pointId: Number(e.target.value) || '' })}
+              >
+                <option value="">Select a point</option>
+                {points.map((p) => (
+                  <option key={p.point_id} value={p.point_id}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              Waste type *
+              <select
+                className={fieldError === 'waste' ? 'field-error' : undefined}
+                value={form.wasteType}
+                onChange={(e) => setForm({ ...form, wasteType: e.target.value })}
+              >
+                <option value="">Select a waste type</option>
+                {WASTE_TYPES.map((w) => (
+                  <option key={w} value={w}>
+                    {titleCase(w)}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <div>
+              <div>Days of the week *</div>
+              <div className={`check-group ${fieldError === 'days' ? 'field-error' : ''}`}>
+                {DAYS.map(([code, text]) => (
+                  <label key={code} className="check-row">
+                    <input type="checkbox" checked={form.days.includes(code)} onChange={() => toggleDay(code)} /> {text}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <label>
+              Time slot *
+              <input
+                type="time"
+                className={fieldError === 'time' ? 'field-error' : undefined}
+                value={form.timeSlot}
+                onChange={(e) => setForm({ ...form, timeSlot: e.target.value })}
+              />
+            </label>
+
+            {error && <p className="error">{error}</p>}
+            <p className="hint">Tasks are generated on the chosen days at 06:00. Only points with an active bin of this waste type can be scheduled.</p>
+
+            <div className="row-actions">
+              <button type="button" onClick={() => setForm(null)}>
+                Cancel
+              </button>
+              <button type="submit">Save</button>
+            </div>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

@@ -4,8 +4,8 @@ import { useAuth } from '../auth/AuthContext';
 const ROLE_HOME: Record<string, string> = {
   STUDENT_STAFF: '/reporter',
   WORKER: '/worker',
-  OFFICER: '/officer',
-  ADMIN: '/admin',
+  OFFICER: '/dashboard',
+  ADMIN: '/dashboard',
 };
 
 export function HomePage() {

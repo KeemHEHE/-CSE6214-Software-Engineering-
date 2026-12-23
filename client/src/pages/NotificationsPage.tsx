@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import type { Notification, Role } from '../api';
 import { useAuth } from '../auth/AuthContext';
 import { NOTIFICATIONS_CHANGED } from '../components/NotificationBell';
+import { friendlyTime } from '../format';
 
 // Where a notification opens. Officer-only links (/reports/...) fall back to the user's home page
 // for other roles, and notifications without a link use a sensible default for their type.
@@ -12,7 +13,12 @@ function targetFor(n: Notification, role: Role): string {
   if (n.link && (isStaff || !n.link.startsWith('/reports'))) return n.link;
   switch (n.type) {
     case 'task_assigned':
+    case 'task_reassigned':
       return '/worker';
+    case 'task_completed':
+    case 'task_missed':
+    case 'tasks_generated':
+      return isStaff ? '/tasks' : '/';
     case 'report_resolved':
     case 'report_rejected':
       return '/reporter';
@@ -22,12 +28,6 @@ function targetFor(n: Notification, role: Role): string {
     default:
       return '/';
   }
-}
-
-function formatTime(createdAt: string): string {
-  // The database stores UTC as "YYYY-MM-DD HH:MM:SS".
-  const d = new Date(`${createdAt.replace(' ', 'T')}Z`);
-  return Number.isNaN(d.getTime()) ? createdAt : d.toLocaleString();
 }
 
 // UC-16: list notifications newest first, open the related item, mark as read.
@@ -88,7 +88,7 @@ export function NotificationsPage() {
       <h1>Notifications</h1>
       {error && <p className="error">{error}</p>}
 
-      <div>
+      <div className="toolbar">
         <button onClick={() => setFilter('ALL')} disabled={filter === 'ALL'}>
           All
         </button>{' '}
@@ -105,29 +105,49 @@ export function NotificationsPage() {
       )}
 
       <ul style={{ listStyle: 'none', padding: 0 }}>
-        {visible.map((n) => (
-          <li
-            key={n.notification_id}
-            style={{
-              padding: '12px 14px',
-              margin: '8px 0',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius-sm)',
-              background: n.is_read ? 'var(--surface)' : 'var(--primary-light)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: 12,
-            }}
-          >
-            <div>
-              <div style={{ fontWeight: n.is_read ? 400 : 700 }}>{n.message}</div>
-              <small style={{ color: 'var(--text-muted)' }}>{formatTime(n.created_at)}</small>
-            </div>
-            <button onClick={() => handleOpen(n)}>Open ›</button>
-          </li>
-        ))}
+        {visible.map((n) => {
+          const urgent = n.type === 'escalation';
+          return (
+            <li
+              key={n.notification_id}
+              style={{
+                padding: '12px 14px',
+                margin: '8px 0',
+                border: `1px solid ${urgent ? 'var(--danger)' : 'var(--border)'}`,
+                borderRadius: 'var(--radius-sm)',
+                background: urgent ? 'var(--danger-bg)' : n.is_read ? 'var(--surface)' : 'var(--primary-light)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 12,
+              }}
+            >
+              <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                <span
+                  aria-label={n.is_read ? 'Read' : 'Unread'}
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: '50%',
+                    marginTop: 6,
+                    flex: 'none',
+                    background: n.is_read ? 'transparent' : '#2563eb',
+                  }}
+                />
+                <div>
+                  <div style={{ fontWeight: n.is_read ? 400 : 700, color: urgent ? 'var(--danger)' : undefined }}>{n.message}</div>
+                  <small style={{ color: 'var(--text-muted)' }}>{friendlyTime(n.created_at)}</small>
+                </div>
+              </div>
+              <button onClick={() => handleOpen(n)}>Open ›</button>
+            </li>
+          );
+        })}
       </ul>
+
+      <p className="hint">
+        Emails for these events can be switched on or off in <Link to="/profile">Profile</Link>.
+      </p>
     </div>
   );
 }

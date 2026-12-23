@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import { AuthProvider, useAuth } from './auth/AuthContext';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthContext';
 import { ProtectedRoute } from './auth/ProtectedRoute';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
@@ -7,7 +7,6 @@ import { RegisterPage } from './pages/RegisterPage';
 import { VerifyPage } from './pages/VerifyPage';
 import { ReporterDashboard } from './pages/ReporterDashboard';
 import { WorkerDashboard } from './pages/WorkerDashboard';
-import { OfficerDashboard } from './pages/OfficerDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { SchedulesPage } from './pages/SchedulesPage';
 import { ReportsQueuePage } from './pages/ReportsQueuePage';
@@ -16,34 +15,11 @@ import { NotificationsPage } from './pages/NotificationsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
-import { NotificationBell } from './components/NotificationBell';
+import { NavBar } from './components/NavBar';
+import { TasksPage } from './pages/TasksPage';
+import { PointsBinsPage } from './pages/PointsBinsPage';
 import './App.css';
-
-function NavBar() {
-  const { user, logout } = useAuth();
-  return (
-    <nav>
-      <span>Campus Recycling</span>
-      {user && (user.role === 'OFFICER' || user.role === 'ADMIN') && (
-        <>
-          {user.role === 'OFFICER' && <Link to="/officer">Console</Link>}
-          <Link to="/dashboard">Dashboard</Link>
-          {user.role === 'ADMIN' && <Link to="/admin">Users</Link>}
-          <Link to="/reports">Reports</Link>
-          <Link to="/schedules">Schedules</Link>
-        </>
-      )}
-      {user && <NotificationBell />}
-      {user && <Link to="/profile">Profile</Link>}
-      {user && (
-        <button type="button" onClick={logout}>
-          Logout
-        </button>
-      )}
-      {!user && <Link to="/login">Login</Link>}
-    </nav>
-  );
-}
+import './design.css';
 
 export default function App() {
   return (
@@ -83,26 +59,35 @@ export default function App() {
               }
             />
             <Route
-              path="/officer"
+              path="/worker/upcoming"
               element={
-                <ProtectedRoute roles={['OFFICER']}>
-                  <OfficerDashboard />
+                <ProtectedRoute roles={['WORKER']}>
+                  <WorkerDashboard view="upcoming" />
                 </ProtectedRoute>
               }
             />
+            <Route path="/officer" element={<Navigate to="/dashboard" replace />} />
             <Route
-              path="/notifications"
-              element={
-                <ProtectedRoute>
-                  <NotificationsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/dashboard"
+              path="/tasks"
               element={
                 <ProtectedRoute roles={['OFFICER', 'ADMIN']}>
-                  <DashboardPage />
+                  <TasksPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/points"
+              element={
+                <ProtectedRoute roles={['OFFICER', 'ADMIN']}>
+                  <PointsBinsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/schedules"
+              element={
+                <ProtectedRoute roles={['OFFICER', 'ADMIN']}>
+                  <SchedulesPage />
                 </ProtectedRoute>
               }
             />
@@ -123,10 +108,18 @@ export default function App() {
               }
             />
             <Route
-              path="/schedules"
+              path="/dashboard"
               element={
                 <ProtectedRoute roles={['OFFICER', 'ADMIN']}>
-                  <SchedulesPage />
+                  <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/notifications"
+              element={
+                <ProtectedRoute>
+                  <NotificationsPage />
                 </ProtectedRoute>
               }
             />

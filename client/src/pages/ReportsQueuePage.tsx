@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import type { RecyclingPoint, WasteReport, ReportDetail, StatusLogEntry } from '../api';
+import { binCode, label, titleCase } from '../format';
 
 const CLOSED = ['RESOLVED', 'REJECTED', 'DUPLICATE'];
 const STATUSES = ['SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED', 'RESOLVED', 'REJECTED', 'DUPLICATE'];
 const PRIORITIES = ['LOW', 'MEDIUM', 'HIGH'] as const;
 
-const label = (v: string) => v.replace(/_/g, ' ');
+const PRIORITY_RANK: Record<string, number> = { HIGH: 0, MEDIUM: 1, LOW: 2 };
+
+// WF2 note 1: sorted highest priority first, then newest first.
+const sortQueue = (a: WasteReport, b: WasteReport) =>
+  (PRIORITY_RANK[a.priority] ?? 3) - (PRIORITY_RANK[b.priority] ?? 3) || b.created_at.localeCompare(a.created_at);
 
 // UC-13: officers review the reports queue, set priority and resolve, reject or close reports.
 export function ReportsQueuePage() {
@@ -64,7 +69,7 @@ export function ReportsQueuePage() {
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return reports.filter((r) => {
+    return [...reports].sort(sortQueue).filter((r) => {
       if (statusFilter === 'OPEN' ? CLOSED.includes(r.status) : statusFilter !== 'ALL' && r.status !== statusFilter) {
         return false;
       }
@@ -93,11 +98,15 @@ export function ReportsQueuePage() {
 
   return (
     <div>
-      <h1>Reports Queue</h1>
+      <h1>Reports queue</h1>
       {error && <p className="error">{error}</p>}
-      {message && <p>{message}</p>}
+      {message && (
+        <p>
+          {message} {message.includes('Open Tasks') && <Link to="/tasks">Go to Task assignment ›</Link>}
+        </p>
+      )}
 
-      <div>
+      <div className="toolbar">
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="OPEN">Open</option>
           <option value="ALL">All statuses</option>
@@ -116,7 +125,7 @@ export function ReportsQueuePage() {
           ))}
         </select>
         <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
-          <option value="">All priorities</option>
+          <option value="">Priority</option>
           {PRIORITIES.map((p) => (
             <option key={p} value={p}>
               {p}
@@ -149,10 +158,12 @@ export function ReportsQueuePage() {
               onClick={() => navigate(`/reports/${r.report_id}`)}
               style={{ cursor: 'pointer', fontWeight: r.report_id === selectedId ? 700 : undefined }}
             >
-              <td>{r.report_id}</td>
+              <td>#{r.report_id}</td>
               <td>{pointName(r.point_id)}</td>
-              <td>{label(r.category)}</td>
-              <td>{r.priority}</td>
+              <td>{titleCase(r.category).replace(/_/g, ' ')}</td>
+              <td>
+                <span className={`badge ${r.priority.toLowerCase()}`}>{r.priority}</span>
+              </td>
               <td>{label(r.status)}</td>
               <td>{r.created_at}</td>
             </tr>
@@ -163,18 +174,20 @@ export function ReportsQueuePage() {
       {selectedId !== null && detail && (
         <section>
           <h2>
-            Report #{detail.report_id} — {label(detail.status)}
+            Report #{detail.report_id} <span className="badge">{label(detail.status)}</span>
           </h2>
           <p>
             <strong>Reporter:</strong> {detail.reporter_name} · <strong>Point:</strong> {detail.point_name} ·{' '}
             <strong>Bin:</strong>{' '}
-            {detail.bin_id ? `#${detail.bin_id}${detail.bin_waste_type ? ` ${detail.bin_waste_type}` : ''}` : 'none'}
+            {detail.bin_id ? `${binCode(detail.bin_id)}${detail.bin_waste_type ? ` ${titleCase(detail.bin_waste_type)}` : ''}` : 'none'}
           </p>
           <p>
             <strong>Category:</strong> {label(detail.category)}
           </p>
           <p>“{detail.description}”</p>
-          {detail.photo_path && <p>Photo: {detail.photo_path}</p>}
+          <div className="panel" style={{ textAlign: 'center' }}>
+            {detail.photo_path ? `Photo: ${detail.photo_path}` : '[ no photo ]'}
+          </div>
           {detail.duplicate_of_id && <p>Duplicate of report #{detail.duplicate_of_id}</p>}
 
           <label>
@@ -196,10 +209,10 @@ export function ReportsQueuePage() {
           </label>
 
           {!isClosed && (
-            <div>
+            <div className="toolbar">
               <button
                 onClick={() =>
-                  act(() => api.createTaskFromReport(detail.report_id), 'Collection task created. Assign it on the Officer dashboard.')
+                  act(() => api.createTaskFromReport(detail.report_id), 'Collection task created. Open Tasks to assign it to a worker.')
                 }
               >
                 Create collection task
@@ -208,7 +221,7 @@ export function ReportsQueuePage() {
             </div>
           )}
           {!isClosed && (
-            <div>
+            <div className="toolbar">
               <input
                 type="number"
                 min={1}
@@ -225,7 +238,7 @@ export function ReportsQueuePage() {
             </div>
           )}
           {!isClosed && (
-            <div>
+            <div className="toolbar">
               <input
                 placeholder="Rejection reason (optional)"
                 value={rejectReason}
