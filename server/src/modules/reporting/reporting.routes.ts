@@ -124,19 +124,37 @@ reportingRouter.get('/trends', requireAuth, requireRole('OFFICER', 'ADMIN'), (_r
   res.json(withSpikes);
 });
 
-// FR-29, FR-30: notifications.
+// FR-29, FR-30: notifications. Optional ?unread=1 returns only unread ones.
 reportingRouter.get('/notifications', requireAuth, (req, res) => {
+  const unreadOnly = req.query.unread === '1';
   const notifications = db
-    .prepare('SELECT * FROM NOTIFICATION WHERE user_id = ? ORDER BY created_at DESC')
+    .prepare(
+      `SELECT * FROM NOTIFICATION WHERE user_id = ? ${unreadOnly ? 'AND is_read = 0' : ''}
+       ORDER BY created_at DESC, notification_id DESC`
+    )
     .all(req.user!.id);
   res.json(notifications);
 });
 
+// Bell badge: cheap unread count for the logged-in user.
+reportingRouter.get('/notifications/unread-count', requireAuth, (req, res) => {
+  const row = db
+    .prepare('SELECT COUNT(*) AS count FROM NOTIFICATION WHERE user_id = ? AND is_read = 0')
+    .get(req.user!.id) as { count: number };
+  res.json({ count: row.count });
+});
+
+// UC-16 A1: mark everything as read. Declared before '/:id/read' for clarity.
+reportingRouter.patch('/notifications/read-all', requireAuth, (req, res) => {
+  const result = db.prepare('UPDATE NOTIFICATION SET is_read = 1 WHERE user_id = ? AND is_read = 0').run(req.user!.id);
+  res.json({ updated: result.changes });
+});
+
 reportingRouter.patch('/notifications/:id/read', requireAuth, (req, res) => {
-  db.prepare('UPDATE NOTIFICATION SET is_read = 1 WHERE notification_id = ? AND user_id = ?').run(
-    req.params.id,
-    req.user!.id
-  );
+  const result = db
+    .prepare('UPDATE NOTIFICATION SET is_read = 1 WHERE notification_id = ? AND user_id = ?')
+    .run(req.params.id, req.user!.id);
+  if (result.changes === 0) return res.status(404).json({ error: 'Notification not found' });
   res.json({ updated: true });
 });
 
@@ -152,14 +170,20 @@ reportingRouter.post('/escalate', requireAuth, requireRole('OFFICER', 'ADMIN'), 
     .all() as { report_id: number }[];
 
   const officers = db.prepare("SELECT user_id FROM USER WHERE role = 'OFFICER'").all() as { user_id: number }[];
+  const alreadyNotified = db.prepare(
+    "SELECT 1 FROM NOTIFICATION WHERE user_id = ? AND type = 'escalation' AND link = ?"
+  );
   const insertNotification = db.prepare(
-    'INSERT INTO NOTIFICATION (user_id, type, message) VALUES (?, ?, ?)'
+    'INSERT INTO NOTIFICATION (user_id, type, message, link) VALUES (?, ?, ?, ?)'
   );
 
+  // One escalation notice per officer per report, so repeated runs do not spam.
   stale.forEach((r) => {
-    officers.forEach((o) =>
-      insertNotification.run(o.user_id, 'escalation', `Report #${r.report_id} (HIGH) has had no action for 4 hours`)
-    );
+    const link = `/reports/${r.report_id}`;
+    officers.forEach((o) => {
+      if (alreadyNotified.get(o.user_id, link)) return;
+      insertNotification.run(o.user_id, 'escalation', `Report #${r.report_id} (HIGH) has had no action for 4 hours`, link);
+    });
   });
 
   res.json({ escalated: stale.length });

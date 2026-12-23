@@ -156,7 +156,16 @@ export const api = {
       '/reporting/trends'
     ),
 
-  getNotifications: () => request<Notification[]>('/reporting/notifications'),
+  getNotifications: (unreadOnly = false) =>
+    request<Notification[]>(`/reporting/notifications${unreadOnly ? '?unread=1' : ''}`),
+
+  getUnreadCount: () => request<{ count: number }>('/reporting/notifications/unread-count'),
+
+  markNotificationRead: (id: number) =>
+    request<{ updated: boolean }>(`/reporting/notifications/${id}/read`, { method: 'PATCH' }),
+
+  markAllNotificationsRead: () =>
+    request<{ updated: number }>('/reporting/notifications/read-all', { method: 'PATCH' }),
 
   // OPT-02
   getMap: () => request<MapPoint[]>('/map'),
@@ -259,6 +268,7 @@ export interface Notification {
   user_id: number;
   type: string;
   message: string;
+  link: string | null;
   is_read: number;
   created_at: string;
 }

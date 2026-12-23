@@ -12,6 +12,8 @@ import { AdminDashboard } from './pages/AdminDashboard';
 import { SchedulesPage } from './pages/SchedulesPage';
 import { ReportsQueuePage } from './pages/ReportsQueuePage';
 import { DashboardPage } from './pages/DashboardPage';
+import { NotificationsPage } from './pages/NotificationsPage';
+import { NotificationBell } from './components/NotificationBell';
 import './App.css';
 
 function NavBar() {
@@ -28,6 +30,7 @@ function NavBar() {
           <Link to="/schedules">Schedules</Link>
         </>
       )}
+      {user && <NotificationBell />}
       {user && (
         <button type="button" onClick={logout}>
           Logout
@@ -70,6 +73,14 @@ export default function App() {
               element={
                 <ProtectedRoute roles={['OFFICER']}>
                   <OfficerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/notifications"
+              element={
+                <ProtectedRoute>
+                  <NotificationsPage />
                 </ProtectedRoute>
               }
             />
