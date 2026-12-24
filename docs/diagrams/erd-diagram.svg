@@ -21,13 +21,13 @@
 <line x1="882" y1="190" x2="899" y2="199" stroke="#6f6f6f" stroke-width="2.2"/>
 <circle cx="875" cy="190" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
 <text x="830.5" y="178" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">submits</text>
-<polyline points="612.0,490 612.0,650" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
-<line x1="603.0" y1="500" x2="621.0" y2="500" stroke="#6f6f6f" stroke-width="2.2"/>
-<line x1="603.0" y1="507" x2="621.0" y2="507" stroke="#6f6f6f" stroke-width="2.2"/>
+<polyline points="612.0,516 612.0,650" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="603.0" y1="526" x2="621.0" y2="526" stroke="#6f6f6f" stroke-width="2.2"/>
+<line x1="603.0" y1="533" x2="621.0" y2="533" stroke="#6f6f6f" stroke-width="2.2"/>
 <line x1="612.0" y1="633" x2="621.0" y2="650" stroke="#6f6f6f" stroke-width="2.2"/>
 <line x1="612.0" y1="633" x2="603.0" y2="650" stroke="#6f6f6f" stroke-width="2.2"/>
 <circle cx="612.0" cy="626" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
-<text x="626.0" y="576.0" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">makes change</text>
+<text x="626.0" y="589.0" text-anchor="start" font-size="18" font-style="italic" fill="#1f1f1f">makes change</text>
 <polyline points="762,470 852.5,470 852.5,640 899,640" fill="none" stroke="#6f6f6f" stroke-width="2.2"/>
 <line x1="772" y1="479" x2="772" y2="461" stroke="#6f6f6f" stroke-width="2.2"/>
 <circle cx="785" cy="470" r="6.5" fill="white" stroke="#6f6f6f" stroke-width="2.2"/>
@@ -138,7 +138,7 @@
 <line x1="1756" y1="790" x2="1773" y2="799" stroke="#6f6f6f" stroke-width="2.2"/>
 <line x1="1753" y1="781" x2="1753" y2="799" stroke="#6f6f6f" stroke-width="2.2"/>
 <text x="1704.5" y="778" text-anchor="middle" font-size="18" font-style="italic" fill="#1f1f1f">runs on</text>
-<rect x="462" y="90" width="300" height="400" fill="white"/><rect x="462" y="90" width="300" height="36" fill="#e8eef9"/>
+<rect x="462" y="90" width="300" height="426" fill="white"/><rect x="462" y="90" width="300" height="36" fill="#e8eef9"/>
 <text x="612.0" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">USER</text>
 <text x="470" y="145" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
 <text x="520" y="146" font-size="19" fill="#1f1f1f" font-weight="700">user_id</text>
@@ -193,9 +193,13 @@
 <text x="754" y="458" text-anchor="end" font-size="16" fill="#6f6f6f">boolean</text>
 <line x1="462" y1="464" x2="762" y2="464" stroke="#e6e5e0" stroke-width="1"/>
 <text x="470" y="483" font-size="15" font-weight="700" fill="#3b6fd4"></text>
-<text x="520" y="484" font-size="19" fill="#1f1f1f">created_at</text>
+<text x="520" y="484" font-size="19" fill="#1f1f1f">last_login_at*</text>
 <text x="754" y="484" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
-<line x1="462" y1="126" x2="762" y2="126" stroke="#3b6fd4" stroke-width="2"/><rect x="462" y="90" width="300" height="400" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<line x1="462" y1="490" x2="762" y2="490" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="509" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="510" font-size="19" fill="#1f1f1f">created_at</text>
+<text x="754" y="510" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="462" y1="126" x2="762" y2="126" stroke="#3b6fd4" stroke-width="2"/><rect x="462" y="90" width="300" height="426" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
 <rect x="1336" y="110" width="300" height="218" fill="white"/><rect x="1336" y="110" width="300" height="36" fill="#e8eef9"/>
 <text x="1486.0" y="135" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">RECYCLING_POINT</text>
 <text x="1344" y="165" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>

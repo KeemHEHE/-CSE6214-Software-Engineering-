@@ -17,7 +17,6 @@
 <text x="458" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Schedules</text>
 <text x="560" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Points &amp; Bins</text>
 <text x="694" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Map</text>
-<text x="748" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Users</text>
 <text x="1070" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">🔔  Siti (Officer) ▾</text>
 <circle cx="987" cy="146" r="8" fill="#dc2626" stroke="none"/>
 <text x="987" y="150" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>

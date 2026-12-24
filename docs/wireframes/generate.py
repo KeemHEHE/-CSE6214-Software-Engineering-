@@ -9,7 +9,8 @@ OUT = sys.argv[1]
 FONT = "Inter, Segoe UI, Arial, sans-serif"
 INK, MUTED, LINE, FILL, PANEL = "#1f2937", "#6b7280", "#9ca3af", "#f3f4f6", "#ffffff"
 ACCENT, NOTE, HIGH, MED = "#15803d", "#2563eb", "#dc2626", "#d97706"
-OFFICER_NAV = ("Dashboard", "Reports", "Tasks", "Schedules", "Points & Bins", "Map", "Users")
+OFFICER_NAV = ("Dashboard", "Reports", "Tasks", "Schedules", "Points & Bins", "Map")
+ADMIN_NAV = ("Users", "System Usage", "Map")
 STUDENT_NAV = ("My Reports", "Report a Problem", "Recycling Points", "Map", "Leaderboard")
 WORKER_NAV = ("Today's Tasks", "Upcoming", "Map", "Profile")
 
@@ -288,7 +289,7 @@ def wf3_iphone():
 
 # ---------------------------------------------------------------- WF4
 def wf4_laptop():
-    s = Svg(1500, 820, "Wireframe 4: Performance Dashboard (Laptop)", "UC-14, UC-15, OPT-03 · Sustainability Officer / Administrator · laptop browser · Owner: Tian Yang")
+    s = Svg(1500, 820, "Wireframe 4: Performance Dashboard (Laptop)", "UC-14, UC-15, OPT-03 · Sustainability Officer · laptop browser · Owner: Tian Yang")
     x, y = s.browser(30, 100, 1060, 690, "Dashboard")
     x += 24; y += 30
     s.text(x, y + 10, "Dashboard", 18, 700)
@@ -634,7 +635,7 @@ def wf3_laptop():
 
 # ---------------------------------------------------------------- WF4 iPhone (Tian Yang)
 def wf4_iphone():
-    s = Svg(1320, 1000, "Wireframe 4: Performance Dashboard (iPhone)", "UC-14, UC-15, OPT-03 · Sustainability Officer / Administrator · iPhone (390 × 844) · Owner: Tian Yang")
+    s = Svg(1320, 1000, "Wireframe 4: Performance Dashboard (iPhone)", "UC-14, UC-15, OPT-03 · Sustainability Officer · iPhone (390 × 844) · Owner: Tian Yang")
     x, y = s.phone(40, 110, "Dashboard")
     x += 16; y += 16
     s.field(x, y, 328, "", "01/01/2027 – 31/01/2027", True)
@@ -1019,8 +1020,8 @@ USERS = [("Siti Rahman", "siti@mmu.edu.my", "Officer", True), ("Ali Hassan", "al
 
 def wf10_laptop():
     s = Svg(1500, 820, "Wireframe 10: User Management (Laptop)", "UC-04 · Administrator · laptop browser · Owner: Adam")
-    x, y = s.browser(30, 100, 1060, 690, "Users", OFFICER_NAV, "Admin")
-    s.mark(30 + 170 + sum(8 * len(i) + 30 for i in OFFICER_NAV[:-1]) + 60, 160, "Only the administrator sees the Users menu; every other role gets 'not allowed' on this page and its API (FR-08).")
+    x, y = s.browser(30, 100, 1060, 690, "Users", ADMIN_NAV, "Admin")
+    s.mark(30 + 170 + sum(8 * len(i) + 30 for i in ADMIN_NAV[:0]) + 50, 160, "Only the administrator sees the Users menu; every other role gets 'not allowed' on this page and its API (FR-08).")
     x += 24; y += 30
     s.text(x, y + 10, "User management", 18, 700)
     s.field(x + 230, y - 8, 190, "", "Search name or email")
@@ -1346,10 +1347,66 @@ def wf13_iphone():
     s.save("wf13-notifications-iphone.svg")
 
 
+# ---------------------------------------------------------------- WF14 System Usage (Adam)
+USAGE_ROLES = (("Student/Staff", "112", "104", "8"), ("Collection Worker", "10", "9", "1"),
+               ("Sustainability Officer", "4", "4", "0"), ("Administrator", "2", "2", "0"))
+USAGE_FIGURES = (("New registrations", "18"), ("Users who logged in", "76"), ("Reports submitted", "41"), ("Tasks completed", "96"))
+
+
+def wf14_laptop():
+    s = Svg(1500, 820, "Wireframe 14: System Usage (Laptop)", "UC-17 · Administrator · laptop browser · Owner: Adam")
+    x, y = s.browser(30, 100, 1060, 690, "System Usage", ADMIN_NAV, "Admin")
+    x += 24; y += 30
+    s.text(x, y + 10, "System usage", 18, 700)
+    s.field(x + 720, y - 8, 130, "", "01/01/2027", True); s.text(x + 862, y + 14, "–", 14, 400, MUTED)
+    s.field(x + 878, y - 8, 130, "", "31/01/2027", True)
+    s.mark(x + 706, y + 9, "Date range applies to the four activity figures (FR-32).")
+    y += 46
+    for i, (label, val) in enumerate(USAGE_FIGURES):
+        s.rect(x + i * 255, y, 245, 90, PANEL, LINE, 6)
+        s.text(x + i * 255 + 18, y + 32, label, 12, 600, MUTED); s.text(x + i * 255 + 18, y + 70, val, 26, 700)
+    s.mark(x + 1022, y + 45, "Counts of activity in the range. Logins come from each account's last login time.")
+    y += 120
+    s.text(x, y + 8, "Accounts by role and status (128 users)", 14, 700)
+    s.table(x, y + 22, [("Role", 400), ("Total", 200), ("Active", 200), ("Inactive or pending", 210)],
+            [list(r) for r in USAGE_ROLES], row_h=42)
+    s.mark(x + 1022, y + 86, "Clicking a count opens User Management filtered to those accounts (UC-04).")
+    s.text(x, y + 260, "Only the administrator can open this page (FR-08).", 12, 400, MUTED)
+    s.notes_panel(1120, 130, 350)
+    s.save("wf14-system-usage-laptop.svg")
+
+
+def wf14_iphone():
+    s = Svg(900, 1000, "Wireframe 14: System Usage (iPhone)", "UC-17 · Administrator · iPhone (390 × 844) · Owner: Adam")
+    x, y = s.phone(40, 110, "System Usage", bell=True)
+    x += 16; y += 30
+    s.field(x, y, 154, "From", "01/01/2027", True); s.field(x + 174, y, 154, "To", "31/01/2027", True)
+    s.mark(x + 340, y + 17, "Date range applies to the four activity figures (FR-32).")
+    y += 52
+    for i, (label, val) in enumerate(USAGE_FIGURES):
+        bx, by = x + (i % 2) * 168, y + (i // 2) * 88
+        s.rect(bx, by, 160, 78, PANEL, LINE, 6)
+        s.text(bx + 12, by + 26, label, 11, 600, MUTED); s.text(bx + 12, by + 60, val, 22, 700)
+    s.mark(x + 340, y + 39, "Counts of activity in the range. Logins come from each account's last login time.")
+    y += 196
+    s.text(x, y, "Accounts by role (128 users)", 13, 700)
+    y += 14
+    for i, (role, total, active, other) in enumerate(USAGE_ROLES):
+        s.rect(x, y, 328, 58, PANEL, LINE, 8)
+        s.text(x + 14, y + 25, role, 13, 700)
+        s.text(x + 14, y + 45, f"{active} active · {other} inactive or pending", 11, 400, MUTED)
+        s.text(x + 314, y + 35, total, 18, 700, INK, "end")
+        if i == 0:
+            s.mark(x + 340, y + 29, "Tapping a role opens User Management filtered to it (UC-04).")
+        y += 66
+    s.notes_panel(500, 140, 370)
+    s.save("wf14-system-usage-iphone.svg")
+
+
 os.makedirs(OUT, exist_ok=True)
 for fn in (wf1_laptop, wf1_iphone, wf2_laptop, wf2_iphone, wf3_laptop, wf3_iphone, wf4_laptop, wf4_iphone,
            wf5_laptop, wf5_iphone, wf6_laptop, wf6_iphone, wf7_laptop, wf7_iphone, wf8_laptop, wf8_iphone,
            wf9_laptop, wf9_iphone, wf10_laptop, wf10_iphone, wf11_laptop, wf11_iphone,
-           wf12_laptop, wf12_iphone, wf13_laptop, wf13_iphone):
+           wf12_laptop, wf12_iphone, wf13_laptop, wf13_iphone, wf14_laptop, wf14_iphone):
     fn()
 print("written:", sorted(os.listdir(OUT)))

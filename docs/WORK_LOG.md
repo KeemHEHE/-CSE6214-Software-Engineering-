@@ -72,6 +72,28 @@ Each entry links to the commit so you can open it on GitHub and see the exact li
 
 ---
 
+## Thursday 24/12/2026 (Week 7), Adam
+
+### What I did
+
+On branch `adam/tutor-clarifications`, built on Hafiy's branch (not merged into `main` yet).
+
+- **Tutor's clarifications applied** (report version 0.21): the Administrator manages accounts and monitors system usage, and no longer has officer tasks. Added FR-32, UC-17 Monitor System Usage, Wireframe 14 and `USER.last_login_at`.
+- **Reward points defined:** 10 points per resolved report, once per report, none for rejected or duplicate reports (same as the code).
+- Updated the use case diagram, ERD, navigation flow, traceability table and officer wireframe menus. Closed the two tutor questions in Section 7.
+
+### Still to do in Part II
+
+- Code: add `last_login_at` to `schema.sql` and record it at login, build the System Usage page, and remove `ADMIN` from the officer routes.
+- Figma does not have Wireframe 14 or the menu changes yet.
+
+### Still to tell the group
+
+- Tian Yang: Administrator is off UC-14 and UC-15, and `last_login_at` was added to your ERD.
+- Aidan: the points rules are now written under the functional requirements.
+
+---
+
 ## Wednesday 23/12/2026 (Week 7), Hafiy
 
 ### What I did
