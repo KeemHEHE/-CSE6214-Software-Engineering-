@@ -72,6 +72,26 @@ Each entry links to the commit so you can open it on GitHub and see the exact li
 
 ---
 
+## Wednesday 23/12/2026 (Week 7), Hafiy
+
+### What I did
+
+All changes are on branch `hafiy/M4-Collection-Scheduling-and-Assignment` (pushed, not merged into `main` yet). Committed just after midnight, so the commit time shows 24/12.
+
+| Time | Commit | Change |
+|---|---|---|
+| — | (setup) | **Brought my branch up to date with `main`** (21 commits: use case descriptions, new use case diagram, ERD and architecture images, references check, Aidan's trackers). |
+| 00:26 | [`e7ccec2`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/e7ccec2) | **Risk table updated to Week 7.** Column renamed "Status (Week 7)". R2 changed to Reduced (MS3 met on 20/12/2026); R1, R3, R4 and R5 updated; R9 now says the diagrams are PNG but the 26 wireframes are still SVG and need exporting before the PDF. |
+| 00:26 | [`e7ccec2`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/e7ccec2) | **AI tracker (Section 9).** New Week 2 entry (understanding the assignment), Week 6 entry (Part I progress check) and Week 7 entry (final check before submission). Week 5 now covers one task only (getting the project running), and its question 4 wording was fixed to match question 5. Comments and ticks filled in for Weeks 2, 3, 5, 6 and 7. |
+| 00:26 | [`e7ccec2`](https://github.com/KeemHEHE/-CSE6214-Software-Engineering-/commit/e7ccec2) | **Revision history row 0.20** added and cover page version changed to 0.20 (23/12/2026). |
+
+
+### Still to tell the group
+
+- Everyone: my Week 7 changes are on my branch; I need to open a pull request so they reach `main` before Friday's proofread.
+
+---
+
 ## Saturday 19/12/2026 (Week 6), Hafiy
 
 ### What I did

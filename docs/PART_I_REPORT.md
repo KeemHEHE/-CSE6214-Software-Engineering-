@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.19 (draft) / 22/12/2026
+- **Version:** 0.20 (draft) / 23/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -62,6 +62,7 @@
 | 0.17 | 22/12/2026 | Adam | Adam's AI tracker entries for Weeks 4 and 7 added to Section 9, and the Week 6 reflection completed. Cover page version updated. |
 | 0.18 | 22/12/2026 | Adam | ERD (4.1) redrawn as an image in crow's-foot notation, replacing the Mermaid version. Same 11 entities, columns and 20 relationships; nullable and unique columns marked, and enum values moved to a table under the diagram. Source in `docs/diagrams/`. |
 | 0.19 | 22/12/2026 | Adam | References checked: Mermaid now cited in Section 1.6, and the old draw.io note removed from Section 8. |
+| 0.20 | 23/12/2026 | Hafiy | Risk register updated to Week 7: R2 reduced (MS3 met), status of R1, R3, R4, R5 and R9 updated (diagrams are now PNG; wireframes still to be exported to PNG for the PDF). Hafiy's Week 5 tracker entry now covers only getting the project running, and a new Week 6 entry covers the Part I progress check. New Week 2 entry (understanding the assignment) and Week 7 entry (final check before submission); comments added to Weeks 2, 3, 5 and 6. |
 
 ---
 
@@ -192,17 +193,17 @@ gantt
 
 **Project risks**
 
-| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 6) |
+| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 7) |
 |---|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active. |
-| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Open. Design is almost complete for MS3 (20/12/2026): ERD, architecture and all 13 wireframes are done. Week 7 is kept for review and PDF export. |
-| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Open. Changes since MS2 are logged in the Revision History. |
-| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches per module are in use. On 16/12/2026 two pull requests based on old copies of the report (PR #2, PR #4) were closed without merging so they did not undo newer work; members now pull `main` before starting. |
-| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11. |
+| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #10). |
+| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Reduced. MS3 was met on 20/12/2026: the ERD, architecture and all 13 wireframes were done, and the last use case descriptions followed on 21/12/2026. Week 7 is kept for proofreading, PDF export and submission on 27/12/2026. |
+| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Open. No requirement changes in Week 7 apart from dropping the student survey (see R7); every change is logged in the Revision History. |
+| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and the Week 7 pull requests (PR #8 to PR #10) were reviewed and merged into `main`. |
+| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11 in Part II. |
 | R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
 | R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
 | R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
-| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | New in Week 6. |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD and architecture diagram are now PNG images. The 26 wireframe images are still SVG: export them to PNG and check every page of the PDF before submitting on 27/12/2026. |
 
 ---
 
@@ -1034,6 +1035,39 @@ Tick all that apply and add comments below.
 **Comments:**
 > Next time I will check our progress earlier.
 
+### AI Thought Partner Tracker — Week 2 (Hafiy)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 20/11/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Understand the work given to me before starting anything: the project description, the Part I report template and my role in the group (Collection Worker actor, M4 Collection Scheduling and Assignment, UC-09 to UC-12, OPT-04, and the Gantt chart, wireframes and navigation flow). I used AI because the brief is long and uses many software engineering terms, and I wanted to be sure I understood what was expected of me before I began.
+
+**2. What prompt(s) did you use?**
+> Asked the AI to explain the assignment and the parts given to me in simple words: what my module and use cases cover, what each of my diagrams needs to show, and what I have to deliver for Part I. (Paraphrased.)
+
+**3. What did the AI tool say?**
+> It summarised the project brief, explained what the M4 module and my use cases (scheduling collections, assigning tasks, and the worker viewing and completing tasks) involve, and explained what a Gantt chart, wireframes and a navigation flow are and how they are marked in the report.
+
+**4. What did you think of the output?**
+> It was helpful because it explained the assignment in simple words, so I understood what my module, use cases and diagrams were about before I started. I still had to read the project description and the template myself to check that the explanation matched what the lecturer asked for.
+
+**5. What did you do with the output?**
+> I used the explanation to plan my part of Part I and to know which report sections, use cases and diagrams I am responsible for before starting work in Week 3.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Using AI at the start saved me time because I did not have to guess what each part of the assignment meant. Next time I want to ask more specific questions, for example about how each part is marked, so the answers are more useful.
+
 ### AI Thought Partner Tracker — Week 3 (Hafiy)
 
 | Tutorial & Group Name | Date |
@@ -1065,7 +1099,7 @@ Tick all that apply and add comments below.
 - [ ] I relied too much on the AI
 
 **Comments:**
->
+> Letting the AI run the Git commands was fast, but I learned that I still need to understand what each command does, especially which branch I am on, so I do not push to `main` by mistake. I now check my branch before I start working.
 
 ### AI Thought Partner Tracker — Week 5 (Hafiy)
 
@@ -1074,22 +1108,19 @@ Tick all that apply and add comments below.
 | TT6L / G03 | 09/12/2026 |
 
 **1. What was the task, and why did you decide to use AI to help?**
-> Three tasks. (a) Get the project code running on my laptop: the server would not install. (b) Check my own Part I progress against my assigned sections, use cases and diagrams. 
+> Get the project code running on my laptop: the server would not install.
 
 **2. What prompt(s) did you use?**
-> "Can you install what is needed to run this software smoothly?"<br>
-> "As member number 4, can you do a checklist of what I have already done and what has not been done yet, so that I know my progress for Part I?"<br>
-> 
+> "Can you install what is needed to run this software smoothly?"
 
 **3. What did the AI tool say?**
-> (a) The server package `better-sqlite3` has no ready-made Windows build for our version, so it needs a C++ compiler. It offered two fixes (downgrade the package, or install Visual Studio Build Tools); I chose the Build Tools so the shared package version stays the same. It also explained two PowerShell errors (`&&` is not supported in Windows PowerShell 5.1, and the script execution policy blocks `npm`).<br>
-> (b) A checklist showing my 1.6 schedule, M4 FRs, UC-10 and UC-12, navigation flow and wireframes were done, and listing what was left: commit my work, match the use case table format, update the Gantt chart and risks, fix the MySQL/SQLite mismatch, redraw the wireframes and write my own tracker entries.<br>
+> The server package `better-sqlite3` has no ready-made Windows build for our version, so it needs a C++ compiler. It offered two fixes (downgrade the package, or install Visual Studio Build Tools); I chose the Build Tools so the shared package version stays the same. It also explained two PowerShell errors (`&&` is not supported in Windows PowerShell 5.1, and the script execution policy blocks `npm`).<br>
 
 **4. What did you think of the output?**
-> it was really helpful i was confius as to why i cant run the project becouse i have install all the software, i ask ai its say that i need an older version of the software becouse im on a windows 11 system. it was really easy and nice knowing that it help me fix it without any headache.<br>
+> It was really helpful. I was confused about why I could not run the project, because I had already installed all the software. The AI explained that on Windows 11 the database package needs extra build tools (a C++ compiler) to install, and gave me the choice of an older package version or installing the Build Tools. It was easy and nice that it helped me fix it without any headache.
 
 **5. What did you do with the output?**
-> I installed the Build Tools so the shared package version stays the same, and used the checklist as my to-do list: I matched UC-09 and UC-11 to the group's table format, updated the Gantt chart and risks, changed MySQL to SQLite to match the code, redrew the wireframes and added my tracker entries. I committed the work and merged it into `main` through PR #5.
+> I installed the Build Tools so the shared package version stays the same, and in PowerShell I used `;` instead of `&&` and `npm.cmd` (later the RemoteSigned execution policy). After that, both the server and the client started with `npm run dev`, and I could log in to the app on my laptop.
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
@@ -1101,7 +1132,73 @@ Tick all that apply and add comments below.
 - [ ] I relied too much on the AI
 
 **Comments:**
->
+> The AI found the real cause of the install error quickly and gave me two options to choose from, which helped me make the decision myself instead of just following it. I learned that some Windows problems need extra tools, and how to work around PowerShell errors.
+
+### AI Thought Partner Tracker — Week 6 (Hafiy)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 19/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Check my own Part I progress against my assigned sections, use cases and diagrams.
+
+**2. What prompt(s) did you use?**
+> "Check my parts of the assignment for report 1, is there anything missing?"
+
+**3. What did the AI tool say?**
+> A checklist of my parts. Done: section 1.6, the M4 requirements, UC-09 to UC-12, the navigation flow and Wireframes 1–8 in laptop and iPhone versions. Missing or out of date: no wireframes for Log In and Register, User Management, Campus Map, Points and Bins, and Notifications; the risk table still at Week 5; the Gantt "Wireframes" bar not marked done; MS3 due the next day (20/12/2026); and blank comments in my tracker entries.
+
+**4. What did you think of the output?**
+> It was useful because it showed me clearly what I had already finished and what was still missing, so I did not have to go through the whole report by myself. The list of missing wireframes was the most helpful part because MS3 was due the next day. I checked each point against the report before acting on it.
+
+**5. What did you do with the output?**
+> I added Wireframes 9 to 13 (laptop and iPhone versions) so every screen in the navigation flow has one, marked the Wireframes bar done on the Gantt chart, and updated the risk table to Week 6 with a new risk R9. I committed the work to my branch and it was merged into `main`.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [ ] I want to get better at prompting
+- [ ] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> The checklist helped me finish the missing wireframes before the MS3 deadline. It worked best when I compared its list with the report myself, because a checklist is only useful if it matches what is really in the document.
+
+### AI Thought Partner Tracker — Week 7 (Hafiy)
+
+| Tutorial & Group Name | Date |
+|---|---|
+| TT6L / G03 | 23/12/2026 |
+
+**1. What was the task, and why did you decide to use AI to help?**
+> Double-check my parts of the Part I report before we submit on 27/12/2026, so there are no missing or out-of-date items. I used AI because the report is long and has been changed by all four members, and I wanted a second check against the group's to-do list.
+
+**2. What prompt(s) did you use?**
+> Shared the group's "Not done yet" list and asked "Is this true?"
+
+**3. What did the AI tool say?**
+> It checked each item on the list against the latest report on `main` and confirmed it: my tracker entries were missing for some weeks, the comments in Weeks 3 and 5 were blank, Week 5 said "three tasks" but listed two, and the risk table was still at Week 6. It also pointed out that my branch was 21 commits behind `main`, and that the wireframe images were still SVG and needed exporting to PNG for the PDF (risk R9).
+
+**4. What did you think of the output?**
+> It was helpful because it checked every item on the list against the latest report instead of me reading the whole document again. It also found things the list did not mention, like my branch being behind `main` and the Week 5 answers not matching each other, which I would probably have missed.
+
+**5. What did you do with the output?**
+> I updated my branch from `main`, split my Week 5 tracker entry so each week covers one task, added my missing tracker entries and filled in the blank comments. I kept the changes on my branch without pushing so I could check them first.
+
+**6. Reflect on the process.**
+Tick all that apply and add comments below.
+
+- [x] I feel like I learned more deeply by using AI
+- [x] I want to get better at prompting
+- [x] I had to do a lot of my own thinking
+- [ ] I'm not sure how to tell when the AI tool is wrong
+- [ ] I relied too much on the AI
+
+**Comments:**
+> Doing a final check with AI before submitting gave me more confidence that my parts are complete and consistent. I learned that it is better to update my branch from `main` before editing, and to review the changes myself before pushing, so that nothing goes wrong right before the deadline.
 
 ### AI Thought Partner Tracker — Week 6 (Tian Yang)
 
