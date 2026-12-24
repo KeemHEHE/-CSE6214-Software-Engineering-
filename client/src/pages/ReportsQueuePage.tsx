@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api } from '../api';
+import { api, photoUrl } from '../api';
 import type { RecyclingPoint, WasteReport, ReportDetail, StatusLogEntry } from '../api';
 import { binCode, label, titleCase } from '../format';
 
@@ -186,7 +186,7 @@ export function ReportsQueuePage() {
           </p>
           <p>“{detail.description}”</p>
           <div className="panel" style={{ textAlign: 'center' }}>
-            {detail.photo_path ? `Photo: ${detail.photo_path}` : '[ no photo ]'}
+            {detail.photo_path ? <img src={photoUrl(detail.photo_path)} alt="Report" style={{ maxWidth: '100%', maxHeight: 200 }} /> : '[ no photo ]'}
           </div>
           {detail.duplicate_of_id && <p>Duplicate of report #{detail.duplicate_of_id}</p>}
 

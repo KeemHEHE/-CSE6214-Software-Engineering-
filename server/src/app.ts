@@ -1,4 +1,5 @@
 import express from 'express';
+import path from 'path';
 import cors from 'cors';
 import { authRouter } from './modules/auth/auth.routes';
 import { usersRouter } from './modules/users/users.routes';
@@ -12,7 +13,8 @@ export function createApp() {
   const app = express();
 
   app.use(cors());
-  app.use(express.json());
+  app.use(express.json({ limit: '8mb' })); // reports carry an optional photo as a base64 data URL
+  app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
   app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 

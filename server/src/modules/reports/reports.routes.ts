@@ -1,6 +1,9 @@
 // M3 Waste Reporting and Collection Management: UC-07, UC-08, UC-13.
 // Also owns OPT-01 (rewards and leaderboard), per the subsystem ownership table.
 import { Router } from 'express';
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
 import { db } from '../../db';
 import { requireAuth, requireRole } from '../../middleware/auth';
 
@@ -53,33 +56,74 @@ export const resolveReport = db.transaction((reportId: number, changedBy: number
   return true;
 });
 
+const CATEGORIES = ['FULL_BIN', 'OVERFLOW', 'DAMAGED_BIN', 'CONTAMINATION', 'ILLEGAL_DUMPING', 'OTHER'];
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+export const UPLOAD_DIR = path.join(__dirname, '..', '..', '..', 'uploads');
+
+// NFR-04: JPG or PNG only, at most 5 MB. The file arrives as a data URL; the type is checked from the bytes, not the label.
+function savePhoto(dataUrl: string): { path?: string; error?: string } {
+  const m = /^data:image\/(jpeg|jpg|png);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+  if (!m) return { error: 'Photo must be a JPG or PNG image' };
+  const bytes = Buffer.from(m[2], 'base64');
+  if (bytes.length > MAX_PHOTO_BYTES) return { error: 'Photo must be 5 MB or smaller' };
+  const isPng = bytes.length > 8 && bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  const isJpg = bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (!isPng && !isJpg) return { error: 'Photo must be a JPG or PNG image' };
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  const name = `${crypto.randomBytes(12).toString('hex')}.${isPng ? 'png' : 'jpg'}`;
+  fs.writeFileSync(path.join(UPLOAD_DIR, name), bytes);
+  return { path: `/uploads/${name}` };
+}
+
 // FR-13, FR-18: submit a report, warning on likely duplicates.
 reportsRouter.post('/', requireAuth, requireRole('STUDENT_STAFF'), (req, res) => {
-  const { point_id, bin_id, category, description, photo_path, confirmDuplicate } = req.body;
+  const { point_id, bin_id, category, description, photo, confirmDuplicate } = req.body ?? {};
+
+  // E2: category is required; also validate the rest before anything is stored.
+  if (!CATEGORIES.includes(category)) return res.status(400).json({ error: 'Choose a category', field: 'category' });
+  const text = typeof description === 'string' ? description.trim() : '';
+  if (text.length > 500) return res.status(400).json({ error: 'Description must be 500 characters or fewer', field: 'description' });
+  const point = db.prepare('SELECT point_id FROM RECYCLING_POINT WHERE point_id = ? AND is_active = 1').get(point_id);
+  if (!point) return res.status(400).json({ error: 'Choose a recycling point', field: 'point_id' });
+  if (bin_id) {
+    const bin = db.prepare('SELECT 1 FROM BIN WHERE bin_id = ? AND point_id = ? AND is_active = 1').get(bin_id, point_id);
+    if (!bin) return res.status(400).json({ error: 'That bin does not belong to the chosen point', field: 'bin_id' });
+  }
 
   if (bin_id && !confirmDuplicate) {
     const existing = db
       .prepare(
-        `SELECT report_id FROM WASTE_REPORT
+        `SELECT report_id, category, created_at FROM WASTE_REPORT
          WHERE bin_id = ? AND category = ?
            AND status IN ('SUBMITTED', 'UNDER_REVIEW', 'ASSIGNED')
-           AND created_at >= datetime('now', '-1 day')`
+           AND created_at >= datetime('now', '-1 day')
+         ORDER BY created_at DESC`
       )
-      .get(bin_id, category) as { report_id: number } | undefined;
+      .get(bin_id, category) as { report_id: number; category: string; created_at: string } | undefined;
 
     if (existing) {
       return res.status(409).json({
         error: 'A similar open report already exists for this bin in the last 24 hours',
         existingReportId: existing.report_id,
+        existingCreatedAt: existing.created_at,
+        duplicate: true,
       });
     }
+  }
+
+  // E1: a bad photo rejects the report with a message; the form keeps the other fields.
+  let photoPath: string | null = null;
+  if (photo) {
+    const saved = savePhoto(String(photo));
+    if (saved.error) return res.status(400).json({ error: saved.error, field: 'photo' });
+    photoPath = saved.path!;
   }
 
   const result = db
     .prepare(
       'INSERT INTO WASTE_REPORT (reporter_id, point_id, bin_id, category, description, photo_path) VALUES (?, ?, ?, ?, ?, ?)'
     )
-    .run(req.user!.id, point_id, bin_id ?? null, category, description, photo_path ?? null);
+    .run(req.user!.id, point_id, bin_id ?? null, category, text, photoPath);
 
   const reportId = Number(result.lastInsertRowid);
   logStatusChange(reportId, null, 'SUBMITTED', req.user!.id);
@@ -93,14 +137,25 @@ reportsRouter.post('/', requireAuth, requireRole('STUDENT_STAFF'), (req, res) =>
 // FR-15: reporters view their own reports; officers/admin view all.
 reportsRouter.get('/', requireAuth, (req, res) => {
   const { role, id } = req.user!;
-  const reports =
-    role === 'STUDENT_STAFF'
-      ? db.prepare('SELECT * FROM WASTE_REPORT WHERE reporter_id = ? ORDER BY created_at DESC').all(id)
-      : db.prepare('SELECT * FROM WASTE_REPORT ORDER BY created_at DESC').all();
+  const reports = db
+    .prepare(
+      `SELECT r.*, p.name AS point_name, b.waste_type AS bin_waste_type,
+              (SELECT SUM(points) FROM REWARD_TRANSACTION rt WHERE rt.report_id = r.report_id) AS points_earned
+       FROM WASTE_REPORT r
+       JOIN RECYCLING_POINT p ON p.point_id = r.point_id
+       LEFT JOIN BIN b ON b.bin_id = r.bin_id
+       ${role === 'STUDENT_STAFF' ? 'WHERE r.reporter_id = ?' : ''}
+       ORDER BY r.created_at DESC, r.report_id DESC`
+    )
+    .all(...(role === 'STUDENT_STAFF' ? [id] : []));
   res.json(reports);
 });
 
 reportsRouter.get('/:id/history', requireAuth, (req, res) => {
+  if (req.user!.role === 'STUDENT_STAFF') {
+    const own = db.prepare('SELECT 1 FROM WASTE_REPORT WHERE report_id = ? AND reporter_id = ?').get(req.params.id, req.user!.id);
+    if (!own) return res.status(404).json({ error: 'Report not found' });
+  }
   const history = db
     .prepare(
       `SELECT l.*, u.name AS changed_by_name
@@ -230,28 +285,52 @@ reportsRouter.patch('/:id/mark-duplicate', requireAuth, requireRole('OFFICER', '
   res.json({ markedDuplicate: true });
 });
 
-// OPT-01: leaderboard of reward points by reporter.
-reportsRouter.get('/leaderboard', requireAuth, (_req, res) => {
-  const leaderboard = db
+// OPT-01: leaderboard, ranked by summing REWARD_TRANSACTION (no stored total). ?period=month|all.
+// Only display names are returned, never emails or student IDs.
+reportsRouter.get('/leaderboard', requireAuth, (req, res) => {
+  const month = req.query.period === 'month';
+  const rows = db
     .prepare(
-      `SELECT u.user_id, u.name, COALESCE(SUM(rt.points), 0) AS total_points
+      `SELECT u.user_id, u.name,
+              COALESCE(SUM(rt.points), 0) AS total_points,
+              COUNT(rt.txn_id) AS reports_resolved
        FROM USER u
        LEFT JOIN REWARD_TRANSACTION rt ON rt.user_id = u.user_id
-       WHERE u.role = 'STUDENT_STAFF'
+         ${month ? "AND rt.created_at >= date('now', 'start of month')" : ''}
+       WHERE u.role = 'STUDENT_STAFF' AND u.status = 'ACTIVE'
        GROUP BY u.user_id
-       ORDER BY total_points DESC
-       LIMIT 20`
+       HAVING total_points > 0 OR u.user_id = ?
+       ORDER BY total_points DESC, u.name`
     )
-    .all();
-  res.json(leaderboard);
+    .all(req.user!.id) as { user_id: number; name: string; total_points: number; reports_resolved: number }[];
+
+  // Equal points share a rank.
+  const ranked = rows.map((r) => ({
+    ...r,
+    rank: rows.findIndex((x) => x.total_points === r.total_points) + 1,
+    is_me: r.user_id === req.user!.id,
+  }));
+  const me = ranked.find((r) => r.is_me) ?? null;
+  const ahead = me ? [...new Set(ranked.filter((r) => r.total_points > me.total_points).map((r) => r.total_points))] : [];
+  const nextPoints = ahead.length ? Math.min(...ahead) : null;
+  res.json({
+    entries: ranked.slice(0, 20).map(({ user_id, ...rest }) => ({ ...rest, user_id: rest.is_me ? user_id : undefined })),
+    me: me && {
+      rank: me.rank,
+      total_points: me.total_points,
+      reports_resolved: me.reports_resolved,
+      reports_to_next_rank: nextPoints === null ? null : Math.ceil((nextPoints - me.total_points) / REWARD_POINTS_PER_RESOLVED_REPORT),
+    },
+  });
 });
 
 // UC-13: report detail for review, with reporter, point and bin names.
 // Declared after /leaderboard so '/:id' does not shadow it.
-reportsRouter.get('/:id', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, res) => {
+reportsRouter.get('/:id', requireAuth, (req, res) => {
   const report = db
     .prepare(
-      `SELECT r.*, u.name AS reporter_name, p.name AS point_name, b.waste_type AS bin_waste_type
+      `SELECT r.*, u.name AS reporter_name, p.name AS point_name, b.waste_type AS bin_waste_type,
+              (SELECT SUM(points) FROM REWARD_TRANSACTION rt WHERE rt.report_id = r.report_id) AS points_earned
        FROM WASTE_REPORT r
        JOIN USER u ON u.user_id = r.reporter_id
        JOIN RECYCLING_POINT p ON p.point_id = r.point_id
@@ -259,6 +338,9 @@ reportsRouter.get('/:id', requireAuth, requireRole('OFFICER', 'ADMIN'), (req, re
        WHERE r.report_id = ?`
     )
     .get(req.params.id);
-  if (!report) return res.status(404).json({ error: 'Report not found' });
+  // A student can only open their own report.
+  if (!report || (req.user!.role === 'STUDENT_STAFF' && (report as { reporter_id: number }).reporter_id !== req.user!.id)) {
+    return res.status(404).json({ error: 'Report not found' });
+  }
   res.json(report);
 });

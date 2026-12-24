@@ -21,7 +21,7 @@ function targetFor(n: Notification, role: Role): string {
       return isStaff ? '/tasks' : '/';
     case 'report_resolved':
     case 'report_rejected':
-      return '/reporter';
+      return '/my-reports';
     case 'new_report':
     case 'escalation':
       return isStaff ? '/reports' : '/';

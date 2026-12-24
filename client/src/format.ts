@@ -50,3 +50,20 @@ export function prettyDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
   return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 }
+
+export const reportCode = (id: number) => `R-${id}`;
+
+// "07/01 09:15" as in the history lists of the wireframes.
+export function shortDateTime(value: string): string {
+  const d = parseDbTime(value);
+  if (Number.isNaN(d.getTime())) return value;
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+export function hoursAgo(value: string): string {
+  const mins = Math.max(0, Math.round((Date.now() - parseDbTime(value).getTime()) / 60000));
+  if (mins < 60) return `${mins} minute${mins === 1 ? '' : 's'} ago`;
+  const h = Math.round(mins / 60);
+  return `${h} hour${h === 1 ? '' : 's'} ago`;
+}

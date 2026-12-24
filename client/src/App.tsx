@@ -5,7 +5,11 @@ import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { VerifyPage } from './pages/VerifyPage';
-import { ReporterDashboard } from './pages/ReporterDashboard';
+import { ReportProblemPage } from './pages/ReportProblemPage';
+import { MyReportsPage } from './pages/MyReportsPage';
+import { LeaderboardPage } from './pages/LeaderboardPage';
+import { RecyclingPointsPage } from './pages/RecyclingPointsPage';
+import { MapPage } from './pages/MapPage';
 import { WorkerDashboard } from './pages/WorkerDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { SchedulesPage } from './pages/SchedulesPage';
@@ -42,11 +46,52 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/reporter" element={<Navigate to="/my-reports" replace />} />
             <Route
-              path="/reporter"
+              path="/my-reports"
               element={
                 <ProtectedRoute roles={['STUDENT_STAFF']}>
-                  <ReporterDashboard />
+                  <MyReportsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-reports/:id"
+              element={
+                <ProtectedRoute roles={['STUDENT_STAFF']}>
+                  <MyReportsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/report"
+              element={
+                <ProtectedRoute roles={['STUDENT_STAFF']}>
+                  <ReportProblemPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/leaderboard"
+              element={
+                <ProtectedRoute roles={['STUDENT_STAFF']}>
+                  <LeaderboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/recycling-points"
+              element={
+                <ProtectedRoute>
+                  <RecyclingPointsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/map"
+              element={
+                <ProtectedRoute>
+                  <MapPage />
                 </ProtectedRoute>
               }
             />

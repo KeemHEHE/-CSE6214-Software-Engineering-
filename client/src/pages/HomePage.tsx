@@ -2,7 +2,7 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 
 const ROLE_HOME: Record<string, string> = {
-  STUDENT_STAFF: '/reporter',
+  STUDENT_STAFF: '/my-reports',
   WORKER: '/worker',
   OFFICER: '/dashboard',
   ADMIN: '/dashboard',

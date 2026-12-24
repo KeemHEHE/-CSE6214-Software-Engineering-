@@ -1,4 +1,17 @@
 const API_BASE = 'http://localhost:4000/api';
+// Uploaded photos are served from the server root, not under /api.
+export const photoUrl = (path: string) => `${API_BASE.replace(/\/api$/, '')}${path}`;
+
+// Carries the server's JSON body so pages can read fields such as `field` or `existingReportId`.
+export class ApiError extends Error {
+  status: number;
+  body: Record<string, unknown>;
+  constructor(message: string, status: number, body: Record<string, unknown>) {
+    super(message);
+    this.status = status;
+    this.body = body;
+  }
+}
 
 export type Role = 'STUDENT_STAFF' | 'WORKER' | 'OFFICER' | 'ADMIN';
 
@@ -19,7 +32,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(body.error || `Request failed with status ${res.status}`);
+    throw new ApiError(body.error || `Request failed with status ${res.status}`, res.status, body);
   }
 
   return res.json() as Promise<T>;
@@ -87,6 +100,7 @@ export const api = {
     bin_id?: number;
     category: string;
     description: string;
+    photo?: string;
     confirmDuplicate?: boolean;
   }) => request<{ reportId: number }>('/reports', { method: 'POST', body: JSON.stringify(data) }),
 
@@ -111,7 +125,9 @@ export const api = {
   createTaskFromReport: (reportId: number) =>
     request<{ taskId: number }>(`/reports/${reportId}/convert-to-task`, { method: 'POST', body: JSON.stringify({}) }),
 
-  getLeaderboard: () => request<LeaderboardEntry[]>('/reports/leaderboard'),
+  getLeaderboard: (period: 'month' | 'all') => request<LeaderboardResponse>(`/reports/leaderboard?period=${period}`),
+
+  getBinByQr: (qr: string) => request<Bin>(`/points/bins/qr/${encodeURIComponent(qr)}`),
 
   // M4
   createSchedule: (data: ScheduleInput) =>
@@ -268,6 +284,10 @@ export interface WasteReport {
   status: string;
   created_at: string;
   resolved_at: string | null;
+  photo_path?: string | null;
+  point_name?: string;
+  bin_waste_type?: string | null;
+  points_earned?: number | null;
 }
 
 export interface Schedule {
@@ -308,6 +328,7 @@ export interface StatusLogEntry {
   log_id: number;
   old_status: string | null;
   new_status: string;
+  changed_by: number | null;
   changed_by_name: string | null;
   changed_at: string;
 }
@@ -339,9 +360,16 @@ export interface Notification {
 }
 
 export interface LeaderboardEntry {
-  user_id: number;
   name: string;
   total_points: number;
+  reports_resolved: number;
+  rank: number;
+  is_me: boolean;
+}
+
+export interface LeaderboardResponse {
+  entries: LeaderboardEntry[];
+  me: { rank: number; total_points: number; reports_resolved: number; reports_to_next_rank: number | null } | null;
 }
 
 export interface MapPoint {

@@ -15,10 +15,18 @@ const ROLE_LABEL: Record<Role, string> = {
 // Top menu per role, following the wireframes (Section 6): officers and admins share one menu,
 // only admins see Users, workers get Today's Tasks and Upcoming, students get My Reports.
 const MENUS: Record<Role, { to: string; text: string; end?: boolean }[]> = {
-  STUDENT_STAFF: [{ to: '/reporter', text: 'My Reports' }],
+  STUDENT_STAFF: [
+    { to: '/my-reports', text: 'My Reports' },
+    { to: '/report', text: 'Report a Problem' },
+    { to: '/recycling-points', text: 'Recycling Points' },
+    { to: '/map', text: 'Map' },
+    { to: '/leaderboard', text: 'Leaderboard' },
+  ],
   WORKER: [
     { to: '/worker', text: "Today's Tasks", end: true },
     { to: '/worker/upcoming', text: 'Upcoming' },
+    { to: '/map', text: 'Map' },
+    { to: '/profile', text: 'Profile' },
   ],
   OFFICER: [
     { to: '/dashboard', text: 'Dashboard' },
@@ -26,6 +34,7 @@ const MENUS: Record<Role, { to: string; text: string; end?: boolean }[]> = {
     { to: '/tasks', text: 'Tasks' },
     { to: '/schedules', text: 'Schedules' },
     { to: '/points', text: 'Points & Bins' },
+    { to: '/map', text: 'Map' },
   ],
   ADMIN: [
     { to: '/dashboard', text: 'Dashboard' },
@@ -33,6 +42,7 @@ const MENUS: Record<Role, { to: string; text: string; end?: boolean }[]> = {
     { to: '/tasks', text: 'Tasks' },
     { to: '/schedules', text: 'Schedules' },
     { to: '/points', text: 'Points & Bins' },
+    { to: '/map', text: 'Map' },
     { to: '/admin', text: 'Users' },
   ],
 };
