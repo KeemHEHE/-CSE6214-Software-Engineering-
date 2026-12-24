@@ -388,7 +388,7 @@ def wf6_laptop():
         ["T-308", "Hostel Block A", "Rahman", ("pill", "ASSIGNED", NOTE), ("btn", "Reassign", False)],
         ["T-309", "Library Level 2", "Kumar", ("pill", "IN PROGRESS", MED), "🔒 Locked"],
     ])
-    s.mark(x + 652, y + 76, "Reassign is allowed only before the task starts; In Progress or Completed tasks are locked (A1, E1). Both workers are notified.")
+    s.mark(x + 652, y + 76, "A Missed task, or an Assigned task not yet started, can be reassigned; In Progress or Completed tasks are locked (A1, E1). Both workers are notified.")
     wx, wy = x + 700, y - 230
     s.rect(wx, wy, 310, 350, PANEL, LINE, 8)
     s.text(wx + 18, wy + 30, "Active workers", 14, 700)
@@ -772,7 +772,7 @@ def wf6_iphone():
             s.button(x + 224, y + 14, 90, "Reassign", False, 30)
         s.pill(x + 96, y + 48, st, col)
         y += 70
-    s.mark(x + 340, y - 70, "Reassign is allowed only before the task starts; In Progress or Completed tasks are locked (A1, E1). Both workers are notified.")
+    s.mark(x + 340, y - 70, "A Missed task, or an Assigned task not yet started, can be reassigned; In Progress or Completed tasks are locked (A1, E1). Both workers are notified.")
     s.notes_panel(930, 140, 370)
     s.save("wf6-task-assignment-iphone.svg")
 
@@ -1040,14 +1040,15 @@ def wf10_laptop():
     y += 42 * 6 + 20
     s.text(x, y, "5 of 128 users · page 1 of 26", 12, 400, MUTED)
     px, py = x + 750, y - 320
-    s.rect(px, py, 260, 396, PANEL, ACCENT, 8, 2)
+    s.rect(px, py, 260, 462, PANEL, ACCENT, 8, 2)
     s.text(px + 18, py + 32, "Create staff account", 15, 700)
     s.field(px + 18, py + 76, 224, "Full name", "Faizal Omar")
     s.field(px + 18, py + 142, 224, "MMU email", "faizal@mmu.edu.my")
-    s.field(px + 18, py + 208, 224, "Role", "Collection Worker", True)
-    s.field(px + 18, py + 274, 224, "Temporary password", "**********")
-    s.button(px + 18, py + 328, 224, "Create account", True)
-    s.text(px + 18, py + 382, "Students and staff register themselves.", 11, 400, MUTED)
+    s.field(px + 18, py + 208, 224, "Phone", "012-345 6789")
+    s.field(px + 18, py + 274, 224, "Role", "Collection Worker", True)
+    s.field(px + 18, py + 340, 224, "Temporary password", "**********")
+    s.button(px + 18, py + 394, 224, "Create account", True)
+    s.text(px + 18, py + 448, "Students and staff register themselves.", 11, 400, MUTED)
     s.mark(px + 238, py + 32, "The admin creates worker and officer accounts (FR-07). The admin sets a temporary password and gives it to the new user, who changes it in Profile (UC-03).")
     s.notes_panel(1120, 130, 350)
     s.save("wf10-user-management-laptop.svg")
@@ -1202,14 +1203,19 @@ def wf12_laptop():
     s.mark(px + 542, py + 110, "Name, building, floor or area, and map coordinates (FR-09). The coordinates place the point on the Campus Map (OPT-02) and in the suggested route order (OPT-04).")
     s.text(px + 18, py + 214, "Bins at this point", 14, 700)
     s.button(px + 412, py + 196, 100, "+ Add bin")
-    cols = [("Bin", 70), ("Waste type", 100), ("Capacity", 90), ("Fill status", 140), ("QR code", 94)]
+    cols = [("Bin", 55), ("Waste type", 75), ("Capacity", 62), ("Fill status", 118), ("QR code", 70), ("Actions", 114)]
     s.table(px + 18, py + 230, cols, [
-        ["B-021", "Paper", "120 L", ("pill", "FULL", MED), ("btn", "Print QR", False)],
-        ["B-022", "Plastic", "120 L", ("pill", "HALF", ACCENT), ("btn", "Print QR", False)],
-        ["B-023", "General", "240 L", ("pill", "OVERFLOWING", HIGH), ("btn", "Print QR", False)],
+        ["B-021", "Paper", "120 L", ("pill", "FULL", MED), ("btn", "Print QR", False), ""],
+        ["B-022", "Plastic", "120 L", ("pill", "HALF", ACCENT), ("btn", "Print QR", False), ""],
+        ["B-023", "General", "240 L", ("pill", "OVERFLOWING", HIGH), ("btn", "Print QR", False), ""],
     ], row_h=40)
+    for i in range(3):
+        ry = py + 230 + 40 * (i + 1)
+        s.button(px + 399, ry + 7, 36, "Edit", False, 26)
+        s.button(px + 439, ry + 7, 72, "Deactivate", False, 26)
     s.mark(px + 542, py + 290, "Each bin has a waste type, capacity in litres and fill status (FR-10). Workers update the fill status when they record a collection (FR-24).")
     s.mark(px + 542, py + 350, "Each bin has its own QR code to print and stick on the bin. Scanning it opens Report a Problem with this bin filled in (FR-11).")
+    s.mark(px + 542, py + 392, "Edit changes a bin's capacity or fill status. Deactivate retires a removed bin without deleting it (UC-06 A1, A2).")
     s.button(px + 18, py + 420, 150, "Deactivate point")
     s.button(px + 362, py + 420, 150, "Save", True)
     s.mark(px + 542, py + 437, "Save checks the required fields and the coordinates. Deactivating a point with active schedules asks the officer to confirm first.")
@@ -1250,18 +1256,22 @@ def wf12_iphone():
     s.text(x + 328, y, "+ Add bin", 13, 600, ACCENT, "end")
     y += 14
     for i, (bid, wt, st, col) in enumerate(BINS_L1):
-        s.rect(x, y, 328, 62, PANEL, LINE, 8)
+        s.rect(x, y, 328, 90, PANEL, LINE, 8)
         s.text(x + 14, y + 25, f"{bid} · {wt}", 14, 700)
         s.text(x + 14, y + 46, "120 L" if i < 2 else "240 L", 12, 400, MUTED)
         s.pill(x + 176 - (8 * len(st) + 16) + 60, y + 36, st, col)
         s.button(x + 244, y + 15, 72, "QR", False, 32)
+        s.button(x + 14, y + 56, 72, "Edit", False, 28)
+        s.button(x + 94, y + 56, 100, "Deactivate", False, 28)
         if i == 0:
             s.mark(x + 340, y + 31, "Each bin has a waste type, capacity and fill status (FR-10); workers update the fill status on collection (FR-24).")
         if i == 1:
             s.mark(x + 340, y + 31, "QR opens the bin's printable QR code. Scanning it opens Report a Problem with this bin filled in (FR-11).")
-        y += 70
+        if i == 2:
+            s.mark(x + 340, y + 68, "Edit changes capacity or fill status; Deactivate retires a removed bin without deleting it (UC-06 A1, A2).")
+        y += 98
     y += 6
-    s.button(x, y, 160, "Deactivate")
+    s.button(x, y, 160, "Deactivate point")
     s.button(x + 168, y, 160, "Save", True)
     s.notes_panel(930, 140, 370)
     s.save("wf12-points-and-bins-iphone.svg")

@@ -91,35 +91,49 @@
 <text x="861" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
 <text x="521" y="428" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Bins at this point</text>
 <text x="849" y="428" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#15803d" text-anchor="end">+ Add bin</text>
-<rect x="521" y="442" width="328" height="62" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<rect x="521" y="442" width="328" height="90" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
 <text x="535" y="467" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">B-021 · Paper</text>
 <text x="535" y="488" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">120 L</text>
 <rect x="709" y="464" width="48" height="20" rx="10" fill="#d9770622" stroke="#d97706" stroke-width="1"/>
 <text x="733.0" y="479" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#d97706" text-anchor="middle">FULL</text>
 <rect x="765" y="457" width="72" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
 <text x="801.0" y="478.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">QR</text>
+<rect x="535" y="498" width="72" height="28" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="571.0" y="517.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Edit</text>
+<rect x="615" y="498" width="100" height="28" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="665.0" y="517.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Deactivate</text>
 <circle cx="861" cy="473" r="11" fill="#2563eb" stroke="none"/>
 <text x="861" y="477" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-<rect x="521" y="512" width="328" height="62" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
-<text x="535" y="537" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">B-022 · Plastic</text>
-<text x="535" y="558" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">120 L</text>
-<rect x="709" y="534" width="48" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
-<text x="733.0" y="549" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">HALF</text>
-<rect x="765" y="527" width="72" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
-<text x="801.0" y="548.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">QR</text>
-<circle cx="861" cy="543" r="11" fill="#2563eb" stroke="none"/>
-<text x="861" y="547" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
-<rect x="521" y="582" width="328" height="62" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
-<text x="535" y="607" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">B-023 · General</text>
-<text x="535" y="628" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">240 L</text>
-<rect x="653" y="604" width="104" height="20" rx="10" fill="#dc262622" stroke="#dc2626" stroke-width="1"/>
-<text x="705.0" y="619" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">OVERFLOWING</text>
-<rect x="765" y="597" width="72" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
-<text x="801.0" y="618.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">QR</text>
-<rect x="521" y="658" width="160" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
-<text x="601.0" y="680.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Deactivate</text>
-<rect x="689" y="658" width="160" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
-<text x="769.0" y="680.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save</text>
+<rect x="521" y="540" width="328" height="90" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="535" y="565" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">B-022 · Plastic</text>
+<text x="535" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">120 L</text>
+<rect x="709" y="562" width="48" height="20" rx="10" fill="#15803d22" stroke="#15803d" stroke-width="1"/>
+<text x="733.0" y="577" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">HALF</text>
+<rect x="765" y="555" width="72" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="801.0" y="576.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">QR</text>
+<rect x="535" y="596" width="72" height="28" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="571.0" y="615.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Edit</text>
+<rect x="615" y="596" width="100" height="28" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="665.0" y="615.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Deactivate</text>
+<circle cx="861" cy="571" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="575" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="521" y="638" width="328" height="90" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="535" y="663" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">B-023 · General</text>
+<text x="535" y="684" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">240 L</text>
+<rect x="653" y="660" width="104" height="20" rx="10" fill="#dc262622" stroke="#dc2626" stroke-width="1"/>
+<text x="705.0" y="675" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">OVERFLOWING</text>
+<rect x="765" y="653" width="72" height="32" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="801.0" y="674.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">QR</text>
+<rect x="535" y="694" width="72" height="28" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="571.0" y="713.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Edit</text>
+<rect x="615" y="694" width="100" height="28" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="665.0" y="713.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Deactivate</text>
+<circle cx="861" cy="706" r="11" fill="#2563eb" stroke="none"/>
+<text x="861" y="710" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="521" y="742" width="160" height="34" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="601.0" y="764.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">Deactivate point</text>
+<rect x="689" y="742" width="160" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="769.0" y="764.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Save</text>
 <text x="930" y="140" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
 <circle cx="941" cy="166" r="11" fill="#2563eb" stroke="none"/>
 <text x="941" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
@@ -144,4 +158,9 @@
 <text x="962" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">QR opens the bin's printable QR code. Scanning it</text>
 <text x="962" y="424" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">opens Report a Problem with this bin filled in</text>
 <text x="962" y="442" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(FR-11).</text>
+<circle cx="941" cy="470" r="11" fill="#2563eb" stroke="none"/>
+<text x="941" y="474" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="962" y="474" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Edit changes capacity or fill status; Deactivate</text>
+<text x="962" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">retires a removed bin without deleting it (UC-06</text>
+<text x="962" y="510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">A1, A2).</text>
 </svg>

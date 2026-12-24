@@ -142,15 +142,16 @@
 <text x="1152" y="246" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">assigned at once.</text>
 <circle cx="1131" cy="274" r="11" fill="#2563eb" stroke="none"/>
 <text x="1131" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
-<text x="1152" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Reassign is allowed only before the task starts;</text>
-<text x="1152" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">In Progress or Completed tasks are locked (A1,</text>
-<text x="1152" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">E1). Both workers are notified.</text>
-<circle cx="1131" cy="342" r="11" fill="#2563eb" stroke="none"/>
-<text x="1131" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-<text x="1152" y="346" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only active workers are listed, with their task</text>
-<text x="1152" y="364" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">count for the day, so work can be balanced (E2).</text>
-<circle cx="1131" cy="392" r="11" fill="#2563eb" stroke="none"/>
-<text x="1131" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
-<text x="1152" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Assign sets the tasks to Assigned, logs the</text>
-<text x="1152" y="414" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">change and notifies the worker (FR-21, FR-29).</text>
+<text x="1152" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">A Missed task, or an Assigned task not yet</text>
+<text x="1152" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">started, can be reassigned; In Progress or</text>
+<text x="1152" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Completed tasks are locked (A1, E1). Both</text>
+<text x="1152" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">workers are notified.</text>
+<circle cx="1131" cy="360" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="364" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1152" y="364" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only active workers are listed, with their task</text>
+<text x="1152" y="382" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">count for the day, so work can be balanced (E2).</text>
+<circle cx="1131" cy="410" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="414" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1152" y="414" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Assign sets the tasks to Assigned, logs the</text>
+<text x="1152" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">change and notifies the worker (FR-21, FR-29).</text>
 </svg>
