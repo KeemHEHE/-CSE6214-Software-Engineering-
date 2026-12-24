@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.26 (draft) / 24/12/2026
+- **Version:** 0.27 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -69,6 +69,7 @@
 | 0.24 | 24/12/2026 | Adam | Risks R1, R3 and R4 updated; FR-29 and UC-12 now cover the notification to users who follow a collected point. |
 | 0.25 | 24/12/2026 | Adam | Rubric check: UC-01 and architecture diagram corrected for the Administrator role; risk owners and NFR priorities added; ERD relationship reasons and normalisation note added; unnumbered use cases explained; navigation flow split by role; Gantt wording corrected. |
 | 0.26 | 24/12/2026 | Adam | Added UC-18 View Recycling Points and Map (3.2.18, use case diagram, traceability), so FR-12 and OPT-02 have a use case for all actors; architecture diagram and subsystem table now show the reads between modules. |
+| 0.27 | 24/12/2026 | Adam | Figures and tables in Sections 1 to 7 numbered and captioned; progress note and risks R1 and R4 brought up to date. |
 
 ---
 
@@ -91,6 +92,8 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 ### 1.4 Scope and Exclusions
 
 **In scope (mandatory core modules)**
+
+*Table 1.1: In-scope modules and functions*
 
 | Module | Included functions |
 |---|---|
@@ -126,6 +129,8 @@ Reasons for this choice:
 
 **Work breakdown and responsibility**
 
+*Table 1.2: Work breakdown and responsibility*
+
 | WBS | Task | Owner | Week |
 |---|---|---|---|
 | 1.1 | Form group, agree on roles and tools (GitHub, WhatsApp) | All | 1–2 |
@@ -149,6 +154,8 @@ Reasons for this choice:
 
 **Milestones**
 
+*Table 1.3: Project milestones*
+
 | ID | Milestone | Date |
 |---|---|---|
 | MS1 | Group formed and roles agreed | 20/11/2026 |
@@ -161,7 +168,7 @@ Reasons for this choice:
 
 **Gantt chart**
 
-The Gantt chart and the navigation flow in Section 6 are drawn with Mermaid (Mermaid, n.d.).
+The Gantt chart (Figure 1.1) and the navigation flow in Section 6 are drawn with Mermaid (Mermaid, n.d.).
 
 ```mermaid
 gantt
@@ -195,16 +202,20 @@ gantt
     Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress or planned and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 14 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage one on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, and UC-17 was added on 24/12/2026 after the tutor's clarification. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+*Figure 1.1: Project Gantt chart, status at Week 7*
+
+**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress or planned and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 14 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage one on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, UC-17 was added on 24/12/2026 after the tutor's clarification, and UC-18 View Recycling Points and Map the same day after a coverage check. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
+*Table 1.4: Project risk register*
+
 | ID | Risk | Owner | Likelihood | Impact | Mitigation | Status (Week 7) |
 |---|---|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Adam | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #14). |
+| R1 | A member drops the course or stops contributing | Adam | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #17). |
 | R2 | Clashing deadlines from other courses near Weeks 6–7 | Hafiy | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Reduced. MS3 was met on 20/12/2026: the ERD, architecture and all 13 wireframes were done, and the last use case descriptions followed on 21/12/2026. Week 7 is kept for proofreading, PDF export and submission on 27/12/2026. |
 | R3 | Requirements change after tutor feedback | Adam | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Occurred in Week 7. The tutor's clarification on 24/12/2026 changed the Administrator role (FR-32, UC-17 added) and asked the group to define the reward point rules; the student survey was also dropped (see R7). The report was updated and every change is logged in the Revision History. |
-| R4 | Merge conflicts or lost work | Adam | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #14 have also been merged. |
+| R4 | Merge conflicts or lost work | Adam | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #17 have also been merged. |
 | R5 | Scope creep from Level 5 features | Tian Yang | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11 in Part II. |
 | R6 | Team members unfamiliar with chosen stack | Adam | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
 | R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | Aidan | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
@@ -227,6 +238,8 @@ EcoBin MMU supports five main business processes.
 On top of these core processes, the system adds the four Level 5 features from the project brief: reward points and a leaderboard for students whose reports are resolved (OPT-01), a campus map showing each point's bin and collection status (OPT-02), trend analysis of waste collected (OPT-03), and a suggested visiting order for each worker's daily tasks (OPT-04).
 
 ### 2.2 Actors
+
+*Table 2.1: Actors and their use cases*
 
 | Actor | Use Cases |
 |---|---|
@@ -258,6 +271,8 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 ### 3.1 Functional and Non-Functional Requirements
 
 **Functional requirements**
+
+*Table 3.1: Functional requirements*
 
 | Identifier | Description | Priority | Module |
 |---|---|---|---|
@@ -306,6 +321,8 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 
 **Non-functional requirements**
 
+*Table 3.2: Non-functional requirements*
+
 | Identifier | Category | Description | Priority |
 |---|---|---|---|
 | NFR-01 | Security | Passwords shall be stored as bcrypt hashes (cost factor 10 or higher), never in plain text. | M |
@@ -324,9 +341,11 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 
 **Use case diagram**
 
-The diagram uses standard UML use case notation: actors, use cases, a system boundary, and «include» and «extend» relationships (uml-diagrams.org, n.d.). Lines between actors and use cases are plain associations; only «include» and «extend» relationships have arrows.
+The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases, a system boundary, and «include» and «extend» relationships (uml-diagrams.org, n.d.). Lines between actors and use cases are plain associations; only «include» and «extend» relationships have arrows.
 
 ![Use case diagram for EcoBin MMU](diagrams/use-case-diagram.png)
+
+*Figure 3.1: Use case diagram*
 
 **Relationships shown**
 - **«include» Send Notification:** UC-02 Register Account (verification email), UC-07 Submit Waste Report, UC-10 Assign Collection Tasks, UC-12 Update Task and Record Collection, UC-13 Review and Resolve Reports, and Reset Password (reset link). Send Notification uses the Email Service, an external system outside the boundary.
@@ -336,6 +355,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 - All four actors are linked to UC-01 Log In. All use cases except UC-02 and Reset Password require the actor to be logged in.
 
 #### 3.2.1 UC-01 Log In
+
+*Table 3.3: Use case description: UC-01 Log In*
 
 | Field | | Details |
 |---|---|---|
@@ -350,6 +371,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.2 UC-07 Submit Waste Report
 
+*Table 3.4: Use case description: UC-07 Submit Waste Report*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-07** |
@@ -362,6 +385,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-04, NFR-05, NFR-07, NFR-08, NFR-09 |
 
 #### 3.2.3 UC-13 Review and Resolve Reports
+
+*Table 3.5: Use case description: UC-13 Review and Resolve Reports*
 
 | Field | | Details |
 |---|---|---|
@@ -376,6 +401,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.4 UC-10 Assign Collection Tasks
 
+*Table 3.6: Use case description: UC-10 Assign Collection Tasks*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-10** |
@@ -388,6 +415,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-05, NFR-06, NFR-09 |
 
 #### 3.2.5 UC-12 Update Task and Record Collection
+
+*Table 3.7: Use case description: UC-12 Update Task and Record Collection*
 
 | Field | | Details |
 |---|---|---|
@@ -402,6 +431,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.6 UC-09 Manage Collection Schedules
 
+*Table 3.8: Use case description: UC-09 Manage Collection Schedules*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-09** |
@@ -414,6 +445,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-03, NFR-09 |
 
 #### 3.2.7 UC-11 View Assigned Tasks
+
+*Table 3.9: Use case description: UC-11 View Assigned Tasks*
 
 | Field | | Details |
 |---|---|---|
@@ -428,6 +461,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.8 UC-08 Track Report Status
 
+*Table 3.10: Use case description: UC-08 Track Report Status*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-08** |
@@ -440,6 +475,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09 |
 
 #### 3.2.9 UC-02 Register Account
+
+*Table 3.11: Use case description: UC-02 Register Account*
 
 | Field | | Details |
 |---|---|---|
@@ -454,6 +491,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.10 UC-03 Manage Own Profile
 
+*Table 3.12: Use case description: UC-03 Manage Own Profile*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-03** |
@@ -466,6 +505,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
 
 #### 3.2.11 UC-04 Manage User Accounts
+
+*Table 3.13: Use case description: UC-04 Manage User Accounts*
 
 | Field | | Details |
 |---|---|---|
@@ -480,6 +521,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.12 UC-05 Manage Recycling Points
 
+*Table 3.14: Use case description: UC-05 Manage Recycling Points*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-05** |
@@ -492,6 +535,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-03, NFR-09 |
 
 #### 3.2.13 UC-06 Manage Bins
+
+*Table 3.15: Use case description: UC-06 Manage Bins*
 
 | Field | | Details |
 |---|---|---|
@@ -506,6 +551,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.14 UC-14 View Performance Dashboard
 
+*Table 3.16: Use case description: UC-14 View Performance Dashboard*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-14** |
@@ -518,6 +565,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-05, NFR-08 |
 
 #### 3.2.15 UC-15 Generate Performance Report
+
+*Table 3.17: Use case description: UC-15 Generate Performance Report*
 
 | Field | | Details |
 |---|---|---|
@@ -532,6 +581,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.16 UC-16 View Notifications
 
+*Table 3.18: Use case description: UC-16 View Notifications*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-16** |
@@ -545,6 +596,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 #### 3.2.17 UC-17 Monitor System Usage
 
+*Table 3.19: Use case description: UC-17 Monitor System Usage*
+
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-17** |
@@ -557,6 +610,8 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Non-functional requirements | | NFR-03, NFR-08 |
 
 #### 3.2.18 UC-18 View Recycling Points and Map
+
+*Table 3.20: Use case description: UC-18 View Recycling Points and Map*
 
 | Field | | Details |
 |---|---|---|
@@ -577,7 +632,13 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 
 ![Entity relationship diagram for EcoBin MMU](diagrams/erd-diagram.png)
 
+*Figure 4.1: Entity relationship diagram*
+
+The entities and relationships in Figure 4.1 are described in Tables 4.1 to 4.3.
+
 The diagram uses crow's-foot notation, with a key at the bottom. Columns of type `enum` accept only these values:
+
+*Table 4.1: Allowed values of enumerated columns*
 
 | Column | Allowed values |
 |---|---|
@@ -592,6 +653,8 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 | `SCHEDULE_DAY.day_of_week` | MON, TUE, WED, THU, FRI, SAT |
 
 ### 4.2 Entities
+
+*Table 4.2: Entities*
 
 | Entity | Description |
 |---|---|
@@ -610,6 +673,8 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 | STATUS_LOG | Audit trail of every status change on reports and tasks, with who made it and when (NFR-09). Used to compute average resolution time (FR-27). It has two nullable foreign keys, `report_id` and `task_id`, with exactly one set, so the database can enforce that every log row points to a real record. |
 
 **Relationships**
+
+*Table 4.3: Relationships and their reasons*
 
 | Relationship | Cardinality | Reason |
 |---|---|---|
@@ -651,11 +716,15 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 
 ## 5 High-level System Architecture
 
-EcoBin MMU uses a three-tier architecture, a form of the layered architectural style (Pressman and Maxim, 2020): a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a SQLite database.
+EcoBin MMU uses a three-tier architecture (Figure 5.1), a form of the layered architectural style (Pressman and Maxim, 2020): a React single-page application, a Node.js/Express REST API split into one module per subsystem, and a SQLite database.
 
 ![System architecture diagram for EcoBin MMU](diagrams/architecture-diagram.png)
 
+*Figure 5.1: System architecture*
+
 **Subsystem ownership and interaction**
+
+*Table 5.1: Subsystem ownership and interaction*
 
 | Subsystem | Owner | Provides | Uses |
 |---|---|---|---|
@@ -684,7 +753,7 @@ EcoBin MMU uses a three-tier architecture, a form of the layered architectural s
 
 **Navigation flow**
 
-The flow is split by role so that each part stays readable. After logging in, every role can also open **Notifications** and **Profile** from any page.
+The flow (Figures 6.1 to 6.5) is split by role so that each part stays readable. After logging in, every role can also open **Notifications** and **Profile** from any page.
 
 *Log in and registration:*
 
@@ -698,6 +767,8 @@ flowchart LR
     L -->|Admin| A1[User Management]
 ```
 
+*Figure 6.1: Navigation flow: Log in and registration*
+
 *Student/Staff:*
 
 ```mermaid
@@ -710,6 +781,8 @@ flowchart LR
     QR[Scan bin QR code] --> S2
 ```
 
+*Figure 6.2: Navigation flow: Student/Staff*
+
 *Collection Worker:*
 
 ```mermaid
@@ -717,6 +790,8 @@ flowchart LR
     W1[Today's Tasks] --> W2[Task Detail and Record Collection]
     W1 --> W3[Upcoming Tasks]
 ```
+
+*Figure 6.3: Navigation flow: Collection Worker*
 
 *Sustainability Officer:*
 
@@ -730,6 +805,8 @@ flowchart LR
     O1 --> MAP[Campus Map]
 ```
 
+*Figure 6.4: Navigation flow: Sustainability Officer*
+
 *Administrator:*
 
 ```mermaid
@@ -737,6 +814,8 @@ flowchart LR
     A1[User Management] --> A2[System Usage]
     A1 --> MAP[Campus Map]
 ```
+
+*Figure 6.5: Navigation flow: Administrator*
 
 The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 14 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, and system usage. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
@@ -746,9 +825,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 1: Report a Problem, laptop](wireframes/wf1-report-a-problem-laptop.png)
 
+*Figure 6.6: Wireframe 1: Report a Problem, laptop*
+
 *iPhone:*
 
 ![Wireframe 1: Report a Problem, iPhone](wireframes/wf1-report-a-problem-iphone.png)
+
+*Figure 6.7: Wireframe 1: Report a Problem, iPhone*
 
 **Wireframe 2: Reports Queue and Review (UC-13, Officer)**
 
@@ -756,9 +839,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 2: Reports Queue and Review, laptop](wireframes/wf2-reports-queue-laptop.png)
 
+*Figure 6.8: Wireframe 2: Reports Queue and Review, laptop*
+
 *iPhone:*
 
 ![Wireframe 2: Reports Queue and Review, iPhone](wireframes/wf2-reports-queue-iphone.png)
+
+*Figure 6.9: Wireframe 2: Reports Queue and Review, iPhone*
 
 **Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker)**
 
@@ -766,9 +853,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 3: Today's Tasks and Record Collection, laptop](wireframes/wf3-todays-tasks-laptop.png)
 
+*Figure 6.10: Wireframe 3: Today's Tasks and Record Collection, laptop*
+
 *iPhone:*
 
 ![Wireframe 3: Today's Tasks and Record Collection, iPhone](wireframes/wf3-todays-tasks-iphone.png)
+
+*Figure 6.11: Wireframe 3: Today's Tasks and Record Collection, iPhone*
 
 **Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer)**
 
@@ -776,9 +867,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 4: Performance Dashboard, laptop](wireframes/wf4-dashboard-laptop.png)
 
+*Figure 6.12: Wireframe 4: Performance Dashboard, laptop*
+
 *iPhone:*
 
 ![Wireframe 4: Performance Dashboard, iPhone](wireframes/wf4-dashboard-iphone.png)
+
+*Figure 6.13: Wireframe 4: Performance Dashboard, iPhone*
 
 **Wireframe 5: Collection Schedules (UC-09, Officer)**
 
@@ -786,9 +881,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 5: Collection Schedules, laptop](wireframes/wf5-schedules-laptop.png)
 
+*Figure 6.14: Wireframe 5: Collection Schedules, laptop*
+
 *iPhone:*
 
 ![Wireframe 5: Collection Schedules, iPhone](wireframes/wf5-schedules-iphone.png)
+
+*Figure 6.15: Wireframe 5: Collection Schedules, iPhone*
 
 **Wireframe 6: Task Assignment (UC-10, Officer)**
 
@@ -796,9 +895,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 6: Task Assignment, laptop](wireframes/wf6-task-assignment-laptop.png)
 
+*Figure 6.16: Wireframe 6: Task Assignment, laptop*
+
 *iPhone:*
 
 ![Wireframe 6: Task Assignment, iPhone](wireframes/wf6-task-assignment-iphone.png)
+
+*Figure 6.17: Wireframe 6: Task Assignment, iPhone*
 
 **Wireframe 7: My Reports and Report Detail (UC-08, OPT-01, Student/Staff)**
 
@@ -806,9 +909,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 7: My Reports and Report Detail, laptop](wireframes/wf7-my-reports-laptop.png)
 
+*Figure 6.18: Wireframe 7: My Reports and Report Detail, laptop*
+
 *iPhone:*
 
 ![Wireframe 7: My Reports and Report Detail, iPhone](wireframes/wf7-my-reports-iphone.png)
+
+*Figure 6.19: Wireframe 7: My Reports and Report Detail, iPhone*
 
 **Wireframe 8: Leaderboard (OPT-01, Student/Staff)**
 
@@ -816,9 +923,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 8: Leaderboard, laptop](wireframes/wf8-leaderboard-laptop.png)
 
+*Figure 6.20: Wireframe 8: Leaderboard, laptop*
+
 *iPhone:*
 
 ![Wireframe 8: Leaderboard, iPhone](wireframes/wf8-leaderboard-iphone.png)
+
+*Figure 6.21: Wireframe 8: Leaderboard, iPhone*
 
 **Wireframe 9: Log In, Register and Forgot Password (UC-01, UC-02, All users)**
 
@@ -826,9 +937,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 9: Log In, Register and Forgot Password, laptop](wireframes/wf9-login-register-laptop.png)
 
+*Figure 6.22: Wireframe 9: Log In, Register and Forgot Password, laptop*
+
 *iPhone:*
 
 ![Wireframe 9: Log In, Register and Forgot Password, iPhone](wireframes/wf9-login-register-iphone.png)
+
+*Figure 6.23: Wireframe 9: Log In, Register and Forgot Password, iPhone*
 
 **Wireframe 10: User Management (UC-04, Administrator)**
 
@@ -836,9 +951,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 10: User Management, laptop](wireframes/wf10-user-management-laptop.png)
 
+*Figure 6.24: Wireframe 10: User Management, laptop*
+
 *iPhone:*
 
 ![Wireframe 10: User Management, iPhone](wireframes/wf10-user-management-iphone.png)
+
+*Figure 6.25: Wireframe 10: User Management, iPhone*
 
 **Wireframe 11: Campus Map (UC-18, OPT-02, All users)**
 
@@ -846,9 +965,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 11: Campus Map, laptop](wireframes/wf11-campus-map-laptop.png)
 
+*Figure 6.26: Wireframe 11: Campus Map, laptop*
+
 *iPhone:*
 
 ![Wireframe 11: Campus Map, iPhone](wireframes/wf11-campus-map-iphone.png)
+
+*Figure 6.27: Wireframe 11: Campus Map, iPhone*
 
 **Wireframe 12: Recycling Points and Bins (UC-05, UC-06, Officer)**
 
@@ -856,9 +979,13 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 12: Recycling Points and Bins, laptop](wireframes/wf12-points-and-bins-laptop.png)
 
+*Figure 6.28: Wireframe 12: Recycling Points and Bins, laptop*
+
 *iPhone:*
 
 ![Wireframe 12: Recycling Points and Bins, iPhone](wireframes/wf12-points-and-bins-iphone.png)
+
+*Figure 6.29: Wireframe 12: Recycling Points and Bins, iPhone*
 
 **Wireframe 13: Notifications (UC-16, All users)**
 
@@ -866,18 +993,28 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 13: Notifications, laptop](wireframes/wf13-notifications-laptop.png)
 
+*Figure 6.30: Wireframe 13: Notifications, laptop*
+
 *iPhone:*
 
 ![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.png)
+
+*Figure 6.31: Wireframe 13: Notifications, iPhone*
 **Wireframe 14: System Usage (UC-17, Administrator)**
 
 *Laptop:*
 
 ![Wireframe 14: System Usage, laptop](wireframes/wf14-system-usage-laptop.png)
 
+*Figure 6.32: Wireframe 14: System Usage, laptop*
+
 *iPhone:*
 
 ![Wireframe 14: System Usage, iPhone](wireframes/wf14-system-usage-iphone.png)
+
+*Figure 6.33: Wireframe 14: System Usage, iPhone*
+
+*Table 6.1: Screens, use cases and owners*
 
 | Screen | Use cases | Owner |
 |---|---|---|
@@ -899,6 +1036,10 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 ---
 
 ## 7 Traceability and Consistency
+
+Table 7.1 links each requirement to its use case, data entity and screen.
+
+*Table 7.1: Requirements traceability*
 
 | Requirement | Use case | Data entity | Subsystem / screen |
 |---|---|---|---|
