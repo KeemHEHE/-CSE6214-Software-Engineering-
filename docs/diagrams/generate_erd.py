@@ -18,7 +18,6 @@ ENTITIES = {  # name: [(column, type, keys, note)]
         ('reset_token_hash', 'varchar', '', 'nullable'),
         ('reset_expires_at', 'datetime', '', 'nullable'),
         ('email_notify', 'boolean', '', ''),
-        ('last_login_at', 'datetime', '', 'nullable'),
         ('created_at', 'datetime', '', ''),
     ],
     'RECYCLING_POINT': [
@@ -100,9 +99,19 @@ ENTITIES = {  # name: [(column, type, keys, note)]
     'REWARD_TRANSACTION': [
         ('txn_id', 'int', 'PK', ''),
         ('user_id', 'int', 'FK', ''),
-        ('report_id', 'int', 'FK, UK', 'nullable, unique'),
+        ('report_id', 'int', 'FK, UK', 'unique'),
         ('points', 'int', '', ''),
         ('reason', 'varchar', '', ''),
+        ('created_at', 'datetime', '', ''),
+    ],
+    'LOGIN_LOG': [
+        ('login_id', 'int', 'PK', ''),
+        ('user_id', 'int', 'FK', ''),
+        ('logged_in_at', 'datetime', '', ''),
+    ],
+    'POINT_FOLLOW': [
+        ('user_id', 'int', 'PK, FK', ''),
+        ('point_id', 'int', 'PK, FK', ''),
         ('created_at', 'datetime', '', ''),
     ],
     'STATUS_LOG': [
@@ -116,13 +125,14 @@ ENTITIES = {  # name: [(column, type, keys, note)]
     ],
 }
 
-W,H=2100,1050
+W,H=2100,1180
 G='#b9b7ae'; T='#1f1f1f'; L='#6f6f6f'; B='#3b6fd4'; BF='#e8eef9'
 CW,HH,RH=300,36,26
 CX=[25+i*(CW+137) for i in range(5)]
-POS={'REWARD_TRANSACTION':(0,90),'NOTIFICATION':(0,385),'USER':(1,90),'STATUS_LOG':(1,650),
+POS={'REWARD_TRANSACTION':(0,90),'NOTIFICATION':(0,640),'USER':(1,90),'STATUS_LOG':(1,650),
      'WASTE_REPORT':(2,90),'COLLECTION_TASK':(2,565),'RECYCLING_POINT':(3,110),'COLLECTION_SCHEDULE':(3,700),
-     'BIN':(4,90),'COLLECTION_RECORD':(4,455),'SCHEDULE_DAY':(4,745)}
+     'BIN':(4,90),'COLLECTION_RECORD':(4,455),'SCHEDULE_DAY':(4,745),
+     'LOGIN_LOG':(0,370),'POINT_FOLLOW':(2,1020)}
 o=[]; a=o.append
 a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Inter, Roboto, sans-serif">')
 a('<rect width="100%" height="100%" fill="white"/>')
@@ -148,14 +158,14 @@ bx={n:box(n) for n in POS}
 Lf=lambda n:bx[n][0]; Tp=lambda n:bx[n][1]; Rt=lambda n:bx[n][2]; Bt=lambda n:bx[n][3]; Mx=lambda n:(bx[n][0]+bx[n][2])/2
 gap=lambda i:CX[i]+CW+137/2   # middle of the gap after column i
 rel([(Lf('USER'),190),(Rt('REWARD_TRANSACTION'),190)],'1','0M','earns',gap(0),178)
-rel([(Lf('USER'),425),(Rt('NOTIFICATION'),425)],'1','0M','receives',gap(0),413)
+rel([(Lf('USER'),450),(gap(0)+18,450),(gap(0)+18,720),(Rt('NOTIFICATION'),720)],'1','0M','receives',gap(0)-22,708)
 rel([(Rt('USER'),190),(Lf('WASTE_REPORT'),190)],'1','0M','submits',gap(1),178)
 rel([(Mx('USER'),Bt('USER')),(Mx('USER'),Tp('STATUS_LOG'))],'1','0M','makes change',Mx('USER')+14,(Bt('USER')+Tp('STATUS_LOG'))/2+6,'start')
 rel([(Rt('USER'),470),(gap(1)+22,470),(gap(1)+22,640),(Lf('COLLECTION_TASK'),640)],'01','0M','is assigned',gap(1)+32,515,'start')
 rel([(Lf('WASTE_REPORT'),400),(gap(1)-22,400),(gap(1)-22,700),(Rt('STATUS_LOG'),700)],'01','0M','has history',gap(1)-5,388)
 rel([(Lf('COLLECTION_TASK'),810),(Rt('STATUS_LOG'),810)],'01','0M','has history',gap(1),798)
-rel([(Lf('USER'),470),(gap(0),470),(gap(0),985),(Mx('COLLECTION_SCHEDULE'),985),(Mx('COLLECTION_SCHEDULE'),Bt('COLLECTION_SCHEDULE'))],'1','0M','creates',Mx('STATUS_LOG'),973)
-rel([(Mx('WASTE_REPORT')-60,Tp('WASTE_REPORT')),(Mx('WASTE_REPORT')-60,42),(Mx('REWARD_TRANSACTION'),42),(Mx('REWARD_TRANSACTION'),Tp('REWARD_TRANSACTION'))],'01','01','awards',Mx('USER'),30)
+rel([(Lf('USER'),478),(gap(0)-10,478),(gap(0)-10,985),(Mx('COLLECTION_SCHEDULE'),985),(Mx('COLLECTION_SCHEDULE'),Bt('COLLECTION_SCHEDULE'))],'1','0M','creates',Mx('STATUS_LOG'),973)
+rel([(Mx('WASTE_REPORT')-60,Tp('WASTE_REPORT')),(Mx('WASTE_REPORT')-60,42),(Mx('REWARD_TRANSACTION'),42),(Mx('REWARD_TRANSACTION'),Tp('REWARD_TRANSACTION'))],'1','01','awards',Mx('USER'),30)
 rel([(Mx('BIN'),Tp('BIN')),(Mx('BIN'),42),(Mx('WASTE_REPORT')+60,42),(Mx('WASTE_REPORT')+60,Tp('WASTE_REPORT'))],'01','0M','is subject of',Mx('RECYCLING_POINT'),30)
 rel([(Mx('WASTE_REPORT'),Bt('WASTE_REPORT')),(Mx('WASTE_REPORT'),Tp('COLLECTION_TASK'))],'01','01','creates',Mx('WASTE_REPORT')+14,(Bt('WASTE_REPORT')+Tp('COLLECTION_TASK'))/2+6,'start')
 R=Rt('WASTE_REPORT')
@@ -168,6 +178,9 @@ rel([(Mx('BIN'),Bt('BIN')),(Mx('BIN'),Tp('COLLECTION_RECORD'))],'1','0M','has',M
 rel([(Rt('COLLECTION_TASK'),630),(Lf('COLLECTION_RECORD'),630)],'1','0M','produces',gap(3),618)
 rel([(Lf('COLLECTION_SCHEDULE'),790),(Rt('COLLECTION_TASK'),790)],'01','0M','generates',gap(2),778)
 rel([(Rt('COLLECTION_SCHEDULE'),790),(Lf('SCHEDULE_DAY'),790)],'1','1M','runs on',gap(3),778)
+rel([(Lf('USER'),420),(Rt('LOGIN_LOG'),420)],'1','0M','logs in',gap(0)-6,408)
+rel([(Lf('USER'),300),(gap(0)+44,300),(gap(0)+44,1070),(Lf('POINT_FOLLOW'),1070)],'1','0M','follows',gap(1),1058)
+rel([(Rt('RECYCLING_POINT'),340),(gap(3),340),(gap(3),1070),(Rt('POINT_FOLLOW'),1070)],'1','0M','is followed in',gap(2),1058)
 for n,rows in ENTITIES.items():
     x,y,x2,y2=bx[n]
     a(f'<rect x="{x}" y="{y}" width="{CW}" height="{y2-y}" fill="white"/><rect x="{x}" y="{y}" width="{CW}" height="{HH}" fill="{BF}"/>')
@@ -182,7 +195,7 @@ for n,rows in ENTITIES.items():
         a(f'<text x="{x2-8}" y="{yy+20}" text-anchor="end" font-size="16" fill="{L}">{t}</text>')
     a(f'<line x1="{x}" y1="{y+HH}" x2="{x2}" y2="{y+HH}" stroke="{B}" stroke-width="2"/><rect x="{x}" y="{y}" width="{CW}" height="{y2-y}" rx="3" fill="none" stroke="{B}" stroke-width="2.5"/>')
 # key
-y=1022; x=30
+y=1152; x=30
 a(f'<text x="{x}" y="{y+6}" font-size="17" font-weight="700" fill="{T}">Key</text>')
 for px,c,t in [(90,'1','exactly one'),(300,'01','zero or one'),(510,'0M','zero or many'),(735,'1M','one or many')]:
     ln(px,y,px+45,y); ln(px,y-11,px,y+11); end(px,y,(1,0),c); a(f'<text x="{px+55}" y="{y+6}" font-size="17" fill="{T}">{t}</text>')

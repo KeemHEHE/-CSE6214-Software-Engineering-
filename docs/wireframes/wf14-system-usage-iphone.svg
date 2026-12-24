@@ -73,7 +73,7 @@
 <circle cx="511" cy="216" r="11" fill="#2563eb" stroke="none"/>
 <text x="511" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
 <text x="532" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Counts of activity in the range. Logins come from</text>
-<text x="532" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">each account's last login time.</text>
+<text x="532" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">the login records; each user counts once.</text>
 <circle cx="511" cy="266" r="11" fill="#2563eb" stroke="none"/>
 <text x="511" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
 <text x="532" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Tapping a role opens User Management filtered to it</text>

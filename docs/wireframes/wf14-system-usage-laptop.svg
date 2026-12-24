@@ -78,7 +78,7 @@
 <circle cx="1131" cy="206" r="11" fill="#2563eb" stroke="none"/>
 <text x="1131" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
 <text x="1152" y="210" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Counts of activity in the range. Logins come</text>
-<text x="1152" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">from each account's last login time.</text>
+<text x="1152" y="228" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">from the login records; each user counts once.</text>
 <circle cx="1131" cy="256" r="11" fill="#2563eb" stroke="none"/>
 <text x="1131" y="260" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
 <text x="1152" y="260" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Clicking a count opens User Management filtered</text>

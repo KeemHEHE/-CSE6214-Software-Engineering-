@@ -84,14 +84,16 @@ On branch `adam/tutor-clarifications`, built on Hafiy's branch (not merged into 
 
 - **Pre-submission fixes (version 0.22):** use case headings use the UC IDs, Gantt chart and risk R9 updated, wireframes exported to PNG (rerun `rsvg-convert -z 2` after changing `generate.py`), note added to my Week 2 tracker.
 
+- **ERD (version 0.23):** added `LOGIN_LOG` in place of `USER.last_login_at`, added `POINT_FOLLOW`, and made the reward's report required.
+
 ### Still to do in Part II
 
-- Code: add `last_login_at` to `schema.sql` and record it at login, build the System Usage page, and remove `ADMIN` from the officer routes.
+- Code: add `LOGIN_LOG` and `POINT_FOLLOW` to `schema.sql`, make `REWARD_TRANSACTION.report_id` NOT NULL, record each login, build the System Usage page, and remove `ADMIN` from the officer routes.
 - Figma does not have Wireframe 14 or the menu changes yet.
 
 ### Still to tell the group
 
-- Tian Yang: Administrator is off UC-14 and UC-15, and `last_login_at` was added to your ERD.
+- Tian Yang: Administrator is off UC-14 and UC-15, and your ERD gained `LOGIN_LOG` and `POINT_FOLLOW`.
 - Aidan: the points rules are now written under the functional requirements.
 
 ---

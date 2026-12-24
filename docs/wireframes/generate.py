@@ -1365,7 +1365,7 @@ def wf14_laptop():
     for i, (label, val) in enumerate(USAGE_FIGURES):
         s.rect(x + i * 255, y, 245, 90, PANEL, LINE, 6)
         s.text(x + i * 255 + 18, y + 32, label, 12, 600, MUTED); s.text(x + i * 255 + 18, y + 70, val, 26, 700)
-    s.mark(x + 1022, y + 45, "Counts of activity in the range. Logins come from each account's last login time.")
+    s.mark(x + 1022, y + 45, "Counts of activity in the range. Logins come from the login records; each user counts once.")
     y += 120
     s.text(x, y + 8, "Accounts by role and status (128 users)", 14, 700)
     s.table(x, y + 22, [("Role", 400), ("Total", 200), ("Active", 200), ("Inactive or pending", 210)],
@@ -1387,7 +1387,7 @@ def wf14_iphone():
         bx, by = x + (i % 2) * 168, y + (i // 2) * 88
         s.rect(bx, by, 160, 78, PANEL, LINE, 6)
         s.text(bx + 12, by + 26, label, 11, 600, MUTED); s.text(bx + 12, by + 60, val, 22, 700)
-    s.mark(x + 340, y + 39, "Counts of activity in the range. Logins come from each account's last login time.")
+    s.mark(x + 340, y + 39, "Counts of activity in the range. Logins come from the login records; each user counts once.")
     y += 196
     s.text(x, y, "Accounts by role (128 users)", 13, 700)
     y += 14
