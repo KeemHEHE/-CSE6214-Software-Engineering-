@@ -942,7 +942,7 @@ def wf9_laptop():
     s.text(cx + 370, cy + 300, "Forgot password?", 12, 600, NOTE, "end")
     s.mark(cx + 422, cy + 296, "Opens Forgot Password: the user enters their email and gets a reset link that is valid for 30 minutes (FR-05).")
     s.button(cx + 30, cy + 320, 340, "Log in", True, 42)
-    s.mark(cx + 422, cy + 341, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks or Dashboard (FR-08). The session expires after 2 hours (NFR-02).")
+    s.mark(cx + 422, cy + 341, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks, Dashboard or User Management (FR-08). The session expires after 2 hours (NFR-02).")
     s.text(cx + 200, cy + 400, "New here?  Create an account ›", 13, 600, ACCENT, "middle")
     rx, ry = 570, 200
     s.rect(rx, ry, 480, 560, PANEL, ACCENT, 10, 2)
@@ -983,7 +983,7 @@ def wf9_iphone():
     s.mark(x + 340, y - 4, "Opens Forgot Password: the user enters their email and gets a reset link that is valid for 30 minutes (FR-05).")
     y += 22
     s.button(x, y, 328, "Log in", True, 44)
-    s.mark(x + 340, y + 22, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks or Dashboard (FR-08). The session expires after 2 hours (NFR-02).")
+    s.mark(x + 340, y + 22, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks, Dashboard or User Management (FR-08). The session expires after 2 hours (NFR-02).")
     y += 78
     s.text(x + 164, y, "New here?  Create an account ›", 13, 600, ACCENT, "middle")
 

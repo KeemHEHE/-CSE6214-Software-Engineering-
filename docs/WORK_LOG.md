@@ -86,6 +86,8 @@ On branch `adam/tutor-clarifications`, built on Hafiy's branch (not merged into 
 
 - **ERD (version 0.23):** added `LOGIN_LOG` in place of `USER.last_login_at`, added `POINT_FOLLOW`, and made the reward's report required.
 
+- **Rubric check (version 0.25):** fixed two leftover Officer/Admin references, added risk owners, NFR priorities and ERD relationship reasons, and split the navigation flow by role. The owners and priorities are proposals for the group to confirm.
+
 ### Still to do in Part II
 
 - Code: add `LOGIN_LOG` and `POINT_FOLLOW` to `schema.sql`, make `REWARD_TRANSACTION.report_id` NOT NULL, record each login, build the System Usage page, and remove `ADMIN` from the officer routes.

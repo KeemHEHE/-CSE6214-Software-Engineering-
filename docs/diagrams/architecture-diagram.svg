@@ -3,18 +3,22 @@
 <defs><marker id="arr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#6f6f6f"/></marker></defs>
 <rect x="40" y="30" width="1600" height="220" rx="14" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
 <text x="70" y="72" font-size="27" fill="#1f1f1f"><tspan font-weight="700">Presentation tier</tspan><tspan fill="#6f6f6f" font-size="22" dx="12">React single-page application in the browser</tspan></text>
-<rect x="95" y="95" width="464" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
-<text x="327.0" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Student/Staff pages</text>
-<text x="327.0" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Report form, My Reports, Points list,</text>
-<text x="327.0" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Campus Map, Leaderboard</text>
-<rect x="608" y="95" width="464" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
-<text x="840.0" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Collection Worker pages</text>
-<text x="840.0" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Today's Tasks with suggested order,</text>
-<text x="840.0" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Task Detail</text>
-<rect x="1121" y="95" width="464" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
-<text x="1353.0" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Officer/Admin pages</text>
-<text x="1353.0" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Dashboard with trends, Reports Queue,</text>
-<text x="1353.0" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Bins, Schedules, Users, Campus Map</text>
+<rect x="95" y="95" width="359" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="274.5" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Student/Staff pages</text>
+<text x="274.5" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Report form, My Reports,</text>
+<text x="274.5" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Points list, Map, Leaderboard</text>
+<rect x="472" y="95" width="359" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="651.5" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Collection Worker pages</text>
+<text x="651.5" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Today's Tasks with order,</text>
+<text x="651.5" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Task Detail</text>
+<rect x="849" y="95" width="359" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1028.5" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Officer pages</text>
+<text x="1028.5" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Dashboard, Reports Queue,</text>
+<text x="1028.5" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">Bins, Schedules, Map</text>
+<rect x="1226" y="95" width="359" height="125" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
+<text x="1405.5" y="138.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f1f1f">Administrator pages</text>
+<text x="1405.5" y="168.5" text-anchor="middle" font-size="21" fill="#6f6f6f">User Management,</text>
+<text x="1405.5" y="195.5" text-anchor="middle" font-size="21" fill="#6f6f6f">System Usage, Map</text>
 <rect x="40" y="330" width="1600" height="710" rx="14" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
 <text x="70" y="372" font-size="27" fill="#1f1f1f"><tspan font-weight="700">Application tier</tspan><tspan fill="#6f6f6f" font-size="22" dx="12">Node.js + Express REST API</tspan></text>
 <rect x="95" y="400" width="1490" height="80" rx="10" fill="white" stroke="#b9b7ae" stroke-width="2.5"/>
