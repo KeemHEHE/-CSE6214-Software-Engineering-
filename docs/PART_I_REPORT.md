@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.27 (draft) / 24/12/2026
+- **Version:** 0.28 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -70,6 +70,7 @@
 | 0.25 | 24/12/2026 | Adam | Rubric check: UC-01 and architecture diagram corrected for the Administrator role; risk owners and NFR priorities added; ERD relationship reasons and normalisation note added; unnumbered use cases explained; navigation flow split by role; Gantt wording corrected. |
 | 0.26 | 24/12/2026 | Adam | Added UC-18 View Recycling Points and Map (3.2.18, use case diagram, traceability), so FR-12 and OPT-02 have a use case for all actors; architecture diagram and subsystem table now show the reads between modules. |
 | 0.27 | 24/12/2026 | Adam | Figures and tables in Sections 1 to 7 numbered and captioned; progress note and risks R1 and R4 brought up to date. |
+| 0.28 | 24/12/2026 | Adam | Consistency fixes: account status Pending; 8-character password minimum; system-raised damaged-bin reports; missed tasks keep status Missed; followed-point notifications; worker navigation to the map; screen and NFR traceability tables completed. |
 
 ---
 
@@ -276,7 +277,7 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 
 | Identifier | Description | Priority | Module |
 |---|---|---|---|
-| FR-01 | The system shall let a student or staff member register with name, MMU email, phone and password, and shall reject emails outside the MMU domains. | M | M1 |
+| FR-01 | The system shall let a student or staff member register with name, MMU email, phone and password (at least 8 characters), and shall reject emails outside the MMU domains. | M | M1 |
 | FR-02 | The system shall send a verification link to the registered email; the account stays inactive until verified. | S | M1 |
 | FR-03 | The system shall let registered users log in with email and password and log out. | M | M1 |
 | FR-04 | The system shall lock an account for 15 minutes after 5 failed login attempts in a row. | S | M1 |
@@ -366,7 +367,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Preconditions | | User has an active, verified account. |
 | Normal Flow | Description | 1. User enters email and password and clicks **Log In**.<br>2. System checks the account exists, is active and the password matches.<br>3. System creates a session and records the login time.<br>4. System redirects the user to the home page for their role (Student: My Reports; Worker: Today's Tasks; Officer: Dashboard; Admin: User Management). |
 | | Postconditions | User is logged in with a session that expires after 2 hours of inactivity. |
-| Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account inactive or unverified:** system shows a message and offers to resend the verification email.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05). |
+| Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account inactive or pending:** system shows a message and offers to resend the verification email.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05). |
 | Non-functional requirements | | NFR-01, NFR-02, NFR-03 |
 
 #### 3.2.2 UC-07 Submit Waste Report
@@ -411,7 +412,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Preconditions | | Officer is logged in. Unassigned tasks exist for that date (generated from schedules by FR-20 or created from reports in UC-13). At least one worker is active. |
 | Normal Flow | Description | 1. System shows unassigned tasks for the date, with point, waste type, priority and time slot, and the list of active workers with how many tasks each already has.<br>2. Officer selects one or more tasks and a worker.<br>3. Officer clicks **Assign**.<br>4. System saves the assignment, sets task status to Assigned, and notifies the worker (include: Send Notification). |
 | | Postconditions | Selected tasks are assigned to the worker and appear in the worker's task list (UC-11). |
-| Alternative flows and exceptions | | **A1 Reassign:** officer selects a task that is Assigned but not yet In Progress and picks another worker. The system notifies both workers.<br>**E1 Task already started:** system blocks reassignment of tasks In Progress or Completed.<br>**E2 Worker deactivated:** system hides inactive workers and flags their open tasks as unassigned. |
+| Alternative flows and exceptions | | **A1 Reassign:** officer selects a task that is Missed, or Assigned but not yet In Progress, and picks another worker. The system notifies both workers.<br>**E1 Task already started:** system blocks reassignment of tasks In Progress or Completed.<br>**E2 Worker deactivated:** system hides inactive workers and flags their open tasks as unassigned. |
 | Non-functional requirements | | NFR-05, NFR-06, NFR-09 |
 
 #### 3.2.5 UC-12 Update Task and Record Collection
@@ -426,7 +427,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Preconditions | | Worker is logged in. The task is assigned to this worker and its status is Assigned or In Progress. |
 | Normal Flow | Description | 1. Worker taps **Start**. System sets status to In Progress and records the start time.<br>2. System lists the bins covered by the task.<br>3. For each bin, the worker enters the weight collected (kg) and the bin's fill status after collection.<br>4. Worker taps **Complete**.<br>5. System saves all weight records and bin updates in one transaction, sets the task to Completed with a timestamp, and, if the task came from a report, sets that report to Resolved (FR-25).<br>6. System notifies the officer and, where relevant, the reporter and users who follow the point (OPT-02). |
 | | Postconditions | Collection records exist for each bin, bin fill status is updated, and the task is Completed. |
-| Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task goes back to the officer's unassigned list for the next day.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
+| Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task keeps status Missed and appears in the officer's Task Assignment list to be reassigned.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09, NFR-10 |
 
 #### 3.2.6 UC-09 Manage Collection Schedules
@@ -484,9 +485,9 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Actors | | Student/Staff, Email Service |
 | Trigger | | A new user opens the system and clicks **Register** on the login page. |
 | Preconditions | | The user is not logged in and has an MMU email address (`@student.mmu.edu.my` or `@mmu.edu.my`). |
-| Normal Flow | Description | 1. System shows the registration form.<br>2. User enters name, MMU email, phone number and password, then types the password again to confirm it.<br>3. User clicks **Register**.<br>4. System checks that the email is in an MMU domain and is not already registered, and that the password meets the minimum length.<br>5. System saves the account with role Student/Staff and status Unverified, with the password stored as a bcrypt hash.<br>6. System sends a verification link to the email address through the Email Service (FR-02).<br>7. User opens the link. System sets the account to Active and shows a message saying they can now log in. |
+| Normal Flow | Description | 1. System shows the registration form.<br>2. User enters name, MMU email, phone number and password, then types the password again to confirm it.<br>3. User clicks **Register**.<br>4. System checks that the email is in an MMU domain and is not already registered, and that the password has at least 8 characters.<br>5. System saves the account with role Student/Staff and status Pending, with the password stored as a bcrypt hash.<br>6. System sends a verification link to the email address through the Email Service (FR-02).<br>7. User opens the link. System sets the account to Active and shows a message saying they can now log in. |
 | | Postconditions | A verified Student/Staff account exists, and the user can log in (UC-01). |
-| Alternative flows and exceptions | | **A1 Link expired or lost:** user asks for a new link from the login page (UC-01 A2). The system sends a new link and the old one stops working.<br>**E1 Email outside MMU domains:** at step 4 the system shows "Please use your MMU email" and does not save (FR-01).<br>**E2 Email already registered:** system shows a message and offers a link to the login page.<br>**E3 Passwords do not match, or password too short:** system highlights the field and does not save. |
+| Alternative flows and exceptions | | **A1 Link expired or lost:** user asks for a new link from the login page (UC-01 A2). The system sends a new link and the old one stops working.<br>**E1 Email outside MMU domains:** at step 4 the system shows "Please use your MMU email" and does not save (FR-01).<br>**E2 Email already registered:** system shows a message and offers a link to the login page.<br>**E3 Passwords do not match, or password shorter than 8 characters:** system highlights the field and does not save. |
 | Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
 
 #### 3.2.10 UC-03 Manage Own Profile
@@ -589,7 +590,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
 | Trigger | | User clicks the bell icon in the top bar, which shows the number of unread notifications. |
 | Preconditions | | User is logged in (UC-01). |
-| Normal Flow | Description | 1. System lists the user's notifications, newest first, with unread ones highlighted.<br>2. User clicks a notification.<br>3. System marks it as read and opens the related item: a report for a reporter or officer (UC-08 or UC-13), or a task for a worker (UC-11).<br>4. System lowers the unread count on the bell icon. |
+| Normal Flow | Description | 1. System lists the user's notifications, newest first, with unread ones highlighted.<br>2. User clicks a notification.<br>3. System marks it as read and opens the related item: a report for a reporter or officer (UC-08 or UC-13), or a task for a worker (UC-11). A followed-point notification opens that point (UC-18).<br>4. System lowers the unread count on the bell icon. |
 | | Postconditions | The opened notification is marked as read (FR-30). |
 | Alternative flows and exceptions | | **A1 Mark all as read:** user clicks **Mark all as read** and the system sets every notification to read.<br>**A2 No notifications:** system shows a message that there is nothing new.<br>**A3 Escalation notice (officers):** an officer sees a notification for a High priority report that has had no action for 4 working hours (FR-31) and opens it to review the report.<br>**E1 Item no longer available:** if the linked report or task has been reassigned away from the user, the system shows a message and only marks the notification as read. |
 | Non-functional requirements | | NFR-06, NFR-08 |
@@ -663,7 +664,7 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 | RECYCLING_POINT | A physical location on campus where one or more bins are placed. Points are deactivated, not deleted, so that old reports and records stay valid. |
 | POINT_FOLLOW | A point that a user follows on the campus map (OPT-02), so they are notified when it is collected. The key is `user_id` + `point_id`, so a user follows a point only once; unfollowing removes the row. |
 | BIN | A single container at a point for one waste type. A point can have zero or more bins (1:M, optional), since a new point is saved before its bins are added. `fill_status` is the latest known status. `qr_code` is unique and used by FR-11. |
-| WASTE_REPORT | A problem raised by a student or staff member about a point, and optionally a specific bin. `duplicate_of_id` is a self-reference used when the report is closed as a duplicate. Reports are never deleted (FR-17). |
+| WASTE_REPORT | A problem raised about a point, and optionally a specific bin, by a student or staff member, or by the system for a worker who marks a bin Damaged (UC-12 A1); that worker is recorded as the reporter. `duplicate_of_id` is a self-reference used when the report is closed as a duplicate. Reports are never deleted (FR-17). |
 | COLLECTION_SCHEDULE | A recurring plan to collect a waste type at a point in a time slot. Created by an officer. |
 | SCHEDULE_DAY | The days a schedule runs, one row per day (for example two rows, MON and THU). Kept as a separate table so that `days_of_week` is not stored as a comma list, which would break first normal form and make the daily task query harder. |
 | COLLECTION_TASK | A single job for one point on one date. It comes either from a schedule (`schedule_id`) or from a report (`report_id`), and at least one of these must be set. A report creates at most one task (1:0..1). `worker_id` is empty until assigned, so a task has zero or one worker. `waste_type` limits which bins at the point the task covers; if empty, the task covers every active bin at the point. |
@@ -789,6 +790,7 @@ flowchart LR
 flowchart LR
     W1[Today's Tasks] --> W2[Task Detail and Record Collection]
     W1 --> W3[Upcoming Tasks]
+    W1 --> W4[Recycling Points] --> MAP[Campus Map]
 ```
 
 *Figure 6.3: Navigation flow: Collection Worker*
@@ -1021,7 +1023,8 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | Login, Register, Forgot Password, Profile | UC-01, UC-02, UC-03 | Adam |
 | User Management | UC-04 | Adam |
 | System Usage | UC-17 | Adam |
-| Points and Bins, Recycling Points list | UC-05, UC-06 | Tian Yang |
+| Points and Bins | UC-05, UC-06 | Tian Yang |
+| Recycling Points list | UC-18 | Tian Yang |
 | Report a Problem, My Reports, Report Detail, Reports Queue, Report Review | UC-07, UC-08, UC-13 | Aidan |
 | Schedules, Task Assignment, Today's Tasks, Task Detail | UC-09 to UC-12 | Hafiy |
 | Dashboard, Export | UC-14, UC-15 | Tian Yang |
@@ -1049,7 +1052,7 @@ Table 7.1 links each requirement to its use case, data entity and screen.
 | FR-07 | UC-04 | USER | M1 / User Management |
 | FR-32 | UC-17 | USER, LOGIN_LOG, WASTE_REPORT, COLLECTION_TASK | M1 / System Usage |
 | FR-08 | All | USER (role) | M1 middleware / all screens |
-| FR-09 | UC-05 | RECYCLING_POINT | M2 / Points and Bins, Recycling Points |
+| FR-09 | UC-05 | RECYCLING_POINT | M2 / Points and Bins |
 | FR-12 | UC-18 | RECYCLING_POINT, BIN | M2 / Recycling Points |
 | FR-10, FR-11 | UC-06 | BIN | M2 / Points and Bins |
 | FR-13, FR-18 | UC-07 | WASTE_REPORT, BIN, RECYCLING_POINT | M3 / Report a Problem |
@@ -1066,8 +1069,8 @@ Table 7.1 links each requirement to its use case, data entity and screen.
 | OPT-02 | UC-18, UC-12 | RECYCLING_POINT, BIN, COLLECTION_TASK, POINT_FOLLOW, NOTIFICATION | Map (reads M2, M4) / Campus Map |
 | OPT-03 | UC-14 | COLLECTION_RECORD | M5 / Dashboard trend chart |
 | OPT-04 | UC-11 | COLLECTION_TASK, RECYCLING_POINT | M4 / Today's Tasks (suggested order) |
-| NFR-01 to NFR-04 | UC-01, UC-07, UC-17 | USER, WASTE_REPORT | M1 middleware, data access layer |
-| NFR-09, NFR-10 | UC-12, UC-13 | STATUS_LOG, COLLECTION_RECORD | Data access layer |
+| NFR-01 to NFR-04 | UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07, UC-09, UC-15, UC-17 | USER, WASTE_REPORT | M1 middleware, data access layer |
+| NFR-09, NFR-10 | UC-04, UC-05, UC-06, UC-07, UC-08, UC-09, UC-10, UC-12, UC-13 | STATUS_LOG, COLLECTION_RECORD | Data access layer |
 | NFR-05 | UC-07, UC-08, UC-10, UC-11, UC-12, UC-14, UC-15 | WASTE_REPORT, COLLECTION_TASK, COLLECTION_RECORD | M3, M4, M5 / Report a Problem, Today's Tasks, Dashboard |
 | NFR-06 | UC-10, UC-11, UC-13, UC-16, Send Notification | NOTIFICATION | M5 notifications / Notifications (bell icon) |
 | NFR-07 | UC-07 | WASTE_REPORT | M3 / Report a Problem (Wireframe 1) |
