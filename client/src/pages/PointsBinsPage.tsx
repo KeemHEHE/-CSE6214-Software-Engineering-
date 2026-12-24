@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { api } from '../api';
 import type { Bin, RecyclingPoint } from '../api';
 import { binCode, titleCase } from '../format';
+import { QrPrintDialog } from '../components/QrPrintDialog';
 
 const WASTE_TYPES = ['PAPER', 'PLASTIC', 'METAL', 'GLASS', 'EWASTE', 'GENERAL'];
 
@@ -27,6 +28,7 @@ export function PointsBinsPage() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [confirmText, setConfirmText] = useState<string | null>(null);
+  const [printBins, setPrintBins] = useState<Bin[] | null>(null);
 
   const refresh = useCallback(async () => {
     setPoints(await api.getPoints(true));
@@ -254,7 +256,7 @@ export function PointsBinsPage() {
             {typeof selected === 'number' && (
               <section className="panel">
                 <h3>Bins at this point</h3>
-                <table>
+                <table className="compact">
                   <thead>
                     <tr>
                       <th>Bin</th>
@@ -262,13 +264,12 @@ export function PointsBinsPage() {
                       <th>Capacity</th>
                       <th>Fill status</th>
                       <th>QR code</th>
-                      <th />
                     </tr>
                   </thead>
                   <tbody>
                     {bins.length === 0 && (
                       <tr>
-                        <td colSpan={6}>No bins yet.</td>
+                        <td colSpan={5}>No bins yet.</td>
                       </tr>
                     )}
                     {bins.map((b) => (
@@ -279,12 +280,25 @@ export function PointsBinsPage() {
                         <td>
                           <span className={`badge ${fillBadge(b.fill_status)}`}>{b.fill_status}</span>
                         </td>
-                        <td className="hint">{b.qr_code}</td>
-                        <td>{!inactive && <button onClick={() => handleRemoveBin(b.bin_id)}>Remove</button>}</td>
+                        <td>
+                          <div className="row-actions" style={{ flexWrap: 'nowrap' }}>
+                            <button type="button" onClick={() => setPrintBins([b])}>
+                              Print QR
+                            </button>
+                            {!inactive && <button onClick={() => handleRemoveBin(b.bin_id)}>Remove</button>}
+                          </div>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+                {bins.length > 1 && (
+                  <p>
+                    <button type="button" onClick={() => setPrintBins(bins)}>
+                      Print all QR codes
+                    </button>
+                  </p>
+                )}
                 {!inactive && (
                   <div className="toolbar">
                     <select value={newBinType} onChange={(e) => setNewBinType(e.target.value)}>
@@ -310,6 +324,7 @@ export function PointsBinsPage() {
           </div>
         )}
       </div>
+      {printBins && <QrPrintDialog pointName={form.name || 'Recycling point'} bins={printBins} onClose={() => setPrintBins(null)} />}
     </div>
   );
 }

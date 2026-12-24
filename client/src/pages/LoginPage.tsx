@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth/AuthContext';
 
@@ -12,6 +12,7 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const { setToken } = useAuth();
   const navigate = useNavigate();
+  const from = (useLocation().state as { from?: string } | null)?.from;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -20,7 +21,7 @@ export function LoginPage() {
     try {
       const { token } = await api.login({ email: email.trim(), password });
       setToken(token);
-      navigate('/'); // the home page for the user's role (FR-08)
+      navigate(from && from.startsWith('/') ? from : '/'); // the page they were heading to, else the home page for their role (FR-08)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
     } finally {
