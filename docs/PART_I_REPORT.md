@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.29 (draft) / 24/12/2026
+- **Version:** 0.30 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -72,6 +72,7 @@
 | 0.27 | 24/12/2026 | Adam | Figures and tables in Sections 1 to 7 numbered and captioned; progress note and risks R1 and R4 brought up to date. |
 | 0.28 | 24/12/2026 | Adam | Consistency fixes: account status Pending; 8-character password minimum; system-raised damaged-bin reports; missed tasks keep status Missed; followed-point notifications; worker navigation to the map; screen and NFR traceability tables completed. |
 | 0.29 | 24/12/2026 | Adam | Wireframe 10 now shows the temporary password set by the administrator, matching UC-04; Wireframe 14 heading separated from the figure caption above it. |
+| 0.30 | 24/12/2026 | Adam | Wireframes matched to use cases: phone field (10), reassigning Missed tasks (6), bin edit and deactivate (12); UC-14 trend wording now matches the dashboard. |
 
 ---
 
@@ -563,7 +564,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Preconditions | | User is logged in (UC-01) as a Sustainability Officer. |
 | Normal Flow | Description | 1. System shows the dashboard for the current month by default.<br>2. System shows the total weight collected by waste type and by recycling point (FR-26).<br>3. System shows the number of open reports, the overdue tasks, and the average time to resolve a report (FR-27).<br>4. User picks a different date range.<br>5. System recalculates and redraws all figures for that range. |
 | | Postconditions | The user has seen the performance figures for the chosen range. No data is changed. |
-| Alternative flows and exceptions | | **A1 Trend analysis (OPT-03):** user opens the **Trends** tab. The system shows weekly and monthly charts of weight by waste type and flags any point whose weekly weight is more than 30% above its 4-week average.<br>**A2 Drill down:** user clicks an overdue task or an open report and the system opens it (UC-10 or UC-13).<br>**A3 Export:** user clicks **Export** (extend: UC-15).<br>**E1 No data in range:** system shows zero totals and a message that no collections were recorded.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
+| Alternative flows and exceptions | | **A1 Trend analysis (OPT-03):** user views the trend panel on the dashboard. The system shows weekly and monthly charts of weight by waste type and flags any point whose weekly weight is more than 30% above its 4-week average.<br>**A2 Drill down:** user clicks an overdue task or an open report and the system opens it (UC-10 or UC-13).<br>**A3 Export:** user clicks **Export** (extend: UC-15).<br>**E1 No data in range:** system shows zero totals and a message that no collections were recorded.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
 | Non-functional requirements | | NFR-05, NFR-08 |
 
 #### 3.2.15 UC-15 Generate Performance Report

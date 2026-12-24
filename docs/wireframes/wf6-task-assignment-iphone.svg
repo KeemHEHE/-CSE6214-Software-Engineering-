@@ -139,7 +139,7 @@
 <text x="962" y="356" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">and notifies the worker (FR-21, FR-29).</text>
 <circle cx="941" cy="384" r="11" fill="#2563eb" stroke="none"/>
 <text x="941" y="388" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
-<text x="962" y="388" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Reassign is allowed only before the task starts; In</text>
-<text x="962" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Progress or Completed tasks are locked (A1, E1).</text>
-<text x="962" y="424" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Both workers are notified.</text>
+<text x="962" y="388" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">A Missed task, or an Assigned task not yet started,</text>
+<text x="962" y="406" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">can be reassigned; In Progress or Completed tasks</text>
+<text x="962" y="424" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">are locked (A1, E1). Both workers are notified.</text>
 </svg>
