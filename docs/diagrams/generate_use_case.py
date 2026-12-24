@@ -4,13 +4,13 @@ Run: python3 generate_use_case.py  then  rsvg-convert use-case-diagram.svg -o us
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import math
-W,H=2080,1500
+W,H=2080,1620
 G='#b9b7ae'; T='#1f1f1f'; L='#6f6f6f'
 o=[]; a=o.append
 a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Inter, Roboto, sans-serif">')
 a('<rect width="100%" height="100%" fill="white"/>')
 a(f'<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="{L}" stroke-width="1.6"/></marker></defs>')
-BX0,BX1,BY0,BY1=330,1750,130,1460
+BX0,BX1,BY0,BY1=330,1750,130,1580
 a(f'<rect x="{BX0}" y="{BY0}" width="{BX1-BX0}" height="{BY1-BY0}" rx="14" fill="none" stroke="{G}" stroke-width="2.5"/>')
 a(f'<text x="{BX0+30}" y="{BY0+46}" font-size="30" font-weight="700" fill="{T}">EcoBin MMU</text>')
 LX,CX,RXc=590,1040,1490
@@ -34,6 +34,7 @@ U={ # id: (x,y,lines)
 'UC14':(RXc,1130,['UC-14 View Performance','Dashboard']),
 'UC15':(RXc,1255,['UC-15 Generate','Performance Report']),
 'UC04':(RXc,1380,['UC-04 Manage','User Accounts']),
+'UC17':(RXc,1505,['UC-17 Monitor','System Usage']),
 }
 rx={'SN':165,'RP':150,'UC01':170,'UC03':175,'UC16':175}
 def r_(k): return rx.get(k,R)
@@ -43,7 +44,7 @@ act={'Student/Staff':(170,400,'L'),'Collection Worker':(170,1080,'L'),'Sustainab
 links={'Student/Staff':['UC02','UC07','UC08','UC01','UC03','UC16'],
  'Collection Worker':['UC11','UC12','UC01','UC03','UC16'],
  'Sustainability Officer':['UC13','UC10','UC09','UC05','UC06','UC14','UC15','UC01','UC03','UC16'],
- 'Administrator':['UC04','UC14','UC01','UC03','UC16']}
+ 'Administrator':['UC04','UC17','UC01','UC03','UC16']}
 for n,(x,y,s) in act.items():
     ax=x+38 if s=='L' else x-38; ay=y+65
     for u in links[n]:

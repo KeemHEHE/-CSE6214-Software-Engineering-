@@ -18,6 +18,7 @@ ENTITIES = {  # name: [(column, type, keys, note)]
         ('reset_token_hash', 'varchar', '', 'nullable'),
         ('reset_expires_at', 'datetime', '', 'nullable'),
         ('email_notify', 'boolean', '', ''),
+        ('last_login_at', 'datetime', '', 'nullable'),
         ('created_at', 'datetime', '', ''),
     ],
     'RECYCLING_POINT': [

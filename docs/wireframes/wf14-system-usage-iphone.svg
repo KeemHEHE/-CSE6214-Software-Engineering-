@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1000" viewBox="0 0 900 1000">
+<rect x="0" y="0" width="900" height="1000" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
+<text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 14: System Usage (iPhone)</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-17 · Administrator · iPhone (390 × 844) · Owner: Adam</text>
+<rect x="30" y="100" width="410" height="864" rx="58" fill="#1f2937" stroke="#111827" stroke-width="1"/>
+<rect x="40" y="110" width="390" height="844" rx="48" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="173.0" y="121" width="124" height="36" rx="18" fill="#111827" stroke="none" stroke-width="1"/>
+<text x="90" y="144" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">9:41</text>
+<rect x="338" y="140" width="4" height="6" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="344" y="137" width="4" height="9" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="350" y="134" width="4" height="12" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="356" y="131" width="4" height="15" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="370" y="132" width="26" height="13" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+<rect x="372" y="134" width="19" height="9" rx="2" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="40" y="164" width="390" height="52" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1"/>
+<line x1="40" y1="216" x2="430" y2="216" stroke="#9ca3af" stroke-width="1"/>
+<rect x="62" y="182" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="188" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="62" y="194" width="18" height="2" rx="1" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="94" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start">System Usage</text>
+<text x="384" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">🔔</text>
+<circle cx="402" cy="182" r="8" fill="#dc2626" stroke="none"/>
+<text x="402" y="186" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="168.0" y="940" width="134" height="5" rx="3" fill="#1f2937" stroke="none" stroke-width="1"/>
+<text x="71" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">From</text>
+<rect x="71" y="246" width="154" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="81" y="268.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">01/01/2027</text>
+<text x="209" y="268.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<text x="245" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">To</text>
+<rect x="245" y="246" width="154" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="255" y="268.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">31/01/2027</text>
+<text x="383" y="268.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
+<circle cx="411" cy="263" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="267" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="71" y="298" width="160" height="78" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="83" y="324" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#6b7280" text-anchor="start">New registrations</text>
+<text x="83" y="358" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">18</text>
+<rect x="239" y="298" width="160" height="78" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="251" y="324" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#6b7280" text-anchor="start">Users who logged in</text>
+<text x="251" y="358" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">76</text>
+<rect x="71" y="386" width="160" height="78" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="83" y="412" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#6b7280" text-anchor="start">Reports submitted</text>
+<text x="83" y="446" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">41</text>
+<rect x="239" y="386" width="160" height="78" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="251" y="412" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#6b7280" text-anchor="start">Tasks completed</text>
+<text x="251" y="446" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">96</text>
+<circle cx="411" cy="337" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="341" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="71" y="494" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Accounts by role (128 users)</text>
+<rect x="71" y="508" width="328" height="58" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="533" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Student/Staff</text>
+<text x="85" y="553" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">104 active · 8 inactive or pending</text>
+<text x="385" y="543" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="end">112</text>
+<circle cx="411" cy="537" r="11" fill="#2563eb" stroke="none"/>
+<text x="411" y="541" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="71" y="574" width="328" height="58" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="599" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Collection Worker</text>
+<text x="85" y="619" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">9 active · 1 inactive or pending</text>
+<text x="385" y="609" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="end">10</text>
+<rect x="71" y="640" width="328" height="58" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="665" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Sustainability Officer</text>
+<text x="85" y="685" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">4 active · 0 inactive or pending</text>
+<text x="385" y="675" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="end">4</text>
+<rect x="71" y="706" width="328" height="58" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="85" y="731" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Administrator</text>
+<text x="85" y="751" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">2 active · 0 inactive or pending</text>
+<text x="385" y="741" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="end">2</text>
+<text x="500" y="140" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
+<circle cx="511" cy="166" r="11" fill="#2563eb" stroke="none"/>
+<text x="511" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="532" y="170" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Date range applies to the four activity figures</text>
+<text x="532" y="188" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(FR-32).</text>
+<circle cx="511" cy="216" r="11" fill="#2563eb" stroke="none"/>
+<text x="511" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="532" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Counts of activity in the range. Logins come from</text>
+<text x="532" y="238" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">each account's last login time.</text>
+<circle cx="511" cy="266" r="11" fill="#2563eb" stroke="none"/>
+<text x="511" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="532" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Tapping a role opens User Management filtered to it</text>
+<text x="532" y="288" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(UC-04).</text>
+</svg>

@@ -3,11 +3,11 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.20 (draft) / 23/12/2026
+- **Version:** 0.21 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
-| Mohammad Adam Hakeem bin Mohd Adha Taufek | 252UC242PM | **Role:** Project lead<br>**Actor:** Administrator<br>**Modules:** M1 User Management, M5 Notifications<br>**Use cases:** UC-01 to UC-04, UC-16<br>**Level 5:** OPT-02 Campus map and collection status tracking<br>**Diagrams:** System architecture<br>**Report sections:** 1.1 to 1.5, 5, 7<br>**Other:** Project setup, final PDF |
+| Mohammad Adam Hakeem bin Mohd Adha Taufek | 252UC242PM | **Role:** Project lead<br>**Actor:** Administrator<br>**Modules:** M1 User Management, M5 Notifications<br>**Use cases:** UC-01 to UC-04, UC-16, UC-17<br>**Level 5:** OPT-02 Campus map and collection status tracking<br>**Diagrams:** System architecture<br>**Report sections:** 1.1 to 1.5, 5, 7<br>**Other:** Project setup, final PDF |
 | Wong Tian Yang | 252UC2425U | **Actor:** Sustainability Officer<br>**Modules:** M2 Recycling Point and Bin Management, M5 Dashboard and Export<br>**Use cases:** UC-05, UC-06, UC-14, UC-15<br>**Level 5:** OPT-03 Waste trend analysis<br>**Diagrams:** ERD<br>**Report sections:** 4<br>**Other:** Database script and seed data |
 | Aidan Khaliq bin Shahnazaruddin | 252UC242NE | **Actor:** Student/Staff<br>**Modules:** M3 Waste Reporting and Collection Management<br>**Use cases:** UC-07, UC-08, UC-13<br>**Level 5:** OPT-01 Recycling rewards and points<br>**Diagrams:** Use case diagram<br>**Report sections:** 2, 3.2 diagram, 8<br>**Other:** References and citation check |
 | Muhammad Hafiy Al-Hafiizh bin Johari | 252UC242QY | **Actor:** Collection Worker<br>**Modules:** M4 Collection Scheduling and Assignment<br>**Use cases:** UC-09 to UC-12<br>**Level 5:** OPT-04 Collection route optimisation<br>**Diagrams:** Gantt chart, wireframes, navigation flow<br>**Report sections:** 1.6, 6<br>**Other:** Keep Gantt chart and risks updated weekly |
@@ -63,6 +63,7 @@
 | 0.18 | 22/12/2026 | Adam | ERD (4.1) redrawn as an image in crow's-foot notation, replacing the Mermaid version. Same 11 entities, columns and 20 relationships; nullable and unique columns marked, and enum values moved to a table under the diagram. Source in `docs/diagrams/`. |
 | 0.19 | 22/12/2026 | Adam | References checked: Mermaid now cited in Section 1.6, and the old draw.io note removed from Section 8. |
 | 0.20 | 23/12/2026 | Hafiy | Risk register updated to Week 7: R2 reduced (MS3 met), status of R1, R3, R4, R5 and R9 updated (diagrams are now PNG; wireframes still to be exported to PNG for the PDF). Hafiy's Week 5 tracker entry now covers only getting the project running, and a new Week 6 entry covers the Part I progress check. New Week 2 entry (understanding the assignment) and Week 7 entry (final check before submission); comments added to Weeks 2, 3, 5 and 6. |
+| 0.21 | 24/12/2026 | Adam | Tutor's clarifications applied. Administrator now manages accounts and monitors system usage: added FR-32, UC-17 Monitor System Usage (3.2.17), Wireframe 14 and `USER.last_login_at`; Administrator removed from the officer use cases, including UC-14. Reward point rules defined (10 points per resolved report). Use case diagram, ERD, navigation flow and traceability updated; the two tutor questions in Section 7 closed. |
 
 ---
 
@@ -80,7 +81,7 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 - **Students and staff** of MMU Cyberjaya who use the recycling bins and want to report problems or check where to recycle.
 - **Collection workers** (cleaning contractor staff) who empty bins and handle reported issues.
 - **Sustainability officers** from the campus facilities or sustainability unit who plan collections and monitor performance.
-- **System administrators** who manage accounts and system settings.
+- **System administrators** who manage user accounts and monitor overall system usage.
 
 ### 1.4 Scope and Exclusions
 
@@ -88,7 +89,7 @@ Waste collection on campus is run on a fixed routine with no feedback from the p
 
 | Module | Included functions |
 |---|---|
-| M1 User Management | Registration with MMU email, login/logout, role-based access, profile update, password reset, admin account management (activate, deactivate, change role) |
+| M1 User Management | Registration with MMU email, login/logout, role-based access, profile update, password reset, admin account management (activate, deactivate, change role), system usage monitoring |
 | M2 Recycling Point and Bin Management | Add, edit and deactivate recycling points (building, location, description); add, edit and deactivate bins at each point (waste type, capacity, fill status, QR code) |
 | M3 Waste Reporting and Collection Management | Report a waste issue with category, description and photo; track report status; officer reviews, prioritises and resolves reports; duplicate reports closed as duplicates, not deleted |
 | M4 Collection Scheduling and Assignment | Create recurring collection schedules per point and waste type; generate daily collection tasks; assign tasks to workers; workers update task status and record collected weight |
@@ -189,7 +190,7 @@ gantt
     Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 7 (21/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 13 wireframes (each in a laptop and an iPhone version, finished 19/12/2026) are done. Descriptions for all 16 use cases were finished on 21/12/2026, one day after MS3. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and redrawing the diagrams as images are still in progress and are due before the final review. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 7 (21/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 13 wireframes (each in a laptop and an iPhone version, finished 19/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, and UC-17 was added on 24/12/2026 after the tutor's clarification. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and redrawing the diagrams as images are still in progress and are due before the final review. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
@@ -212,7 +213,7 @@ gantt
 ### 2.1 Description
 EcoBin MMU supports five main business processes.
 
-1. **Account and access management (M1).** Students and staff register using their MMU email and log in. The administrator manages all accounts, assigns roles (Student/Staff, Collection Worker, Sustainability Officer, Administrator) and can deactivate accounts. Every page and action is restricted by role.
+1. **Account and access management (M1).** Students and staff register using their MMU email and log in. The administrator manages all accounts, assigns roles (Student/Staff, Collection Worker, Sustainability Officer, Administrator) and can deactivate and reactivate accounts. The administrator also monitors overall system usage, but does not do the officer's tasks. Every page and action is restricted by role.
 2. **Recycling point and bin management (M2).** The sustainability officer keeps the list of recycling points (for example "FCI Building Lobby") and the bins at each point, each with a waste type, capacity and current fill status. Each bin gets a QR code that links straight to the report form for that bin.
 3. **Waste reporting (M3).** A student or staff member reports a problem such as a full bin, overflow, a damaged bin, contamination or illegal dumping, with an optional photo. The officer reviews the report, sets its priority, and either turns it into a collection task, resolves it directly, or closes it as a duplicate. The reporter can follow the report's status.
 4. **Collection scheduling and assignment (M4).** The officer sets recurring schedules (for example paper bins at the library every Monday and Thursday). The system generates collection tasks from schedules each day, and the officer assigns these, along with tasks from urgent reports, to collection workers. Workers see their task list, mark tasks as in progress or completed, and record the weight collected per bin.
@@ -227,7 +228,7 @@ On top of these core processes, the system adds the four Level 5 features from t
 | Student/Staff | UC-01 Log In, UC-02 Register Account, UC-03 Manage Own Profile, UC-07 Submit Waste Report, UC-08 Track Report Status, UC-16 View Notifications |
 | Collection Worker | UC-01 Log In, UC-03 Manage Own Profile, UC-11 View Assigned Tasks, UC-12 Update Task and Record Collection, UC-16 View Notifications |
 | Sustainability Officer | UC-01 Log In, UC-03 Manage Own Profile, UC-05 Manage Recycling Points, UC-06 Manage Bins, UC-13 Review and Resolve Reports, UC-09 Manage Collection Schedules, UC-10 Assign Collection Tasks, UC-14 View Performance Dashboard, UC-15 Generate Performance Report, UC-16 View Notifications |
-| Administrator | UC-01 Log In, UC-03 Manage Own Profile, UC-04 Manage User Accounts, UC-14 View Performance Dashboard, UC-16 View Notifications, plus all officer use cases if needed |
+| Administrator | UC-01 Log In, UC-03 Manage Own Profile, UC-04 Manage User Accounts, UC-16 View Notifications, UC-17 Monitor System Usage |
 | Email Service (external system) | Sends emails triggered by UC-02, UC-07, UC-10, UC-12, UC-13 and Reset Password |
 
 ### 2.3 Assumptions and Dependencies
@@ -286,10 +287,17 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 | FR-29 | The system shall send an in-app notification, and an email where enabled, when a user's report changes status or a task is assigned to a worker. | M | M5 |
 | FR-30 | Users shall be able to view notifications and mark them as read. | M | M5 |
 | FR-31 | The system shall notify officers when a High priority report has had no action for 4 working hours. | S | M5 |
+| FR-32 | The system shall show the administrator a system usage summary: user accounts by role and status, and, for a chosen date range, new registrations, users who logged in, reports submitted and tasks completed. | S | M1 |
 | OPT-01 | The system could award reward points to reporters for reports that are resolved (not rejected or duplicate) and show a leaderboard. | C | M3 |
 | OPT-02 | The system could show recycling points on an interactive campus map with colour-coded bin status, and let users follow each point's collection status for the day (Scheduled, In Progress, Collected). | C | Map (reads M2, M4) |
 | OPT-03 | The system could show weekly and monthly trend charts of waste collected by type, and flag points whose weekly weight rises more than 30% over their 4-week average. | C | M5 |
 | OPT-04 | The system could suggest a visiting order for a worker's tasks for the day, using the recycling points' coordinates and a nearest-neighbour ordering starting from the facilities office. | C | M4 |
+
+**Reward point rules (OPT-01)**
+1. A reporter earns 10 points when their report changes to Resolved, whether an officer resolves it (UC-13) or a worker completes the task created from it (UC-12).
+2. Each report earns points at most once.
+3. Reports that are rejected or closed as duplicates earn no points.
+4. Only Student/Staff users earn points. Points do not expire and are not redeemed; they are used for the leaderboard (this month and all time).
 
 **Non-functional requirements**
 
@@ -318,6 +326,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 **Relationships shown**
 - **«include» Send Notification:** UC-02 Register Account (verification email), UC-07 Submit Waste Report, UC-10 Assign Collection Tasks, UC-12 Update Task and Record Collection, UC-13 Review and Resolve Reports, and Reset Password (reset link). Send Notification uses the Email Service, an external system outside the boundary.
 - **«extend»:** Reset Password extends UC-01 Log In (alternative flow A3 in 3.2.1), and UC-15 Generate Performance Report extends UC-14 View Performance Dashboard.
+- A use case shared by several actors appears once, with an association to each of them.
 - All four actors are linked to UC-01 Log In. All use cases except UC-02 and Reset Password require the actor to be logged in.
 
 #### 3.2.1 Use Case 1: Log In
@@ -494,9 +503,9 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Field | | Details |
 |---|---|---|
 | **Use Case ID** | | **UC-14** |
-| Actors | | Sustainability Officer, Administrator |
-| Trigger | | Officer or administrator logs in (the dashboard is their home page) or clicks **Dashboard**. |
-| Preconditions | | User is logged in (UC-01) as a Sustainability Officer or Administrator. |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer logs in (the dashboard is their home page) or clicks **Dashboard**. |
+| Preconditions | | User is logged in (UC-01) as a Sustainability Officer. |
 | Normal Flow | Description | 1. System shows the dashboard for the current month by default.<br>2. System shows the total weight collected by waste type and by recycling point (FR-26).<br>3. System shows the number of open reports, the overdue tasks, and the average time to resolve a report (FR-27).<br>4. User picks a different date range.<br>5. System recalculates and redraws all figures for that range. |
 | | Postconditions | The user has seen the performance figures for the chosen range. No data is changed. |
 | Alternative flows and exceptions | | **A1 Trend analysis (OPT-03):** user opens the **Trends** tab. The system shows weekly and monthly charts of weight by waste type and flags any point whose weekly weight is more than 30% above its 4-week average.<br>**A2 Drill down:** user clicks an overdue task or an open report and the system opens it (UC-10 or UC-13).<br>**A3 Export:** user clicks **Export** (extend: UC-15).<br>**E1 No data in range:** system shows zero totals and a message that no collections were recorded.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
@@ -528,6 +537,19 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Mark all as read:** user clicks **Mark all as read** and the system sets every notification to read.<br>**A2 No notifications:** system shows a message that there is nothing new.<br>**A3 Escalation notice (officers):** an officer sees a notification for a High priority report that has had no action for 4 working hours (FR-31) and opens it to review the report.<br>**E1 Item no longer available:** if the linked report or task has been reassigned away from the user, the system shows a message and only marks the notification as read. |
 | Non-functional requirements | | NFR-06, NFR-08 |
 
+#### 3.2.17 Use Case 17: Monitor System Usage
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-17** |
+| Actors | | Administrator |
+| Trigger | | Administrator clicks **System Usage** in the main menu. |
+| Preconditions | | Administrator is logged in (UC-01). |
+| Normal Flow | Description | 1. System shows the usage summary for the current month by default.<br>2. System shows the number of user accounts by role and by status.<br>3. System shows the new registrations, users who logged in, reports submitted and tasks completed in the date range (FR-32).<br>4. Administrator picks a different date range.<br>5. System recalculates the date range figures. |
+| | Postconditions | The administrator has seen how much the system is used. No data is changed. |
+| Alternative flows and exceptions | | **A1 Manage accounts:** administrator clicks an account count and the system opens User Management filtered to it (UC-04).<br>**E1 No activity in range:** system shows zero totals and a message that there was no activity.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
+| Non-functional requirements | | NFR-03, NFR-08 |
+
 ---
 
 ## 4 Logical Database Design
@@ -554,7 +576,7 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 
 | Entity | Description |
 |---|---|
-| USER | Every person who uses the system. A single table with a `role` column is used instead of separate tables per actor, because all roles share the same login fields and the role-specific data is small. Email is unique. `locked_until` supports the login lockout (FR-04); the token hash columns support email verification (FR-02) and password reset (FR-05). |
+| USER | Every person who uses the system. A single table with a `role` column is used instead of separate tables per actor, because all roles share the same login fields and the role-specific data is small. Email is unique. `locked_until` supports the login lockout (FR-04); `last_login_at` records the most recent login (UC-01) and is used for usage figures (FR-32); the token hash columns support email verification (FR-02) and password reset (FR-05). |
 | RECYCLING_POINT | A physical location on campus where one or more bins are placed. Points are deactivated, not deleted, so that old reports and records stay valid. |
 | BIN | A single container at a point for one waste type. A point can have zero or more bins (1:M, optional), since a new point is saved before its bins are added. `fill_status` is the latest known status. `qr_code` is unique and used by FR-11. |
 | WASTE_REPORT | A problem raised by a student or staff member about a point, and optionally a specific bin. `duplicate_of_id` is a self-reference used when the report is closed as a duplicate. Reports are never deleted (FR-17). |
@@ -586,7 +608,7 @@ EcoBin MMU uses a three-tier architecture, a form of the layered architectural s
 
 | Subsystem | Owner | Provides | Uses |
 |---|---|---|---|
-| M1 User Management | Adam | Login, token issue and check, role guard used by all other modules | Email service |
+| M1 User Management | Adam | Login, token issue and check, role guard used by all other modules, system usage summary | Email service; reads report and task counts from M3 and M4 |
 | M2 Recycling Point and Bin Management | Tian Yang | Point and bin data, QR codes, bin status updates | M1 (auth) |
 | M3 Waste Reporting | Aidan | Report create/review/close; "create task from report" call to M4 | M1, M2 (point/bin lookup), M4, M5 notifications |
 | M4 Collection Scheduling and Assignment | Hafiy | Schedules, task generation, assignment, collection records; "resolve report" call to M3 | M1, M2 (bin list, fill status), M3, M5 notifications |
@@ -615,7 +637,9 @@ EcoBin MMU uses a three-tier architecture, a form of the layered architectural s
 flowchart LR
     L[Login] -->|Student/Staff| S1[My Reports]
     L -->|Worker| W1[Today's Tasks]
-    L -->|Officer/Admin| O1[Dashboard]
+    L -->|Officer| O1[Dashboard]
+    L -->|Admin| A1[User Management]
+    A1 --> A2[System Usage]
     L --> R[Register] --> L
     L --> FP[Forgot Password] --> L
 
@@ -635,13 +659,14 @@ flowchart LR
     O1 --> O5[Points and Bins]
     O1 --> O6[Schedules]
     O1 --> O7[Performance Report Export]
-    O1 --> O8[User Management - Admin only]
 
-    S1 & W1 & O1 --> N[Notifications]
-    S1 & W1 & O1 --> PR[Profile]
+    A1 --> MAP
+
+    S1 & W1 & O1 & A1 --> N[Notifications]
+    S1 & W1 & O1 & A1 --> PR[Profile]
 ```
 
-The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 13 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, and notifications. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 14 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, and system usage. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
 **Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
@@ -673,7 +698,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 3: Today's Tasks and Record Collection, iPhone](wireframes/wf3-todays-tasks-iphone.svg)
 
-**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer/Admin)**
+**Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer)**
 
 *Laptop:*
 
@@ -772,11 +797,21 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 *iPhone:*
 
 ![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.svg)
+**Wireframe 14: System Usage (UC-17, Administrator)**
+
+*Laptop:*
+
+![Wireframe 14: System Usage, laptop](wireframes/wf14-system-usage-laptop.svg)
+
+*iPhone:*
+
+![Wireframe 14: System Usage, iPhone](wireframes/wf14-system-usage-iphone.svg)
 
 | Screen | Use cases | Owner |
 |---|---|---|
 | Login, Register, Forgot Password, Profile | UC-01, UC-02, UC-03 | Adam |
 | User Management | UC-04 | Adam |
+| System Usage | UC-17 | Adam |
 | Points and Bins, Recycling Points list | UC-05, UC-06 | Tian Yang |
 | Report a Problem, My Reports, Report Detail, Reports Queue, Report Review | UC-07, UC-08, UC-13 | Aidan |
 | Schedules, Task Assignment, Today's Tasks, Task Detail | UC-09 to UC-12 | Hafiy |
@@ -799,6 +834,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | FR-03, FR-04, FR-05 | UC-01 | USER | M1 / Login, Forgot Password |
 | FR-06 | UC-03 | USER | M1 / Profile |
 | FR-07 | UC-04 | USER | M1 / User Management |
+| FR-32 | UC-17 | USER, WASTE_REPORT, COLLECTION_TASK | M1 / System Usage |
 | FR-08 | All | USER (role) | M1 middleware / all screens |
 | FR-09, FR-12 | UC-05 | RECYCLING_POINT | M2 / Points and Bins, Recycling Points |
 | FR-10, FR-11 | UC-06 | BIN | M2 / Points and Bins |
@@ -812,16 +848,16 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | FR-26, FR-27 | UC-14 | COLLECTION_RECORD, WASTE_REPORT, COLLECTION_TASK, STATUS_LOG | M5 / Dashboard |
 | FR-28 | UC-15 | COLLECTION_RECORD | M5 / Export |
 | FR-29, FR-30, FR-31 | UC-16, Send Notification | NOTIFICATION | M5 / Notifications, scheduler job |
-| OPT-01 | UC-08, UC-13 | REWARD_TRANSACTION, USER, WASTE_REPORT | M3 / My Reports, Leaderboard |
+| OPT-01 | UC-08, UC-12, UC-13 | REWARD_TRANSACTION, USER, WASTE_REPORT | M3 / My Reports, Leaderboard |
 | OPT-02 | UC-11, UC-12, Recycling Points list | RECYCLING_POINT, BIN, COLLECTION_TASK | Map (reads M2, M4) / Campus Map |
 | OPT-03 | UC-14 | COLLECTION_RECORD | M5 / Dashboard trend chart |
 | OPT-04 | UC-11 | COLLECTION_TASK, RECYCLING_POINT | M4 / Today's Tasks (suggested order) |
-| NFR-01 to NFR-04 | UC-01, UC-07 | USER, WASTE_REPORT | M1 middleware, data access layer |
+| NFR-01 to NFR-04 | UC-01, UC-07, UC-17 | USER, WASTE_REPORT | M1 middleware, data access layer |
 | NFR-09, NFR-10 | UC-12, UC-13 | STATUS_LOG, COLLECTION_RECORD | Data access layer |
 | NFR-05 | UC-07, UC-08, UC-10, UC-11, UC-12, UC-14, UC-15 | WASTE_REPORT, COLLECTION_TASK, COLLECTION_RECORD | M3, M4, M5 / Report a Problem, Today's Tasks, Dashboard |
 | NFR-06 | UC-10, UC-11, UC-13, UC-16, Send Notification | NOTIFICATION | M5 notifications / Notifications (bell icon) |
 | NFR-07 | UC-07 | WASTE_REPORT | M3 / Report a Problem (Wireframe 1) |
-| NFR-08 | UC-02, UC-03, UC-07, UC-08, UC-11, UC-12, UC-14, UC-16 | None (layout only) | Client / all screens (laptop and iPhone wireframes) |
+| NFR-08 | UC-02, UC-03, UC-07, UC-08, UC-11, UC-12, UC-14, UC-16, UC-17 | None (layout only) | Client / all screens (laptop and iPhone wireframes) |
 | NFR-11 | All | All | Backend modules M1 to M5 and the shared data access layer (Section 5) |
 
 **Consistency check**
@@ -831,9 +867,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 - Every entity in the ERD is used by at least one FR.
 
 **Open issues**
-1. Confirm with the tutor whether the Administrator should also be able to do all officer tasks or only manage accounts.
-2. Confirm with the tutor how many points each resolved report should earn (OPT-01). The draft assumes a fixed amount per report.
-3. Agree on how to host the prototype for the demo (local machine or a free cloud host).
+1. Agree on how to host the prototype for the demo (local machine or a free cloud host).
 
 **Implementation priorities for Part II**
 1. M1 authentication and role guard, plus the full database schema (Week 8). Every other module depends on these.
