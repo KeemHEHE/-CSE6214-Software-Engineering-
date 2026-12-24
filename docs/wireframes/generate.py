@@ -1414,10 +1414,55 @@ def wf14_iphone():
     s.save("wf14-system-usage-iphone.svg")
 
 
+# ---------------------------------------------------------------- WF15 My Profile (Adam)
+def profile_form(s, x, y, w, mx):
+    s.field(x, y, w, "Full name", "Nur Aisyah binti Ahmad")
+    s.field(x, y + 64, w, "Phone", "012-345 6789")
+    s.mark(mx, y + 17, "Users can edit their own name and phone number (FR-06). A badly formatted value is highlighted and not saved (E2).")
+    s.field(x, y + 128, w, "MMU email (read-only)", "aisyah@student.mmu.edu.my")
+    s.field(x, y + 192, w, "Role (read-only)", "Student/Staff")
+    s.mark(mx, y + 177, "Email and role are read-only. Only the administrator can change a role (FR-07).")
+    s.check(x, y + 256, "Send notifications to my email", True)
+    s.mark(mx, y + 250, "Turns email notifications on or off (FR-06, FR-29). In-app notifications are always shown.")
+    s.button(x, y + 272, w, "Save changes", True, 40)
+
+
+def password_form(s, x, y, w, mx):
+    s.text(x, y, "Change password", 14, 700)
+    s.field(x, y + 36, w, "Current password", "**********")
+    s.field(x, y + 100, w, "New password", "**********")
+    s.field(x, y + 164, w, "Confirm new password", "**********")
+    s.button(x, y + 212, w, "Change password", False, 40)
+    s.mark(mx, y + 232, "The current password is checked first, and the new one needs at least 8 characters (UC-03 A1, E1).")
+    s.button(x, y + 272, w, "Log out", False, 40)
+    s.mark(mx, y + 292, "Log out ends the session and returns to the login page (FR-03).")
+
+
+def wf15_laptop():
+    s = Svg(1500, 820, "Wireframe 15: My Profile (Laptop)", "UC-03 · All users · laptop browser (student shown) · Owner: Adam")
+    x, y = s.browser(30, 100, 1060, 690, "Profile", STUDENT_NAV, "Dev (Student)")
+    x += 24; y += 30
+    s.text(x, y + 10, "My profile", 18, 700)
+    profile_form(s, x, y + 60, 420, x + 440)
+    password_form(s, x + 520, y + 48, 420, x + 960)
+    s.notes_panel(1120, 130, 350)
+    s.save("wf15-profile-laptop.svg")
+
+
+def wf15_iphone():
+    s = Svg(1320, 1000, "Wireframe 15: My Profile (iPhone)", "UC-03 · All users · iPhone (390 × 844) · Owner: Adam")
+    x, y = s.phone(40, 110, "My Profile")
+    profile_form(s, x + 16, y + 40, 328, x + 356)
+    x, y = s.phone(490, 110, "My Profile", bell=False)
+    password_form(s, x + 16, y + 34, 328, x + 356)
+    s.notes_panel(930, 140, 370)
+    s.save("wf15-profile-iphone.svg")
+
+
 os.makedirs(OUT, exist_ok=True)
 for fn in (wf1_laptop, wf1_iphone, wf2_laptop, wf2_iphone, wf3_laptop, wf3_iphone, wf4_laptop, wf4_iphone,
            wf5_laptop, wf5_iphone, wf6_laptop, wf6_iphone, wf7_laptop, wf7_iphone, wf8_laptop, wf8_iphone,
            wf9_laptop, wf9_iphone, wf10_laptop, wf10_iphone, wf11_laptop, wf11_iphone,
-           wf12_laptop, wf12_iphone, wf13_laptop, wf13_iphone, wf14_laptop, wf14_iphone):
+           wf12_laptop, wf12_iphone, wf13_laptop, wf13_iphone, wf14_laptop, wf14_iphone, wf15_laptop, wf15_iphone):
     fn()
 print("written:", sorted(os.listdir(OUT)))
