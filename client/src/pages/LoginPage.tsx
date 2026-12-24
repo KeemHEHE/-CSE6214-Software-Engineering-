@@ -4,45 +4,57 @@ import { useNavigate, Link } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth/AuthContext';
 
+// Wireframe 9 (UC-01): Log in. The server's message counts down the tries left (FR-04).
 export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const { setToken } = useAuth();
   const navigate = useNavigate();
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    setBusy(true);
     try {
-      const { token } = await api.login({ email, password });
+      const { token } = await api.login({ email: email.trim(), password });
       setToken(token);
-      navigate('/');
+      navigate('/'); // the home page for the user's role (FR-08)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
+    } finally {
+      setBusy(false);
     }
   }
 
   return (
     <div className="auth-page">
-      <h1>Login</h1>
+      <h1>Log in</h1>
+      <p>Use your MMU email and password.</p>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
       <form onSubmit={handleSubmit}>
-        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        {error && <p className="error">{error}</p>}
-        <button type="submit">Login</button>
+        <label>
+          MMU email
+          <input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </label>
+        <label>
+          Password
+          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </label>
+        <p style={{ textAlign: 'right', margin: 0 }}>
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
+        <button type="submit" disabled={busy}>
+          Log in
+        </button>
       </form>
       <p>
-        <Link to="/forgot-password">Forgot password?</Link>
-      </p>
-      <p>
-        No account? <Link to="/register">Register</Link>
+        New here? <Link to="/register">Create an account ›</Link>
       </p>
     </div>
   );

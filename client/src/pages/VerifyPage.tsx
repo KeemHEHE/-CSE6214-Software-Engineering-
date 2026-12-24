@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 
+// FR-02: the emailed link opens this page with the email and token filled in.
 export function VerifyPage() {
-  const [email, setEmail] = useState('');
-  const [token, setToken] = useState('');
+  const [params] = useSearchParams();
+  const [email, setEmail] = useState(params.get('email') ?? '');
+  const [token, setToken] = useState(params.get('token') ?? '');
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
@@ -13,7 +15,7 @@ export function VerifyPage() {
     e.preventDefault();
     setError(null);
     try {
-      await api.verify({ email, token });
+      await api.verify({ email: email.trim(), token: token.trim() });
       navigate('/login');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Verification failed');
@@ -22,17 +24,23 @@ export function VerifyPage() {
 
   return (
     <div className="auth-page">
-      <h1>Verify Account</h1>
-      <p>
-        In this prototype, email sending is stubbed to the server console (no SMTP configured). Check the
-        backend's console log for the verification token after registering.
-      </p>
+      <h1>Verify your account</h1>
+      <p>Open the link we emailed you, or paste the verification token here.</p>
       <form onSubmit={handleSubmit}>
-        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input placeholder="Verification token" value={token} onChange={(e) => setToken(e.target.value)} required />
+        <label>
+          MMU email
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </label>
+        <label>
+          Verification token
+          <input value={token} onChange={(e) => setToken(e.target.value)} required />
+        </label>
         {error && <p className="error">{error}</p>}
         <button type="submit">Verify</button>
       </form>
+      <p>
+        <Link to="/login">Back to log in</Link>
+      </p>
     </div>
   );
 }

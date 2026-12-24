@@ -220,10 +220,14 @@ export const api = {
   getMap: () => request<MapPoint[]>('/map'),
 
   // M1 admin
-  getUsers: () => request<AppUser[]>('/users'),
+  getUsers: (q: { q?: string; role?: string; status?: string; page?: number; pageSize?: number }) => {
+    const p = new URLSearchParams();
+    Object.entries(q).forEach(([k, v]) => v !== undefined && v !== '' && p.set(k, String(v)));
+    return request<UserPage>(`/users?${p.toString()}`);
+  },
   getWorkers: () => request<{ user_id: number; name: string }[]>('/users/workers'),
 
-  createUser: (data: { name: string; email: string; password: string; role: Role; phone?: string }) =>
+  createUser: (data: { name: string; email: string; role: Role; phone?: string }) =>
     request<{ userId: number }>('/users', { method: 'POST', body: JSON.stringify(data) }),
 
   setUserRole: (id: number, role: Role) =>
@@ -242,6 +246,14 @@ export interface Profile {
   status: string;
   email_notify: number;
   created_at: string;
+}
+
+export interface UserPage {
+  users: AppUser[];
+  total: number;
+  page: number;
+  pages: number;
+  pageSize: number;
 }
 
 export interface AppUser {

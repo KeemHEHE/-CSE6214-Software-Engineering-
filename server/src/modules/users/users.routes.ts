@@ -1,8 +1,11 @@
 // M1 User Management: UC-03 Manage Own Profile, UC-04 Manage User Accounts.
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 import { db } from '../../db';
 import { requireAuth, requireRole, Role } from '../../middleware/auth';
+import { generateToken } from '../../utils/tokens';
+import { sendEmail } from '../../utils/mailer';
 
 export const usersRouter = Router();
 
@@ -80,12 +83,38 @@ usersRouter.patch('/me', requireAuth, async (req, res) => {
   res.json({ updated: true });
 });
 
-// UC-04: administrator manages all accounts.
-usersRouter.get('/', requireAuth, requireRole('ADMIN'), (_req, res) => {
+// UC-04: administrator manages all accounts. Search by name or email, filter by role and status, paged.
+usersRouter.get('/', requireAuth, requireRole('ADMIN'), (req, res) => {
+  const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  const role = typeof req.query.role === 'string' ? req.query.role : '';
+  const status = typeof req.query.status === 'string' ? req.query.status : '';
+  const pageSize = Math.min(50, Math.max(1, Number(req.query.pageSize) || 10));
+  const where: string[] = [];
+  const args: (string | number)[] = [];
+  if (q) {
+    where.push("(name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\')");
+    const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    args.push(like, like);
+  }
+  if (ROLES.includes(role as Role)) {
+    where.push('role = ?');
+    args.push(role);
+  }
+  if (STATUSES.includes(status)) {
+    where.push('status = ?');
+    args.push(status);
+  }
+  const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
+  const total = (db.prepare(`SELECT COUNT(*) AS n FROM USER ${clause}`).get(...args) as { n: number }).n;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(pages, Math.max(1, Number(req.query.page) || 1));
   const users = db
-    .prepare('SELECT user_id, name, email, phone, role, status, created_at FROM USER ORDER BY user_id')
-    .all();
-  res.json(users);
+    .prepare(
+      `SELECT user_id, name, email, phone, role, status, created_at FROM USER ${clause}
+       ORDER BY name COLLATE NOCASE, user_id LIMIT ? OFFSET ?`
+    )
+    .all(...args, pageSize, (page - 1) * pageSize);
+  res.json({ users, total, page, pages, pageSize });
 });
 
 // FR-21: officers pick a worker to assign tasks to; expose only id and name.
@@ -96,33 +125,71 @@ usersRouter.get('/workers', requireAuth, requireRole('OFFICER', 'ADMIN'), (_req,
   res.json(workers);
 });
 
-usersRouter.post('/', requireAuth, requireRole('ADMIN'), async (req, res) => {
-  const { name, email, phone, password, role } = req.body as {
-    name: string;
-    email: string;
-    phone?: string;
-    password: string;
-    role: Role;
-  };
+const ROLES: Role[] = ['STUDENT_STAFF', 'WORKER', 'OFFICER', 'ADMIN'];
+const STATUSES = ['PENDING', 'ACTIVE', 'LOCKED', 'INACTIVE'];
+const STAFF_ROLES: Role[] = ['WORKER', 'OFFICER', 'ADMIN'];
+const STAFF_INVITE_DAYS = 7;
+const CLIENT_URL = process.env.CLIENT_URL ?? 'http://localhost:5173';
 
-  const passwordHash = await bcrypt.hash(password, 10);
+// FR-07: the admin creates worker, officer and admin accounts. No password is chosen here: the new user
+// sets one through an emailed link, as in Forgot Password (FR-05).
+usersRouter.post('/', requireAuth, requireRole('ADMIN'), (req, res) => {
+  const body = (req.body ?? {}) as { name?: unknown; email?: unknown; phone?: unknown; role?: unknown };
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+  if (!name || name.length > 100) return res.status(400).json({ error: 'Full name is required (1-100 characters)', field: 'name' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !(email.endsWith('@mmu.edu.my') || email.endsWith('@student.mmu.edu.my'))) {
+    return res.status(400).json({ error: 'Use an @mmu.edu.my email address', field: 'email' });
+  }
+  if (phone && !PHONE_RE.test(phone)) return res.status(400).json({ error: 'Phone number format is invalid', field: 'phone' });
+  if (!STAFF_ROLES.includes(body.role as Role)) return res.status(400).json({ error: 'Choose a role', field: 'role' });
+  if (db.prepare('SELECT 1 FROM USER WHERE email = ?').get(email)) {
+    return res.status(409).json({ error: 'That email is already registered', field: 'email' });
+  }
+
+  const { token, hash } = generateToken();
+  const expires = new Date(Date.now() + STAFF_INVITE_DAYS * 86_400_000).toISOString();
+  // The placeholder password hash can never match a typed password.
   const result = db
     .prepare(
-      "INSERT INTO USER (name, email, password_hash, phone, role, status) VALUES (?, ?, ?, ?, ?, 'ACTIVE')"
+      `INSERT INTO USER (name, email, password_hash, phone, role, status, reset_token_hash, reset_expires_at)
+       VALUES (?, ?, ?, ?, ?, 'ACTIVE', ?, ?)`
     )
-    .run(name, email, passwordHash, phone ?? null, role);
+    .run(name, email, `!invite-${crypto.randomBytes(16).toString('hex')}`, phone || null, body.role as string, hash, expires);
 
+  sendEmail(
+    email,
+    'Your EcoBin MMU account',
+    `An administrator created an account for you. Set your password here (valid ${STAFF_INVITE_DAYS} days): ${CLIENT_URL}/reset-password?email=${encodeURIComponent(email)}&token=${token}\nReset token: ${token}`
+  );
   res.status(201).json({ userId: result.lastInsertRowid });
 });
 
+// FR-07: change a user's role. The role is read from the database on every request, so it applies at once.
 usersRouter.patch('/:id/role', requireAuth, requireRole('ADMIN'), (req, res) => {
-  const { role } = req.body as { role: Role };
-  db.prepare('UPDATE USER SET role = ? WHERE user_id = ?').run(role, req.params.id);
+  const { role } = (req.body ?? {}) as { role?: unknown };
+  if (!ROLES.includes(role as Role)) return res.status(400).json({ error: 'Invalid role' });
+  const id = Number(req.params.id);
+  if (id === req.user!.id) return res.status(409).json({ error: 'You cannot change your own role' });
+  const result = db.prepare('UPDATE USER SET role = ? WHERE user_id = ?').run(role as string, id);
+  if (result.changes === 0) return res.status(404).json({ error: 'User not found' });
   res.json({ updated: true });
 });
 
+// NFR-09: accounts are deactivated, never deleted. Activating also clears a login lockout.
 usersRouter.patch('/:id/status', requireAuth, requireRole('ADMIN'), (req, res) => {
-  const { status } = req.body as { status: 'ACTIVE' | 'INACTIVE' };
-  db.prepare('UPDATE USER SET status = ? WHERE user_id = ?').run(status, req.params.id);
+  const { status } = (req.body ?? {}) as { status?: unknown };
+  if (status !== 'ACTIVE' && status !== 'INACTIVE') return res.status(400).json({ error: 'Status must be ACTIVE or INACTIVE' });
+  const id = Number(req.params.id);
+  if (id === req.user!.id) return res.status(409).json({ error: 'You cannot deactivate your own account' });
+  const target = db.prepare('SELECT status, verify_token_hash FROM USER WHERE user_id = ?').get(id) as
+    | { status: string; verify_token_hash: string | null }
+    | undefined;
+  if (!target) return res.status(404).json({ error: 'User not found' });
+  if (status === 'ACTIVE' && target.status === 'PENDING') {
+    return res.status(409).json({ error: 'This user has not verified their email yet' });
+  }
+  db.prepare('UPDATE USER SET status = ?, failed_logins = 0, locked_until = NULL WHERE user_id = ?').run(status, id);
   res.json({ updated: true });
 });
