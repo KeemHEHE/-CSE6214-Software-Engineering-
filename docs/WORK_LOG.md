@@ -82,6 +82,8 @@ On branch `adam/tutor-clarifications`, built on Hafiy's branch (not merged into 
 - **Reward points defined:** 10 points per resolved report, once per report, none for rejected or duplicate reports (same as the code).
 - Updated the use case diagram, ERD, navigation flow, traceability table and officer wireframe menus. Closed the two tutor questions in Section 7.
 
+- **Pre-submission fixes (version 0.22):** use case headings use the UC IDs, Gantt chart and risk R9 updated, wireframes exported to PNG (rerun `rsvg-convert -z 2` after changing `generate.py`), note added to my Week 2 tracker.
+
 ### Still to do in Part II
 
 - Code: add `last_login_at` to `schema.sql` and record it at login, build the System Usage page, and remove `ADMIN` from the officer routes.

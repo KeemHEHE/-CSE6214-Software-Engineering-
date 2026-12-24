@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.21 (draft) / 24/12/2026
+- **Version:** 0.22 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -64,6 +64,7 @@
 | 0.19 | 22/12/2026 | Adam | References checked: Mermaid now cited in Section 1.6, and the old draw.io note removed from Section 8. |
 | 0.20 | 23/12/2026 | Hafiy | Risk register updated to Week 7: R2 reduced (MS3 met), status of R1, R3, R4, R5 and R9 updated (diagrams are now PNG; wireframes still to be exported to PNG for the PDF). Hafiy's Week 5 tracker entry now covers only getting the project running, and a new Week 6 entry covers the Part I progress check. New Week 2 entry (understanding the assignment) and Week 7 entry (final check before submission); comments added to Weeks 2, 3, 5 and 6. |
 | 0.21 | 24/12/2026 | Adam | Tutor's clarifications applied. Administrator now manages accounts and monitors system usage: added FR-32, UC-17 Monitor System Usage (3.2.17), Wireframe 14 and `USER.last_login_at`; Administrator removed from the officer use cases, including UC-14. Reward point rules defined (10 points per resolved report). Use case diagram, ERD, navigation flow and traceability updated; the two tutor questions in Section 7 closed. |
+| 0.22 | 24/12/2026 | Adam | Pre-submission fixes: use case headings now use the UC IDs; traceability review completed; Gantt chart, progress note and risk R9 updated; wireframe images exported to PNG; note added to Adam's Week 2 tracker. |
 
 ---
 
@@ -160,7 +161,7 @@ The Gantt chart and the navigation flow in Section 6 are drawn with Mermaid (Mer
 
 ```mermaid
 gantt
-    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 21/12/2026 (Week 7)
+    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 24/12/2026 (Week 7)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     todayMarker off
@@ -174,9 +175,9 @@ gantt
     ERD and data dictionary              :done,   p6, after p4, 14d
     Architecture                         :done,   p7, 2026-12-07, 7d
     Wireframes                           :done,   p8, 2026-12-07, 2026-12-19
-    Traceability and review              :active, p9, 2026-12-14, 2026-12-20
+    Traceability and review              :done,   p9, 2026-12-14, 2026-12-20
     MS3 design complete                  :milestone, m3, 2026-12-20, 0d
-    Diagrams redrawn as images           :active, p11, 2026-12-14, 2026-12-22
+    Diagrams redrawn as images           :done,   p11, 2026-12-14, 2026-12-22
     Final review, PDF export and submit  :        p10, after p9, 7d
     MS4 Part I submitted                 :milestone, m4, 2026-12-27, 0d
     section Part II
@@ -190,7 +191,7 @@ gantt
     Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 7 (21/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 13 wireframes (each in a laptop and an iPhone version, finished 19/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, and UC-17 was added on 24/12/2026 after the tutor's clarification. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and redrawing the diagrams as images are still in progress and are due before the final review. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 14 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage one on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, and UC-17 was added on 24/12/2026 after the tutor's clarification. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
@@ -204,7 +205,7 @@ gantt
 | R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
 | R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
 | R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
-| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD and architecture diagram are now PNG images. The 26 wireframe images are still SVG: export them to PNG and check every page of the PDF before submitting on 27/12/2026. |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD, architecture diagram and all 28 wireframe images are now PNG. Every page of the PDF still has to be checked before submitting on 27/12/2026. |
 
 ---
 
@@ -329,7 +330,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 - A use case shared by several actors appears once, with an association to each of them.
 - All four actors are linked to UC-01 Log In. All use cases except UC-02 and Reset Password require the actor to be logged in.
 
-#### 3.2.1 Use Case 1: Log In
+#### 3.2.1 UC-01 Log In
 
 | Field | | Details |
 |---|---|---|
@@ -342,7 +343,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account inactive or unverified:** system shows a message and offers to resend the verification email.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05). |
 | Non-functional requirements | | NFR-01, NFR-02, NFR-03 |
 
-#### 3.2.2 Use Case 2: Submit Waste Report
+#### 3.2.2 UC-07 Submit Waste Report
 
 | Field | | Details |
 |---|---|---|
@@ -355,7 +356,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Possible duplicate:** at step 5, if an open report for the same bin and category exists from the last 24 hours, the system shows it and asks "Submit anyway?" The user can cancel or continue (FR-18).<br>**E1 Invalid photo:** if the file is not JPG/PNG or is over 5 MB, the system rejects it and keeps the other fields filled in.<br>**E2 Missing fields:** system highlights the missing point or category and does not submit. |
 | Non-functional requirements | | NFR-04, NFR-05, NFR-07, NFR-08, NFR-09 |
 
-#### 3.2.3 Use Case 3: Review and Resolve Reports
+#### 3.2.3 UC-13 Review and Resolve Reports
 
 | Field | | Details |
 |---|---|---|
@@ -368,7 +369,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Resolve directly:** at step 4 the officer marks the report Resolved with a note (for example the bin was already emptied).<br>**A2 Duplicate:** officer selects the original report; the system sets status Duplicate and links the two. The report is kept, not deleted (FR-17).<br>**A3 Reject:** officer rejects with a reason (for example not on campus). Reporter is notified.<br>**E1 Report already handled:** if another officer changed the report meanwhile, the system shows the latest status and asks the officer to reload. |
 | Non-functional requirements | | NFR-06, NFR-09 |
 
-#### 3.2.4 Use Case 4: Assign Collection Tasks
+#### 3.2.4 UC-10 Assign Collection Tasks
 
 | Field | | Details |
 |---|---|---|
@@ -381,7 +382,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Reassign:** officer selects a task that is Assigned but not yet In Progress and picks another worker. The system notifies both workers.<br>**E1 Task already started:** system blocks reassignment of tasks In Progress or Completed.<br>**E2 Worker deactivated:** system hides inactive workers and flags their open tasks as unassigned. |
 | Non-functional requirements | | NFR-05, NFR-06, NFR-09 |
 
-#### 3.2.5 Use Case 5: Update Task and Record Collection
+#### 3.2.5 UC-12 Update Task and Record Collection
 
 | Field | | Details |
 |---|---|---|
@@ -394,7 +395,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task goes back to the officer's unassigned list for the next day.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09, NFR-10 |
 
-#### 3.2.6 Use Case 6: Manage Collection Schedules
+#### 3.2.6 UC-09 Manage Collection Schedules
 
 | Field | | Details |
 |---|---|---|
@@ -407,7 +408,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Edit:** officer selects a schedule and changes the days, time slot or waste type. The change applies to tasks not yet generated, not to existing ones.<br>**A2 Deactivate:** officer deactivates a schedule. No new tasks are generated from it, but existing tasks and records are kept. Schedules are deactivated, not deleted.<br>**E1 No day selected:** system highlights the field and does not save.<br>**E2 Duplicate schedule:** if the same point, waste type, day and time already exist, the system rejects it and shows a message.<br>**E3 Point inactive or no bin of that waste type:** system shows an error and does not save. |
 | Non-functional requirements | | NFR-03, NFR-09 |
 
-#### 3.2.7 Use Case 7: View Assigned Tasks
+#### 3.2.7 UC-11 View Assigned Tasks
 
 | Field | | Details |
 |---|---|---|
@@ -420,7 +421,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 No tasks:** system shows a message that no tasks are assigned for today.<br>**A2 Upcoming tasks:** worker opens **Upcoming Tasks** and sees tasks assigned for the next 7 days (FR-22).<br>**A3 Suggested order (OPT-04):** worker taps **Suggest visiting order** and the system lists today's open tasks in a suggested order based on the recycling points' locations. The order is only a suggestion and does not change any task.<br>**E1 Task reassigned or changed meanwhile:** when the worker refreshes, the system shows the latest list, and a task reassigned to someone else no longer appears. |
 | Non-functional requirements | | NFR-05, NFR-06, NFR-08 |
 
-#### 3.2.8 Use Case 8: Track Report Status
+#### 3.2.8 UC-08 Track Report Status
 
 | Field | | Details |
 |---|---|---|
@@ -433,7 +434,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 No reports submitted:** at step 2, if the user has no submitted reports, the system displays an empty state with a shortcut button to **Report a Problem**.<br>**E1 Unauthorized access:** at step 3, if a user attempts to access a report belonging to another user, the system denies access and shows an error message. |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09 |
 
-#### 3.2.9 Use Case 9: Register Account
+#### 3.2.9 UC-02 Register Account
 
 | Field | | Details |
 |---|---|---|
@@ -446,7 +447,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Link expired or lost:** user asks for a new link from the login page (UC-01 A2). The system sends a new link and the old one stops working.<br>**E1 Email outside MMU domains:** at step 4 the system shows "Please use your MMU email" and does not save (FR-01).<br>**E2 Email already registered:** system shows a message and offers a link to the login page.<br>**E3 Passwords do not match, or password too short:** system highlights the field and does not save. |
 | Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
 
-#### 3.2.10 Use Case 10: Manage Own Profile
+#### 3.2.10 UC-03 Manage Own Profile
 
 | Field | | Details |
 |---|---|---|
@@ -459,7 +460,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Change password:** at step 2 the user clicks **Change Password**, enters their current password and the new one twice. The system checks the current password, saves the new hash and keeps the user logged in.<br>**E1 Wrong current password:** system shows an error and keeps the old password.<br>**E2 Invalid input:** an empty name or a badly formatted phone number is highlighted and not saved. |
 | Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
 
-#### 3.2.11 Use Case 11: Manage User Accounts
+#### 3.2.11 UC-04 Manage User Accounts
 
 | Field | | Details |
 |---|---|---|
@@ -472,7 +473,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Change role:** administrator selects a user and picks a new role. The new role applies from the user's next request (FR-08).<br>**A2 Deactivate:** administrator deactivates an account. The user can no longer log in, and if they are a worker, their open tasks go back to the unassigned list (UC-10 E2). Accounts are deactivated, not deleted, so their reports and records stay in the history.<br>**A3 Reactivate:** administrator sets an inactive account back to Active.<br>**E1 Email already in use:** system shows a message and does not create the account.<br>**E2 Own account:** the system does not let the administrator deactivate their own account or remove their own Administrator role. |
 | Non-functional requirements | | NFR-01, NFR-03, NFR-09 |
 
-#### 3.2.12 Use Case 12: Manage Recycling Points
+#### 3.2.12 UC-05 Manage Recycling Points
 
 | Field | | Details |
 |---|---|---|
@@ -485,7 +486,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Edit:** officer changes a point's details. Existing reports, tasks and records keep their link to the point.<br>**A2 Deactivate:** officer deactivates a point. It no longer appears in the report form or the public list, and no new tasks are generated for it. Points are deactivated, not deleted.<br>**E1 Missing name or building:** system highlights the field and does not save.<br>**E2 Duplicate name:** if an active point with the same name already exists, the system shows a message and does not save.<br>**E3 Open tasks on deactivation:** if the point has tasks that are not finished, the system warns the officer and asks them to confirm. |
 | Non-functional requirements | | NFR-03, NFR-09 |
 
-#### 3.2.13 Use Case 13: Manage Bins
+#### 3.2.13 UC-06 Manage Bins
 
 | Field | | Details |
 |---|---|---|
@@ -498,7 +499,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Edit:** officer changes the capacity or sets the fill status by hand, for example after a check on site.<br>**A2 Deactivate:** officer deactivates a removed bin. Its QR code then shows a message that the bin is no longer in use. Bins are deactivated, not deleted.<br>**A3 Reprint QR code:** officer opens a bin and downloads its existing QR code again. The code itself does not change.<br>**E1 Invalid capacity:** a capacity of zero or less is rejected.<br>**E2 Missing waste type:** system highlights the field and does not save. |
 | Non-functional requirements | | NFR-03, NFR-09 |
 
-#### 3.2.14 Use Case 14: View Performance Dashboard
+#### 3.2.14 UC-14 View Performance Dashboard
 
 | Field | | Details |
 |---|---|---|
@@ -511,7 +512,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Trend analysis (OPT-03):** user opens the **Trends** tab. The system shows weekly and monthly charts of weight by waste type and flags any point whose weekly weight is more than 30% above its 4-week average.<br>**A2 Drill down:** user clicks an overdue task or an open report and the system opens it (UC-10 or UC-13).<br>**A3 Export:** user clicks **Export** (extend: UC-15).<br>**E1 No data in range:** system shows zero totals and a message that no collections were recorded.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
 | Non-functional requirements | | NFR-05, NFR-08 |
 
-#### 3.2.15 Use Case 15: Generate Performance Report
+#### 3.2.15 UC-15 Generate Performance Report
 
 | Field | | Details |
 |---|---|---|
@@ -524,7 +525,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Current month:** if the officer picks the current month, the report covers the 1st up to today and its title says it is partial.<br>**E1 No data for the month:** system still creates the file, with zero totals and a note that no collections were recorded.<br>**E2 Generation fails:** system shows an error and asks the officer to try again. No partial file is downloaded. |
 | Non-functional requirements | | NFR-03, NFR-05 |
 
-#### 3.2.16 Use Case 16: View Notifications
+#### 3.2.16 UC-16 View Notifications
 
 | Field | | Details |
 |---|---|---|
@@ -537,7 +538,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Mark all as read:** user clicks **Mark all as read** and the system sets every notification to read.<br>**A2 No notifications:** system shows a message that there is nothing new.<br>**A3 Escalation notice (officers):** an officer sees a notification for a High priority report that has had no action for 4 working hours (FR-31) and opens it to review the report.<br>**E1 Item no longer available:** if the linked report or task has been reassigned away from the user, the system shows a message and only marks the notification as read. |
 | Non-functional requirements | | NFR-06, NFR-08 |
 
-#### 3.2.17 Use Case 17: Monitor System Usage
+#### 3.2.17 UC-17 Monitor System Usage
 
 | Field | | Details |
 |---|---|---|
@@ -672,140 +673,140 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 *Laptop:*
 
-![Wireframe 1: Report a Problem, laptop](wireframes/wf1-report-a-problem-laptop.svg)
+![Wireframe 1: Report a Problem, laptop](wireframes/wf1-report-a-problem-laptop.png)
 
 *iPhone:*
 
-![Wireframe 1: Report a Problem, iPhone](wireframes/wf1-report-a-problem-iphone.svg)
+![Wireframe 1: Report a Problem, iPhone](wireframes/wf1-report-a-problem-iphone.png)
 
 **Wireframe 2: Reports Queue and Review (UC-13, Officer)**
 
 *Laptop:*
 
-![Wireframe 2: Reports Queue and Review, laptop](wireframes/wf2-reports-queue-laptop.svg)
+![Wireframe 2: Reports Queue and Review, laptop](wireframes/wf2-reports-queue-laptop.png)
 
 *iPhone:*
 
-![Wireframe 2: Reports Queue and Review, iPhone](wireframes/wf2-reports-queue-iphone.svg)
+![Wireframe 2: Reports Queue and Review, iPhone](wireframes/wf2-reports-queue-iphone.png)
 
 **Wireframe 3: Today's Tasks and Record Collection (UC-11, UC-12, OPT-04, Worker)**
 
 *Laptop:*
 
-![Wireframe 3: Today's Tasks and Record Collection, laptop](wireframes/wf3-todays-tasks-laptop.svg)
+![Wireframe 3: Today's Tasks and Record Collection, laptop](wireframes/wf3-todays-tasks-laptop.png)
 
 *iPhone:*
 
-![Wireframe 3: Today's Tasks and Record Collection, iPhone](wireframes/wf3-todays-tasks-iphone.svg)
+![Wireframe 3: Today's Tasks and Record Collection, iPhone](wireframes/wf3-todays-tasks-iphone.png)
 
 **Wireframe 4: Performance Dashboard (UC-14, UC-15, OPT-03, Officer)**
 
 *Laptop:*
 
-![Wireframe 4: Performance Dashboard, laptop](wireframes/wf4-dashboard-laptop.svg)
+![Wireframe 4: Performance Dashboard, laptop](wireframes/wf4-dashboard-laptop.png)
 
 *iPhone:*
 
-![Wireframe 4: Performance Dashboard, iPhone](wireframes/wf4-dashboard-iphone.svg)
+![Wireframe 4: Performance Dashboard, iPhone](wireframes/wf4-dashboard-iphone.png)
 
 **Wireframe 5: Collection Schedules (UC-09, Officer)**
 
 *Laptop:*
 
-![Wireframe 5: Collection Schedules, laptop](wireframes/wf5-schedules-laptop.svg)
+![Wireframe 5: Collection Schedules, laptop](wireframes/wf5-schedules-laptop.png)
 
 *iPhone:*
 
-![Wireframe 5: Collection Schedules, iPhone](wireframes/wf5-schedules-iphone.svg)
+![Wireframe 5: Collection Schedules, iPhone](wireframes/wf5-schedules-iphone.png)
 
 **Wireframe 6: Task Assignment (UC-10, Officer)**
 
 *Laptop:*
 
-![Wireframe 6: Task Assignment, laptop](wireframes/wf6-task-assignment-laptop.svg)
+![Wireframe 6: Task Assignment, laptop](wireframes/wf6-task-assignment-laptop.png)
 
 *iPhone:*
 
-![Wireframe 6: Task Assignment, iPhone](wireframes/wf6-task-assignment-iphone.svg)
+![Wireframe 6: Task Assignment, iPhone](wireframes/wf6-task-assignment-iphone.png)
 
 **Wireframe 7: My Reports and Report Detail (UC-08, OPT-01, Student/Staff)**
 
 *Laptop:*
 
-![Wireframe 7: My Reports and Report Detail, laptop](wireframes/wf7-my-reports-laptop.svg)
+![Wireframe 7: My Reports and Report Detail, laptop](wireframes/wf7-my-reports-laptop.png)
 
 *iPhone:*
 
-![Wireframe 7: My Reports and Report Detail, iPhone](wireframes/wf7-my-reports-iphone.svg)
+![Wireframe 7: My Reports and Report Detail, iPhone](wireframes/wf7-my-reports-iphone.png)
 
 **Wireframe 8: Leaderboard (OPT-01, Student/Staff)**
 
 *Laptop:*
 
-![Wireframe 8: Leaderboard, laptop](wireframes/wf8-leaderboard-laptop.svg)
+![Wireframe 8: Leaderboard, laptop](wireframes/wf8-leaderboard-laptop.png)
 
 *iPhone:*
 
-![Wireframe 8: Leaderboard, iPhone](wireframes/wf8-leaderboard-iphone.svg)
+![Wireframe 8: Leaderboard, iPhone](wireframes/wf8-leaderboard-iphone.png)
 
 **Wireframe 9: Log In, Register and Forgot Password (UC-01, UC-02, All users)**
 
 *Laptop:*
 
-![Wireframe 9: Log In, Register and Forgot Password, laptop](wireframes/wf9-login-register-laptop.svg)
+![Wireframe 9: Log In, Register and Forgot Password, laptop](wireframes/wf9-login-register-laptop.png)
 
 *iPhone:*
 
-![Wireframe 9: Log In, Register and Forgot Password, iPhone](wireframes/wf9-login-register-iphone.svg)
+![Wireframe 9: Log In, Register and Forgot Password, iPhone](wireframes/wf9-login-register-iphone.png)
 
 **Wireframe 10: User Management (UC-04, Administrator)**
 
 *Laptop:*
 
-![Wireframe 10: User Management, laptop](wireframes/wf10-user-management-laptop.svg)
+![Wireframe 10: User Management, laptop](wireframes/wf10-user-management-laptop.png)
 
 *iPhone:*
 
-![Wireframe 10: User Management, iPhone](wireframes/wf10-user-management-iphone.svg)
+![Wireframe 10: User Management, iPhone](wireframes/wf10-user-management-iphone.png)
 
 **Wireframe 11: Campus Map (OPT-02, All users)**
 
 *Laptop:*
 
-![Wireframe 11: Campus Map, laptop](wireframes/wf11-campus-map-laptop.svg)
+![Wireframe 11: Campus Map, laptop](wireframes/wf11-campus-map-laptop.png)
 
 *iPhone:*
 
-![Wireframe 11: Campus Map, iPhone](wireframes/wf11-campus-map-iphone.svg)
+![Wireframe 11: Campus Map, iPhone](wireframes/wf11-campus-map-iphone.png)
 
 **Wireframe 12: Recycling Points and Bins (UC-05, UC-06, Officer)**
 
 *Laptop:*
 
-![Wireframe 12: Recycling Points and Bins, laptop](wireframes/wf12-points-and-bins-laptop.svg)
+![Wireframe 12: Recycling Points and Bins, laptop](wireframes/wf12-points-and-bins-laptop.png)
 
 *iPhone:*
 
-![Wireframe 12: Recycling Points and Bins, iPhone](wireframes/wf12-points-and-bins-iphone.svg)
+![Wireframe 12: Recycling Points and Bins, iPhone](wireframes/wf12-points-and-bins-iphone.png)
 
 **Wireframe 13: Notifications (UC-16, All users)**
 
 *Laptop:*
 
-![Wireframe 13: Notifications, laptop](wireframes/wf13-notifications-laptop.svg)
+![Wireframe 13: Notifications, laptop](wireframes/wf13-notifications-laptop.png)
 
 *iPhone:*
 
-![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.svg)
+![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.png)
 **Wireframe 14: System Usage (UC-17, Administrator)**
 
 *Laptop:*
 
-![Wireframe 14: System Usage, laptop](wireframes/wf14-system-usage-laptop.svg)
+![Wireframe 14: System Usage, laptop](wireframes/wf14-system-usage-laptop.png)
 
 *iPhone:*
 
-![Wireframe 14: System Usage, iPhone](wireframes/wf14-system-usage-iphone.svg)
+![Wireframe 14: System Usage, iPhone](wireframes/wf14-system-usage-iphone.png)
 
 | Screen | Use cases | Owner |
 |---|---|---|
@@ -918,7 +919,7 @@ uml-diagrams.org (n.d.) *UML Use Case Diagrams*. Available at: https://www.uml-d
 > The structure was useful because it followed the template section by section, so we could see the whole report at once. But the first version was not correct. The ERD had cardinality mistakes and a column that broke first normal form, and one Level 5 feature from the brief was missing. Some parts, like the background on how MMU handles bins today, are assumptions that still need checking with real users.
 
 **5. What did you do with the output?**
-> I kept the structure and used it to split the report and the modules between the four members, one actor and one Level 5 feature each. I fixed the ERD (SCHEDULE_DAY table, optional worker on a task, real foreign keys in STATUS_LOG) and added route optimisation (OPT-04). Every change is logged in the Revision History (versions 0.1 to 0.5). The background assumptions are listed in 2.3 and will be checked by the student survey.
+> I kept the structure and used it to split the report and the modules between the four members, one actor and one Level 5 feature each. I fixed the ERD (SCHEDULE_DAY table, optional worker on a task, real foreign keys in STATUS_LOG) and added route optimisation (OPT-04). Every change is logged in the Revision History (versions 0.1 to 0.5). The background assumptions are listed in 2.3 and will be checked by the student survey. (Note added 24/12/2026: the survey was later dropped on 21/12/2026; see R7.)
 
 **6. Reflect on the process.**
 Tick all that apply and add comments below.
