@@ -63,7 +63,7 @@ arrow(f'M1585,750 H1778'); text(1711,739,'send email',20,fill=L)
 # Data access, scheduler
 box(95,920,488,90,['Data access layer'],['Parameterised SQL, transactions'])
 arrow('M339,850 V918'); text(357,892,'all modules',20,fill=L,anchor='start')
-box(989,920,596,90,['Scheduler job (node-cron)'],['06:00 task generation, 4-hour escalation check'])
+box(989,920,596,90,['Scheduler job (node-cron)'],['06:00 task generation, escalation check, daily backup'])
 arrow(f'M{c[3]},920 V{MY+MH+2}'); arrow(f'M{c[4]},920 V{MY+MH+2}')
 
 # Data tier

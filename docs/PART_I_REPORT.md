@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.30 (draft) / 24/12/2026
+- **Version:** 0.31 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -73,6 +73,7 @@
 | 0.28 | 24/12/2026 | Adam | Consistency fixes: account status Pending; 8-character password minimum; system-raised damaged-bin reports; missed tasks keep status Missed; followed-point notifications; worker navigation to the map; screen and NFR traceability tables completed. |
 | 0.29 | 24/12/2026 | Adam | Wireframe 10 now shows the temporary password set by the administrator, matching UC-04; Wireframe 14 heading separated from the figure caption above it. |
 | 0.30 | 24/12/2026 | Adam | Wireframes matched to use cases: phone field (10), reassigning Missed tasks (6), bin edit and deactivate (12); UC-14 trend wording now matches the dashboard. |
+| 0.31 | 24/12/2026 | Adam | Rubric gaps: Wireframe 15 (My Profile) added; email notification setting added to FR-06 and UC-03; log out flow added to UC-01; daily backup added to the architecture. |
 
 ---
 
@@ -207,7 +208,7 @@ gantt
 
 *Figure 1.1: Project Gantt chart, status at Week 7*
 
-**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress or planned and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 14 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage one on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, UC-17 was added on 24/12/2026 after the tutor's clarification, and UC-18 View Recycling Points and Map the same day after a coverage check. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress or planned and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 15 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage and My Profile ones on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, UC-17 was added on 24/12/2026 after the tutor's clarification, and UC-18 View Recycling Points and Map the same day after a coverage check. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
@@ -223,7 +224,7 @@ gantt
 | R6 | Team members unfamiliar with chosen stack | Adam | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
 | R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | Aidan | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
 | R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Hafiy | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
-| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Adam | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD, architecture diagram and all 28 wireframe images are now PNG. Every page of the PDF still has to be checked before submitting on 27/12/2026. |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Adam | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD, architecture diagram and all 30 wireframe images are now PNG. Every page of the PDF still has to be checked before submitting on 27/12/2026. |
 
 ---
 
@@ -284,7 +285,7 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 | FR-03 | The system shall let registered users log in with email and password and log out. | M | M1 |
 | FR-04 | The system shall lock an account for 15 minutes after 5 failed login attempts in a row. | S | M1 |
 | FR-05 | The system shall let users reset a forgotten password through a time-limited email link (valid 30 minutes). | S | M1 |
-| FR-06 | The system shall let users view and edit their own name, phone and password. | M | M1 |
+| FR-06 | The system shall let users view and edit their own name, phone and password, and switch email notifications on or off. | M | M1 |
 | FR-07 | The administrator shall be able to create worker and officer accounts, change any user's role, and activate or deactivate accounts. | M | M1 |
 | FR-08 | The system shall restrict each page and API endpoint to the roles allowed to use it. | M | M1 |
 | FR-09 | The officer shall be able to add, edit and deactivate recycling points with name, building, floor/area description and map coordinates. | M | M2 |
@@ -369,7 +370,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Preconditions | | User has an active, verified account. |
 | Normal Flow | Description | 1. User enters email and password and clicks **Log In**.<br>2. System checks the account exists, is active and the password matches.<br>3. System creates a session and records the login time.<br>4. System redirects the user to the home page for their role (Student: My Reports; Worker: Today's Tasks; Officer: Dashboard; Admin: User Management). |
 | | Postconditions | User is logged in with a session that expires after 2 hours of inactivity. |
-| Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account inactive or pending:** system shows a message and offers to resend the verification email.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05). |
+| Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account inactive or pending:** system shows a message and offers to resend the verification email.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05).<br>**A4 Log out:** a logged-in user clicks **Log out**; the system ends the session and returns to the login page (FR-03). |
 | Non-functional requirements | | NFR-01, NFR-02, NFR-03 |
 
 #### 3.2.2 UC-07 Submit Waste Report
@@ -502,7 +503,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
 | Trigger | | User clicks **My Profile** in the main menu. |
 | Preconditions | | User is logged in (UC-01). |
-| Normal Flow | Description | 1. System shows the user's name, email, phone number and role. Email and role are read-only.<br>2. User edits their name or phone number.<br>3. User clicks **Save**.<br>4. System validates the input, saves the changes and shows a confirmation. |
+| Normal Flow | Description | 1. System shows the user's name, email, phone number, role and email notification setting. Email and role are read-only.<br>2. User edits their name or phone number, or switches email notifications on or off.<br>3. User clicks **Save**.<br>4. System validates the input, saves the changes and shows a confirmation. |
 | | Postconditions | The user's profile shows the new details. |
 | Alternative flows and exceptions | | **A1 Change password:** at step 2 the user clicks **Change Password**, enters their current password and the new one twice. The system checks the current password, saves the new hash and keeps the user logged in.<br>**E1 Wrong current password:** system shows an error and keeps the old password.<br>**E2 Invalid input:** an empty name or a badly formatted phone number is highlighted and not saved. |
 | Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
@@ -748,6 +749,7 @@ EcoBin MMU uses a three-tier architecture (Figure 5.1), a form of the layered ar
 - **REST with JSON** is simple to test with Postman and to call from React.
 - **Notifications go through M5 only.** Other modules raise an event (for example `report.statusChanged`) and M5 decides who to notify, so notification logic is in one place.
 - **Shared data access layer** enforces parameterised queries (NFR-03) and lets the transaction for task completion (NFR-10) be handled in one place.
+- **Daily backup** (NFR-10): the scheduler job copies the SQLite database file to a dated backup file once a day.
 - **Stack choice** (React, Express, SQLite) is from the permitted list. SQLite stores the whole database in one file with no separate server to install, so every member can run the project on their own laptop.
 
 ---
@@ -821,7 +823,7 @@ flowchart LR
 
 *Figure 6.5: Navigation flow: Administrator*
 
-The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 14 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, and system usage. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 15 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, and system usage. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
 **Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
@@ -1019,6 +1021,20 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 *Figure 6.33: Wireframe 14: System Usage, iPhone*
 
+**Wireframe 15: My Profile (UC-03, All users)**
+
+*Laptop:*
+
+![Wireframe 15: My Profile, laptop](wireframes/wf15-profile-laptop.png)
+
+*Figure 6.34: Wireframe 15: My Profile, laptop*
+
+*iPhone:*
+
+![Wireframe 15: My Profile, iPhone](wireframes/wf15-profile-iphone.png)
+
+*Figure 6.35: Wireframe 15: My Profile, iPhone*
+
 *Table 6.1: Screens, use cases and owners*
 
 | Screen | Use cases | Owner |
@@ -1051,7 +1067,7 @@ Table 7.1 links each requirement to its use case, data entity and screen.
 |---|---|---|---|
 | FR-01, FR-02 | UC-02 | USER | M1 / Register |
 | FR-03, FR-04, FR-05 | UC-01 | USER, LOGIN_LOG | M1 / Login, Forgot Password |
-| FR-06 | UC-03 | USER | M1 / Profile |
+| FR-06 | UC-03 | USER | M1 / Profile (Wireframe 15) |
 | FR-07 | UC-04 | USER | M1 / User Management |
 | FR-32 | UC-17 | USER, LOGIN_LOG, WASTE_REPORT, COLLECTION_TASK | M1 / System Usage |
 | FR-08 | All | USER (role) | M1 middleware / all screens |
