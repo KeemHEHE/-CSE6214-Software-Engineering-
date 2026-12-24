@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.22 (draft) / 24/12/2026
+- **Version:** 0.23 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -65,6 +65,7 @@
 | 0.20 | 23/12/2026 | Hafiy | Risk register updated to Week 7: R2 reduced (MS3 met), status of R1, R3, R4, R5 and R9 updated (diagrams are now PNG; wireframes still to be exported to PNG for the PDF). Hafiy's Week 5 tracker entry now covers only getting the project running, and a new Week 6 entry covers the Part I progress check. New Week 2 entry (understanding the assignment) and Week 7 entry (final check before submission); comments added to Weeks 2, 3, 5 and 6. |
 | 0.21 | 24/12/2026 | Adam | Tutor's clarifications applied. Administrator now manages accounts and monitors system usage: added FR-32, UC-17 Monitor System Usage (3.2.17), Wireframe 14 and `USER.last_login_at`; Administrator removed from the officer use cases, including UC-14. Reward point rules defined (10 points per resolved report). Use case diagram, ERD, navigation flow and traceability updated; the two tutor questions in Section 7 closed. |
 | 0.22 | 24/12/2026 | Adam | Pre-submission fixes: use case headings now use the UC IDs; traceability review completed; Gantt chart, progress note and risk R9 updated; wireframe images exported to PNG; note added to Adam's Week 2 tracker. |
+| 0.23 | 24/12/2026 | Adam | ERD: added LOGIN_LOG (replaces `USER.last_login_at`, so logins can be counted for past periods) and POINT_FOLLOW (following a point, OPT-02); `REWARD_TRANSACTION.report_id` is now required. |
 
 ---
 
@@ -290,7 +291,7 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 | FR-31 | The system shall notify officers when a High priority report has had no action for 4 working hours. | S | M5 |
 | FR-32 | The system shall show the administrator a system usage summary: user accounts by role and status, and, for a chosen date range, new registrations, users who logged in, reports submitted and tasks completed. | S | M1 |
 | OPT-01 | The system could award reward points to reporters for reports that are resolved (not rejected or duplicate) and show a leaderboard. | C | M3 |
-| OPT-02 | The system could show recycling points on an interactive campus map with colour-coded bin status, and let users follow each point's collection status for the day (Scheduled, In Progress, Collected). | C | Map (reads M2, M4) |
+| OPT-02 | The system could show recycling points on an interactive campus map with colour-coded bin status, and let users follow each point's collection status for the day (Scheduled, In Progress, Collected), with a notification when a followed point is collected. | C | Map (reads M2, M4) |
 | OPT-03 | The system could show weekly and monthly trend charts of waste collected by type, and flag points whose weekly weight rises more than 30% over their 4-week average. | C | M5 |
 | OPT-04 | The system could suggest a visiting order for a worker's tasks for the day, using the recycling points' coordinates and a nearest-neighbour ordering starting from the facilities office. | C | M4 |
 
@@ -577,8 +578,10 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 
 | Entity | Description |
 |---|---|
-| USER | Every person who uses the system. A single table with a `role` column is used instead of separate tables per actor, because all roles share the same login fields and the role-specific data is small. Email is unique. `locked_until` supports the login lockout (FR-04); `last_login_at` records the most recent login (UC-01) and is used for usage figures (FR-32); the token hash columns support email verification (FR-02) and password reset (FR-05). |
+| USER | Every person who uses the system. A single table with a `role` column is used instead of separate tables per actor, because all roles share the same login fields and the role-specific data is small. Email is unique. `locked_until` supports the login lockout (FR-04); the token hash columns support email verification (FR-02) and password reset (FR-05). |
+| LOGIN_LOG | One row for each successful login (UC-01). Used to count the users who logged in during a date range (FR-32), which a single last-login column could not do for past periods. |
 | RECYCLING_POINT | A physical location on campus where one or more bins are placed. Points are deactivated, not deleted, so that old reports and records stay valid. |
+| POINT_FOLLOW | A point that a user follows on the campus map (OPT-02), so they are notified when it is collected. The key is `user_id` + `point_id`, so a user follows a point only once; unfollowing removes the row. |
 | BIN | A single container at a point for one waste type. A point can have zero or more bins (1:M, optional), since a new point is saved before its bins are added. `fill_status` is the latest known status. `qr_code` is unique and used by FR-11. |
 | WASTE_REPORT | A problem raised by a student or staff member about a point, and optionally a specific bin. `duplicate_of_id` is a self-reference used when the report is closed as a duplicate. Reports are never deleted (FR-17). |
 | COLLECTION_SCHEDULE | A recurring plan to collect a waste type at a point in a time slot. Created by an officer. |
@@ -586,11 +589,11 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 | COLLECTION_TASK | A single job for one point on one date. It comes either from a schedule (`schedule_id`) or from a report (`report_id`), and at least one of these must be set. A report creates at most one task (1:0..1). `worker_id` is empty until assigned, so a task has zero or one worker. `waste_type` limits which bins at the point the task covers; if empty, the task covers every active bin at the point. |
 | COLLECTION_RECORD | The weight collected from one bin during one task. This is the main source for the performance reports in M5. One task produces many records, at most one per bin (`task_id` + `bin_id` unique). |
 | NOTIFICATION | A message to one user about a status change or assignment, shown in-app and optionally emailed. |
-| REWARD_TRANSACTION | Points given to a user (OPT-01). One row per award, normally for a report that ends Resolved (at most one award per report). A user's total and the leaderboard are worked out by summing this table, so there is no separate points column to keep in sync. |
+| REWARD_TRANSACTION | Points given to a user (OPT-01). One row per award, for a report that ends Resolved (at most one award per report). A user's total and the leaderboard are worked out by summing this table, so there is no separate points column to keep in sync. |
 | STATUS_LOG | Audit trail of every status change on reports and tasks, with who made it and when (NFR-09). Used to compute average resolution time (FR-27). It has two nullable foreign keys, `report_id` and `task_id`, with exactly one set, so the database can enforce that every log row points to a real record. |
 
 **Data assumptions and constraints**
-- All primary keys are auto-increment integers. Foreign keys use `ON DELETE RESTRICT`, because the design deactivates records instead of deleting them.
+- Primary keys are auto-increment integers, except SCHEDULE_DAY and POINT_FOLLOW, which use two-column keys. Foreign keys use `ON DELETE RESTRICT`, because the design deactivates records instead of deleting them; the one exception to deactivating is that a POINT_FOLLOW row is deleted on unfollow.
 - `CHECK (schedule_id IS NOT NULL OR report_id IS NOT NULL)` on COLLECTION_TASK.
 - `CHECK ((report_id IS NULL) <> (task_id IS NULL))` on STATUS_LOG, so exactly one is set.
 - `CHECK (weight_kg >= 0 AND weight_kg <= 500)` on COLLECTION_RECORD.
@@ -832,10 +835,10 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | Requirement | Use case | Data entity | Subsystem / screen |
 |---|---|---|---|
 | FR-01, FR-02 | UC-02 | USER | M1 / Register |
-| FR-03, FR-04, FR-05 | UC-01 | USER | M1 / Login, Forgot Password |
+| FR-03, FR-04, FR-05 | UC-01 | USER, LOGIN_LOG | M1 / Login, Forgot Password |
 | FR-06 | UC-03 | USER | M1 / Profile |
 | FR-07 | UC-04 | USER | M1 / User Management |
-| FR-32 | UC-17 | USER, WASTE_REPORT, COLLECTION_TASK | M1 / System Usage |
+| FR-32 | UC-17 | USER, LOGIN_LOG, WASTE_REPORT, COLLECTION_TASK | M1 / System Usage |
 | FR-08 | All | USER (role) | M1 middleware / all screens |
 | FR-09, FR-12 | UC-05 | RECYCLING_POINT | M2 / Points and Bins, Recycling Points |
 | FR-10, FR-11 | UC-06 | BIN | M2 / Points and Bins |
@@ -850,7 +853,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | FR-28 | UC-15 | COLLECTION_RECORD | M5 / Export |
 | FR-29, FR-30, FR-31 | UC-16, Send Notification | NOTIFICATION | M5 / Notifications, scheduler job |
 | OPT-01 | UC-08, UC-12, UC-13 | REWARD_TRANSACTION, USER, WASTE_REPORT | M3 / My Reports, Leaderboard |
-| OPT-02 | UC-11, UC-12, Recycling Points list | RECYCLING_POINT, BIN, COLLECTION_TASK | Map (reads M2, M4) / Campus Map |
+| OPT-02 | UC-11, UC-12, Recycling Points list | RECYCLING_POINT, BIN, COLLECTION_TASK, POINT_FOLLOW, NOTIFICATION | Map (reads M2, M4) / Campus Map |
 | OPT-03 | UC-14 | COLLECTION_RECORD | M5 / Dashboard trend chart |
 | OPT-04 | UC-11 | COLLECTION_TASK, RECYCLING_POINT | M4 / Today's Tasks (suggested order) |
 | NFR-01 to NFR-04 | UC-01, UC-07, UC-17 | USER, WASTE_REPORT | M1 middleware, data access layer |
