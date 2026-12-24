@@ -3,11 +3,11 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.25 (draft) / 24/12/2026
+- **Version:** 0.26 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
-| Mohammad Adam Hakeem bin Mohd Adha Taufek | 252UC242PM | **Role:** Project lead<br>**Actor:** Administrator<br>**Modules:** M1 User Management, M5 Notifications<br>**Use cases:** UC-01 to UC-04, UC-16, UC-17<br>**Level 5:** OPT-02 Campus map and collection status tracking<br>**Diagrams:** System architecture<br>**Report sections:** 1.1 to 1.5, 5, 7<br>**Other:** Project setup, final PDF |
+| Mohammad Adam Hakeem bin Mohd Adha Taufek | 252UC242PM | **Role:** Project lead<br>**Actor:** Administrator<br>**Modules:** M1 User Management, M5 Notifications<br>**Use cases:** UC-01 to UC-04, UC-16 to UC-18<br>**Level 5:** OPT-02 Campus map and collection status tracking<br>**Diagrams:** System architecture<br>**Report sections:** 1.1 to 1.5, 5, 7<br>**Other:** Project setup, final PDF |
 | Wong Tian Yang | 252UC2425U | **Actor:** Sustainability Officer<br>**Modules:** M2 Recycling Point and Bin Management, M5 Dashboard and Export<br>**Use cases:** UC-05, UC-06, UC-14, UC-15<br>**Level 5:** OPT-03 Waste trend analysis<br>**Diagrams:** ERD<br>**Report sections:** 4<br>**Other:** Database script and seed data |
 | Aidan Khaliq bin Shahnazaruddin | 252UC242NE | **Actor:** Student/Staff<br>**Modules:** M3 Waste Reporting and Collection Management<br>**Use cases:** UC-07, UC-08, UC-13<br>**Level 5:** OPT-01 Recycling rewards and points<br>**Diagrams:** Use case diagram<br>**Report sections:** 2, 3.2 diagram, 8<br>**Other:** References and citation check |
 | Muhammad Hafiy Al-Hafiizh bin Johari | 252UC242QY | **Actor:** Collection Worker<br>**Modules:** M4 Collection Scheduling and Assignment<br>**Use cases:** UC-09 to UC-12<br>**Level 5:** OPT-04 Collection route optimisation<br>**Diagrams:** Gantt chart, wireframes, navigation flow<br>**Report sections:** 1.6, 6<br>**Other:** Keep Gantt chart and risks updated weekly |
@@ -68,6 +68,7 @@
 | 0.23 | 24/12/2026 | Adam | ERD: added LOGIN_LOG (replaces `USER.last_login_at`, so logins can be counted for past periods) and POINT_FOLLOW (following a point, OPT-02); `REWARD_TRANSACTION.report_id` is now required. |
 | 0.24 | 24/12/2026 | Adam | Risks R1, R3 and R4 updated; FR-29 and UC-12 now cover the notification to users who follow a collected point. |
 | 0.25 | 24/12/2026 | Adam | Rubric check: UC-01 and architecture diagram corrected for the Administrator role; risk owners and NFR priorities added; ERD relationship reasons and normalisation note added; unnumbered use cases explained; navigation flow split by role; Gantt wording corrected. |
+| 0.26 | 24/12/2026 | Adam | Added UC-18 View Recycling Points and Map (3.2.18, use case diagram, traceability), so FR-12 and OPT-02 have a use case for all actors; architecture diagram and subsystem table now show the reads between modules. |
 
 ---
 
@@ -229,10 +230,10 @@ On top of these core processes, the system adds the four Level 5 features from t
 
 | Actor | Use Cases |
 |---|---|
-| Student/Staff | UC-01 Log In, UC-02 Register Account, UC-03 Manage Own Profile, UC-07 Submit Waste Report, UC-08 Track Report Status, UC-16 View Notifications |
-| Collection Worker | UC-01 Log In, UC-03 Manage Own Profile, UC-11 View Assigned Tasks, UC-12 Update Task and Record Collection, UC-16 View Notifications |
-| Sustainability Officer | UC-01 Log In, UC-03 Manage Own Profile, UC-05 Manage Recycling Points, UC-06 Manage Bins, UC-13 Review and Resolve Reports, UC-09 Manage Collection Schedules, UC-10 Assign Collection Tasks, UC-14 View Performance Dashboard, UC-15 Generate Performance Report, UC-16 View Notifications |
-| Administrator | UC-01 Log In, UC-03 Manage Own Profile, UC-04 Manage User Accounts, UC-16 View Notifications, UC-17 Monitor System Usage |
+| Student/Staff | UC-01 Log In, UC-02 Register Account, UC-03 Manage Own Profile, UC-07 Submit Waste Report, UC-08 Track Report Status, UC-16 View Notifications, UC-18 View Recycling Points and Map |
+| Collection Worker | UC-01 Log In, UC-03 Manage Own Profile, UC-11 View Assigned Tasks, UC-12 Update Task and Record Collection, UC-16 View Notifications, UC-18 View Recycling Points and Map |
+| Sustainability Officer | UC-01 Log In, UC-03 Manage Own Profile, UC-05 Manage Recycling Points, UC-06 Manage Bins, UC-13 Review and Resolve Reports, UC-09 Manage Collection Schedules, UC-10 Assign Collection Tasks, UC-14 View Performance Dashboard, UC-15 Generate Performance Report, UC-16 View Notifications, UC-18 View Recycling Points and Map |
+| Administrator | UC-01 Log In, UC-03 Manage Own Profile, UC-04 Manage User Accounts, UC-16 View Notifications, UC-17 Monitor System Usage, UC-18 View Recycling Points and Map |
 | Email Service (external system) | Sends emails triggered by UC-02, UC-07, UC-10, UC-12, UC-13 and Reset Password |
 
 ### 2.3 Assumptions and Dependencies
@@ -555,6 +556,19 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Alternative flows and exceptions | | **A1 Manage accounts:** administrator clicks an account count and the system opens User Management filtered to it (UC-04).<br>**E1 No activity in range:** system shows zero totals and a message that there was no activity.<br>**E2 Invalid range:** if the start date is after the end date, the system shows an error and keeps the previous range. |
 | Non-functional requirements | | NFR-03, NFR-08 |
 
+#### 3.2.18 UC-18 View Recycling Points and Map
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-18** |
+| Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
+| Trigger | | User clicks **Recycling Points** or **Map** in the menu. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists the active recycling points with their location and accepted waste types (FR-12).<br>2. User opens the campus map.<br>3. System shows each point on the map, colour-coded by bin status.<br>4. User selects a point.<br>5. System shows the point's bins, accepted waste types and today's collection status (Scheduled, In Progress or Collected). |
+| | Postconditions | The user has seen the point's details. No data changes unless the user follows or unfollows a point. |
+| Alternative flows and exceptions | | **A1 Follow a point:** at step 5 the user clicks **Follow**. System saves the follow and notifies the user when the point is collected (FR-29). Clicking again removes the follow.<br>**A2 Report a problem:** at step 5 the user clicks **Report problem** and the report form opens with the point filled in (UC-07, Student/Staff only).<br>**E1 No active points:** system shows a message instead of the list.<br>**E2 Map cannot load:** system keeps showing the list, which holds the same information. |
+| Non-functional requirements | | NFR-08 |
+
 ---
 
 ## 4 Logical Database Design
@@ -650,9 +664,9 @@ EcoBin MMU uses a three-tier architecture, a form of the layered architectural s
 | M3 Waste Reporting | Aidan | Report create/review/close; "create task from report" call to M4 | M1, M2 (point/bin lookup), M4, M5 notifications |
 | M4 Collection Scheduling and Assignment | Hafiy | Schedules, task generation, assignment, collection records; "resolve report" call to M3 | M1, M2 (bin list, fill status), M3, M5 notifications |
 | M5 Reporting (dashboard and export) | Tian Yang | Dashboard queries, PDF/CSV export | Reads data from M2 to M4 |
-| M5 Notifications | Adam | Notification creation, in-app list, email sending, 4-hour escalation job | Events from M3 and M4; email service |
+| M5 Notifications | Adam | Notification creation, in-app list, email sending, 4-hour escalation job | Events from M3 and M4; followed points (OPT-02); email service |
 | Level 5: OPT-01 Rewards | Aidan | Award points when a report is resolved, leaderboard | M3 events |
-| Level 5: OPT-02 Campus Map and Status Tracking | Adam | Map page with points, bin fill status and today's collection status | Reads M2 (points, bins) and M4 (tasks) |
+| Level 5: OPT-02 Campus Map and Status Tracking | Adam | Map page with points, bin fill status and today's collection status | Reads M2 (points, bins) and M4 (tasks); saves followed points, which M5 Notifications reads |
 | Level 5: OPT-03 Trend Analysis | Tian Yang | Weekly/monthly trend charts, spike flags | Reads collection records (M4) |
 | Level 5: OPT-04 Route Optimisation | Hafiy | Suggested visiting order for a worker's daily tasks | Point coordinates (M2), tasks (M4) |
 
@@ -826,7 +840,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 
 ![Wireframe 10: User Management, iPhone](wireframes/wf10-user-management-iphone.png)
 
-**Wireframe 11: Campus Map (OPT-02, All users)**
+**Wireframe 11: Campus Map (UC-18, OPT-02, All users)**
 
 *Laptop:*
 
@@ -875,7 +889,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | Schedules, Task Assignment, Today's Tasks, Task Detail | UC-09 to UC-12 | Hafiy |
 | Dashboard, Export | UC-14, UC-15 | Tian Yang |
 | Notifications | UC-16 | Adam |
-| Campus Map (OPT-02) | Recycling Points list, UC-11 | Adam |
+| Campus Map (OPT-02) | UC-18 | Adam |
 | Trend charts on Dashboard (OPT-03) | UC-14 | Tian Yang |
 | Leaderboard, points on My Reports (OPT-01) | UC-08 | Aidan |
 | Suggested order on Today's Tasks (OPT-04) | UC-11 | Hafiy |
@@ -894,7 +908,8 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | FR-07 | UC-04 | USER | M1 / User Management |
 | FR-32 | UC-17 | USER, LOGIN_LOG, WASTE_REPORT, COLLECTION_TASK | M1 / System Usage |
 | FR-08 | All | USER (role) | M1 middleware / all screens |
-| FR-09, FR-12 | UC-05 | RECYCLING_POINT | M2 / Points and Bins, Recycling Points |
+| FR-09 | UC-05 | RECYCLING_POINT | M2 / Points and Bins, Recycling Points |
+| FR-12 | UC-18 | RECYCLING_POINT, BIN | M2 / Recycling Points |
 | FR-10, FR-11 | UC-06 | BIN | M2 / Points and Bins |
 | FR-13, FR-18 | UC-07 | WASTE_REPORT, BIN, RECYCLING_POINT | M3 / Report a Problem |
 | FR-14, FR-15 | UC-08 | WASTE_REPORT, STATUS_LOG | M3 / My Reports, Report Detail |
@@ -907,7 +922,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | FR-28 | UC-15 | COLLECTION_RECORD | M5 / Export |
 | FR-29, FR-30, FR-31 | UC-16, Send Notification | NOTIFICATION | M5 / Notifications, scheduler job |
 | OPT-01 | UC-08, UC-12, UC-13 | REWARD_TRANSACTION, USER, WASTE_REPORT | M3 / My Reports, Leaderboard |
-| OPT-02 | UC-11, UC-12, Recycling Points list | RECYCLING_POINT, BIN, COLLECTION_TASK, POINT_FOLLOW, NOTIFICATION | Map (reads M2, M4) / Campus Map |
+| OPT-02 | UC-18, UC-12 | RECYCLING_POINT, BIN, COLLECTION_TASK, POINT_FOLLOW, NOTIFICATION | Map (reads M2, M4) / Campus Map |
 | OPT-03 | UC-14 | COLLECTION_RECORD | M5 / Dashboard trend chart |
 | OPT-04 | UC-11 | COLLECTION_TASK, RECYCLING_POINT | M4 / Today's Tasks (suggested order) |
 | NFR-01 to NFR-04 | UC-01, UC-07, UC-17 | USER, WASTE_REPORT | M1 middleware, data access layer |
@@ -915,7 +930,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 | NFR-05 | UC-07, UC-08, UC-10, UC-11, UC-12, UC-14, UC-15 | WASTE_REPORT, COLLECTION_TASK, COLLECTION_RECORD | M3, M4, M5 / Report a Problem, Today's Tasks, Dashboard |
 | NFR-06 | UC-10, UC-11, UC-13, UC-16, Send Notification | NOTIFICATION | M5 notifications / Notifications (bell icon) |
 | NFR-07 | UC-07 | WASTE_REPORT | M3 / Report a Problem (Wireframe 1) |
-| NFR-08 | UC-02, UC-03, UC-07, UC-08, UC-11, UC-12, UC-14, UC-16, UC-17 | None (layout only) | Client / all screens (laptop and iPhone wireframes) |
+| NFR-08 | UC-02, UC-03, UC-07, UC-08, UC-11, UC-12, UC-14, UC-16, UC-17, UC-18 | None (layout only) | Client / all screens (laptop and iPhone wireframes) |
 | NFR-11 | All | All | Backend modules M1 to M5 and the shared data access layer (Section 5) |
 
 **Consistency check**
