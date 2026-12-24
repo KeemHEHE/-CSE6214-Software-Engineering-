@@ -92,9 +92,9 @@
 <circle cx="941" cy="302" r="11" fill="#2563eb" stroke="none"/>
 <text x="941" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
 <text x="962" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Signs in (FR-03) and opens the home page for the</text>
-<text x="962" y="324" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">user's role: My Reports, Today's Tasks or Dashboard</text>
-<text x="962" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(FR-08). The session expires after 2 hours</text>
-<text x="962" y="360" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(NFR-02).</text>
+<text x="962" y="324" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">user's role: My Reports, Today's Tasks, Dashboard</text>
+<text x="962" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">or User Management (FR-08). The session expires</text>
+<text x="962" y="360" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">after 2 hours (NFR-02).</text>
 <circle cx="941" cy="388" r="11" fill="#2563eb" stroke="none"/>
 <text x="941" y="392" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
 <text x="962" y="392" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only MMU email domains are accepted; any other</text>

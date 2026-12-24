@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.24 (draft) / 24/12/2026
+- **Version:** 0.25 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -67,6 +67,7 @@
 | 0.22 | 24/12/2026 | Adam | Pre-submission fixes: use case headings now use the UC IDs; traceability review completed; Gantt chart, progress note and risk R9 updated; wireframe images exported to PNG; note added to Adam's Week 2 tracker. |
 | 0.23 | 24/12/2026 | Adam | ERD: added LOGIN_LOG (replaces `USER.last_login_at`, so logins can be counted for past periods) and POINT_FOLLOW (following a point, OPT-02); `REWARD_TRANSACTION.report_id` is now required. |
 | 0.24 | 24/12/2026 | Adam | Risks R1, R3 and R4 updated; FR-29 and UC-12 now cover the notification to users who follow a collected point. |
+| 0.25 | 24/12/2026 | Adam | Rubric check: UC-01 and architecture diagram corrected for the Administrator role; risk owners and NFR priorities added; ERD relationship reasons and normalisation note added; unnumbered use cases explained; navigation flow split by role; Gantt wording corrected. |
 
 ---
 
@@ -163,7 +164,7 @@ The Gantt chart and the navigation flow in Section 6 are drawn with Mermaid (Mer
 
 ```mermaid
 gantt
-    title EcoBin MMU project schedule (Nov 2026 to Feb 2027), status at 24/12/2026 (Week 7)
+    title EcoBin MMU schedule, status at 24/12/2026 (Week 7)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     todayMarker off
@@ -193,21 +194,21 @@ gantt
     Oral defence                         :        q4, 2027-02-01, 5d
 ```
 
-**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 14 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage one on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, and UC-17 was added on 24/12/2026 after the tutor's clarification. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress or planned and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 14 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage one on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, and UC-17 was added on 24/12/2026 after the tutor's clarification. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
-| ID | Risk | Likelihood | Impact | Mitigation | Status (Week 7) |
-|---|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #14). |
-| R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Reduced. MS3 was met on 20/12/2026: the ERD, architecture and all 13 wireframes were done, and the last use case descriptions followed on 21/12/2026. Week 7 is kept for proofreading, PDF export and submission on 27/12/2026. |
-| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Occurred in Week 7. The tutor's clarification on 24/12/2026 changed the Administrator role (FR-32, UC-17 added) and asked the group to define the reward point rules; the student survey was also dropped (see R7). The report was updated and every change is logged in the Revision History. |
-| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #14 have also been merged. |
-| R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11 in Part II. |
-| R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
-| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
-| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
-| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD, architecture diagram and all 28 wireframe images are now PNG. Every page of the PDF still has to be checked before submitting on 27/12/2026. |
+| ID | Risk | Owner | Likelihood | Impact | Mitigation | Status (Week 7) |
+|---|---|---|---|---|---|---|
+| R1 | A member drops the course or stops contributing | Adam | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #14). |
+| R2 | Clashing deadlines from other courses near Weeks 6–7 | Hafiy | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Reduced. MS3 was met on 20/12/2026: the ERD, architecture and all 13 wireframes were done, and the last use case descriptions followed on 21/12/2026. Week 7 is kept for proofreading, PDF export and submission on 27/12/2026. |
+| R3 | Requirements change after tutor feedback | Adam | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Occurred in Week 7. The tutor's clarification on 24/12/2026 changed the Administrator role (FR-32, UC-17 added) and asked the group to define the reward point rules; the student survey was also dropped (see R7). The report was updated and every change is logged in the Revision History. |
+| R4 | Merge conflicts or lost work | Adam | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #14 have also been merged. |
+| R5 | Scope creep from Level 5 features | Tian Yang | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11 in Part II. |
+| R6 | Team members unfamiliar with chosen stack | Adam | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
+| R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | Aidan | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
+| R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Hafiy | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Adam | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD, architecture diagram and all 28 wireframe images are now PNG. Every page of the PDF still has to be checked before submitting on 27/12/2026. |
 
 ---
 
@@ -304,19 +305,19 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 
 **Non-functional requirements**
 
-| Identifier | Category | Description |
-|---|---|---|
-| NFR-01 | Security | Passwords shall be stored as bcrypt hashes (cost factor 10 or higher), never in plain text. |
-| NFR-02 | Security | Authenticated sessions shall use signed tokens that expire after 2 hours of inactivity. |
-| NFR-03 | Security | All inputs shall be validated on the server; SQL queries shall use parameterised statements. |
-| NFR-04 | Security | Photo uploads shall be limited to JPG or PNG, maximum 5 MB. |
-| NFR-05 | Performance | Main pages (task list, report form, dashboard) shall load within 3 seconds with 50 concurrent users in the test environment. |
-| NFR-06 | Performance | Notifications shall appear in-app within 1 minute of the triggering event. |
-| NFR-07 | Usability | A student shall be able to submit a waste report in no more than 4 steps and under 1 minute (measured in a usability test with 5 students). |
-| NFR-08 | Usability | All pages shall be usable on screens from 360 px wide (phones) to 1920 px. |
-| NFR-09 | Reliability | Every status change on reports and tasks shall be stored with user and timestamp so the history can be audited. |
-| NFR-10 | Reliability | The database shall be backed up daily; a failed task completion shall not leave partial weight records (single transaction). |
-| NFR-11 | Maintainability | The backend shall be split into one module per subsystem (M1 to M5) with a shared data access layer. |
+| Identifier | Category | Description | Priority |
+|---|---|---|---|
+| NFR-01 | Security | Passwords shall be stored as bcrypt hashes (cost factor 10 or higher), never in plain text. | M |
+| NFR-02 | Security | Authenticated sessions shall use signed tokens that expire after 2 hours of inactivity. | M |
+| NFR-03 | Security | All inputs shall be validated on the server; SQL queries shall use parameterised statements. | M |
+| NFR-04 | Security | Photo uploads shall be limited to JPG or PNG, maximum 5 MB. | M |
+| NFR-05 | Performance | Main pages (task list, report form, dashboard) shall load within 3 seconds with 50 concurrent users in the test environment. | S |
+| NFR-06 | Performance | Notifications shall appear in-app within 1 minute of the triggering event. | S |
+| NFR-07 | Usability | A student shall be able to submit a waste report in no more than 4 steps and under 1 minute (measured in a usability test with 5 students). | S |
+| NFR-08 | Usability | All pages shall be usable on screens from 360 px wide (phones) to 1920 px. | M |
+| NFR-09 | Reliability | Every status change on reports and tasks shall be stored with user and timestamp so the history can be audited. | M |
+| NFR-10 | Reliability | The database shall be backed up daily; a failed task completion shall not leave partial weight records (single transaction). | S |
+| NFR-11 | Maintainability | The backend shall be split into one module per subsystem (M1 to M5) with a shared data access layer. | S |
 
 ### 3.2 Use Case Model
 
@@ -330,6 +331,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 - **«include» Send Notification:** UC-02 Register Account (verification email), UC-07 Submit Waste Report, UC-10 Assign Collection Tasks, UC-12 Update Task and Record Collection, UC-13 Review and Resolve Reports, and Reset Password (reset link). Send Notification uses the Email Service, an external system outside the boundary.
 - **«extend»:** Reset Password extends UC-01 Log In (alternative flow A3 in 3.2.1), and UC-15 Generate Performance Report extends UC-14 View Performance Dashboard.
 - A use case shared by several actors appears once, with an association to each of them.
+- **Reset Password** and **Send Notification** carry no UC number because no actor starts them as a separate goal. Reset Password is described in UC-01 (alternative flow A3, FR-05). Send Notification is the shared step included by the use cases above (FR-29).
 - All four actors are linked to UC-01 Log In. All use cases except UC-02 and Reset Password require the actor to be logged in.
 
 #### 3.2.1 UC-01 Log In
@@ -340,7 +342,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
 | Trigger | | User opens the system and clicks **Log In**. |
 | Preconditions | | User has an active, verified account. |
-| Normal Flow | Description | 1. User enters email and password and clicks **Log In**.<br>2. System checks the account exists, is active and the password matches.<br>3. System creates a session and records the login time.<br>4. System redirects the user to the home page for their role (Student: My Reports; Worker: Today's Tasks; Officer/Admin: Dashboard). |
+| Normal Flow | Description | 1. User enters email and password and clicks **Log In**.<br>2. System checks the account exists, is active and the password matches.<br>3. System creates a session and records the login time.<br>4. System redirects the user to the home page for their role (Student: My Reports; Worker: Today's Tasks; Officer: Dashboard; Admin: User Management). |
 | | Postconditions | User is logged in with a session that expires after 2 hours of inactivity. |
 | Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account inactive or unverified:** system shows a message and offers to resend the verification email.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05). |
 | Non-functional requirements | | NFR-01, NFR-02, NFR-03 |
@@ -593,13 +595,43 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 | REWARD_TRANSACTION | Points given to a user (OPT-01). One row per award, for a report that ends Resolved (at most one award per report). A user's total and the leaderboard are worked out by summing this table, so there is no separate points column to keep in sync. |
 | STATUS_LOG | Audit trail of every status change on reports and tasks, with who made it and when (NFR-09). Used to compute average resolution time (FR-27). It has two nullable foreign keys, `report_id` and `task_id`, with exactly one set, so the database can enforce that every log row points to a real record. |
 
+**Relationships**
+
+| Relationship | Cardinality | Reason |
+|---|---|---|
+| USER earns REWARD_TRANSACTION | 1 to 0..M | A new user has no points; every award belongs to one user. |
+| USER receives NOTIFICATION | 1 to 0..M | Each notification is addressed to one user. |
+| USER logs in LOGIN_LOG | 1 to 0..M | An account that has never logged in has no rows. |
+| USER submits WASTE_REPORT | 1 to 0..M | Every report has one reporter. |
+| USER makes change STATUS_LOG | 1 to 0..M | Every status change records who made it (NFR-09). |
+| USER creates COLLECTION_SCHEDULE | 1 to 0..M | Every schedule records the officer who created it. |
+| USER is assigned COLLECTION_TASK | 0..1 to 0..M | A task has no worker until it is assigned. |
+| USER follows POINT_FOLLOW | 1 to 0..M | Following is optional. POINT_FOLLOW resolves the many-to-many link between users and points. |
+| RECYCLING_POINT is followed in POINT_FOLLOW | 1 to 0..M | A point may have no followers. |
+| RECYCLING_POINT contains BIN | 1 to 0..M | A point is saved before its bins are added. |
+| RECYCLING_POINT is location of WASTE_REPORT | 1 to 0..M | Every report names a point. |
+| RECYCLING_POINT is collected in COLLECTION_TASK | 1 to 0..M | Every task is for one point. |
+| RECYCLING_POINT has COLLECTION_SCHEDULE | 1 to 0..M | A schedule is for one point; a point may have none. |
+| BIN is subject of WASTE_REPORT | 0..1 to 0..M | A report may concern the whole point, not one bin. |
+| BIN has COLLECTION_RECORD | 1 to 0..M | Each weight is recorded for one bin. |
+| WASTE_REPORT is duplicate of WASTE_REPORT | 0..1 to 0..M | Only duplicates point to an original, which may have several. |
+| WASTE_REPORT creates COLLECTION_TASK | 0..1 to 0..1 | A report creates at most one task, and scheduled tasks have no report. |
+| WASTE_REPORT awards REWARD_TRANSACTION | 1 to 0..1 | A report earns points at most once, and only when resolved. |
+| WASTE_REPORT has history STATUS_LOG | 0..1 to 0..M | A log row belongs to a report or a task, not both. |
+| COLLECTION_TASK has history STATUS_LOG | 0..1 to 0..M | A log row belongs to a report or a task, not both. |
+| COLLECTION_TASK produces COLLECTION_RECORD | 1 to 0..M | Records exist only after collection. |
+| COLLECTION_SCHEDULE generates COLLECTION_TASK | 0..1 to 0..M | Tasks created from reports have no schedule. |
+| COLLECTION_SCHEDULE runs on SCHEDULE_DAY | 1 to 1..M | A schedule needs at least one day. |
+
 **Data assumptions and constraints**
 - Primary keys are auto-increment integers, except SCHEDULE_DAY and POINT_FOLLOW, which use two-column keys. Foreign keys use `ON DELETE RESTRICT`, because the design deactivates records instead of deleting them; the one exception to deactivating is that a POINT_FOLLOW row is deleted on unfollow.
 - `CHECK (schedule_id IS NOT NULL OR report_id IS NOT NULL)` on COLLECTION_TASK.
 - `CHECK ((report_id IS NULL) <> (task_id IS NULL))` on STATUS_LOG, so exactly one is set.
 - `CHECK (weight_kg >= 0 AND weight_kg <= 500)` on COLLECTION_RECORD.
 - `bin_id` on WASTE_REPORT must belong to the same `point_id` (enforced in the application layer).
-- The tables are in third normal form. Report and task totals are calculated by query, not stored, so they cannot go out of sync.
+- The tables are in third normal form, with one deliberate exception. `point_id` on WASTE_REPORT can be derived when `bin_id` is set, and on COLLECTION_TASK from its schedule or report. It is kept because the bin is optional and a task has two possible sources, so every row can be found by point directly. The application layer keeps the values consistent.
+- `waste_type` on COLLECTION_TASK is copied from the schedule on purpose, so that editing a schedule does not change tasks already generated (UC-09 A1).
+- Report and task totals are calculated by query, not stored, so they cannot go out of sync.
 
 ---
 
@@ -638,37 +670,58 @@ EcoBin MMU uses a three-tier architecture, a form of the layered architectural s
 
 **Navigation flow**
 
+The flow is split by role so that each part stays readable. After logging in, every role can also open **Notifications** and **Profile** from any page.
+
+*Log in and registration:*
+
 ```mermaid
 flowchart LR
-    L[Login] -->|Student/Staff| S1[My Reports]
+    R[Register] --> L[Login]
+    FP[Forgot Password] --> L
+    L -->|Student/Staff| S1[My Reports]
     L -->|Worker| W1[Today's Tasks]
     L -->|Officer| O1[Dashboard]
     L -->|Admin| A1[User Management]
-    A1 --> A2[System Usage]
-    L --> R[Register] --> L
-    L --> FP[Forgot Password] --> L
+```
 
-    S1 --> S2[Report a Problem]
+*Student/Staff:*
+
+```mermaid
+flowchart LR
+    S1[My Reports] --> S2[Report a Problem]
     S1 --> S3[Report Detail]
     S1 --> S4[Recycling Points]
     S1 --> S5[Leaderboard]
     S4 --> MAP[Campus Map]
-    O1 --> MAP
     QR[Scan bin QR code] --> S2
+```
 
-    W1 --> W2[Task Detail and Record Collection]
+*Collection Worker:*
+
+```mermaid
+flowchart LR
+    W1[Today's Tasks] --> W2[Task Detail and Record Collection]
     W1 --> W3[Upcoming Tasks]
+```
 
-    O1 --> O2[Reports Queue] --> O3[Report Review]
+*Sustainability Officer:*
+
+```mermaid
+flowchart LR
+    O1[Dashboard] --> O2[Reports Queue] --> O3[Report Review]
     O1 --> O4[Task Assignment]
     O1 --> O5[Points and Bins]
     O1 --> O6[Schedules]
     O1 --> O7[Performance Report Export]
+    O1 --> MAP[Campus Map]
+```
 
-    A1 --> MAP
+*Administrator:*
 
-    S1 & W1 & O1 & A1 --> N[Notifications]
-    S1 & W1 & O1 & A1 --> PR[Profile]
+```mermaid
+flowchart LR
+    A1[User Management] --> A2[System Usage]
+    A1 --> MAP[Campus Map]
 ```
 
 The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 14 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, and system usage. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.

@@ -32,10 +32,11 @@ def cyl(x,y,w,h,title,sub):
 
 # Presentation tier
 tier(30,220,'Presentation tier','React single-page application in the browser')
-for x,t,l in [(95,'Student/Staff pages',['Report form, My Reports, Points list,','Campus Map, Leaderboard']),
-              (608,'Collection Worker pages',["Today's Tasks with suggested order,",'Task Detail']),
-              (1121,'Officer/Admin pages',['Dashboard with trends, Reports Queue,','Bins, Schedules, Users, Campus Map'])]:
-    box(x,95,464,125,[t],l)
+for x,t,l in [(95,'Student/Staff pages',['Report form, My Reports,','Points list, Map, Leaderboard']),
+              (472,'Collection Worker pages',["Today's Tasks with order,",'Task Detail']),
+              (849,'Officer pages',['Dashboard, Reports Queue,','Bins, Schedules, Map']),
+              (1226,'Administrator pages',['User Management,','System Usage, Map'])]:
+    box(x,95,359,125,[t],l)
 
 # Application tier
 tier(330,710,'Application tier','Node.js + Express REST API')
