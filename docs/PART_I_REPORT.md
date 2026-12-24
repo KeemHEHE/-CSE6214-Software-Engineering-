@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.23 (draft) / 24/12/2026
+- **Version:** 0.24 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -66,6 +66,7 @@
 | 0.21 | 24/12/2026 | Adam | Tutor's clarifications applied. Administrator now manages accounts and monitors system usage: added FR-32, UC-17 Monitor System Usage (3.2.17), Wireframe 14 and `USER.last_login_at`; Administrator removed from the officer use cases, including UC-14. Reward point rules defined (10 points per resolved report). Use case diagram, ERD, navigation flow and traceability updated; the two tutor questions in Section 7 closed. |
 | 0.22 | 24/12/2026 | Adam | Pre-submission fixes: use case headings now use the UC IDs; traceability review completed; Gantt chart, progress note and risk R9 updated; wireframe images exported to PNG; note added to Adam's Week 2 tracker. |
 | 0.23 | 24/12/2026 | Adam | ERD: added LOGIN_LOG (replaces `USER.last_login_at`, so logins can be counted for past periods) and POINT_FOLLOW (following a point, OPT-02); `REWARD_TRANSACTION.report_id` is now required. |
+| 0.24 | 24/12/2026 | Adam | Risks R1, R3 and R4 updated; FR-29 and UC-12 now cover the notification to users who follow a collected point. |
 
 ---
 
@@ -198,10 +199,10 @@ gantt
 
 | ID | Risk | Likelihood | Impact | Mitigation | Status (Week 7) |
 |---|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #10). |
+| R1 | A member drops the course or stops contributing | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #14). |
 | R2 | Clashing deadlines from other courses near Weeks 6–7 | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Reduced. MS3 was met on 20/12/2026: the ERD, architecture and all 13 wireframes were done, and the last use case descriptions followed on 21/12/2026. Week 7 is kept for proofreading, PDF export and submission on 27/12/2026. |
-| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Open. No requirement changes in Week 7 apart from dropping the student survey (see R7); every change is logged in the Revision History. |
-| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and the Week 7 pull requests (PR #8 to PR #10) were reviewed and merged into `main`. |
+| R3 | Requirements change after tutor feedback | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Occurred in Week 7. The tutor's clarification on 24/12/2026 changed the Administrator role (FR-32, UC-17 added) and asked the group to define the reward point rules; the student survey was also dropped (see R7). The report was updated and every change is logged in the Revision History. |
+| R4 | Merge conflicts or lost work | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #14 have also been merged. |
 | R5 | Scope creep from Level 5 features | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11 in Part II. |
 | R6 | Team members unfamiliar with chosen stack | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
 | R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
@@ -286,7 +287,7 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 | FR-26 | The system shall show officers a dashboard with total weight collected by waste type and by point for a chosen date range. | M | M5 |
 | FR-27 | The dashboard shall show open reports, overdue tasks (not completed by end of scheduled day) and average report resolution time. | M | M5 |
 | FR-28 | The officer shall be able to export a monthly performance report as PDF or CSV. | S | M5 |
-| FR-29 | The system shall send an in-app notification, and an email where enabled, when a user's report changes status or a task is assigned to a worker. | M | M5 |
+| FR-29 | The system shall send an in-app notification, and an email where enabled, when a user's report changes status, a task is assigned to a worker, or a recycling point the user follows is collected. | M | M5 |
 | FR-30 | Users shall be able to view notifications and mark them as read. | M | M5 |
 | FR-31 | The system shall notify officers when a High priority report has had no action for 4 working hours. | S | M5 |
 | FR-32 | The system shall show the administrator a system usage summary: user accounts by role and status, and, for a chosen date range, new registrations, users who logged in, reports submitted and tasks completed. | S | M1 |
@@ -391,7 +392,7 @@ The diagram uses standard UML use case notation: actors, use cases, a system bou
 | Actors | | Collection Worker |
 | Trigger | | Worker arrives at a recycling point and opens the task from **Today's Tasks**. |
 | Preconditions | | Worker is logged in. The task is assigned to this worker and its status is Assigned or In Progress. |
-| Normal Flow | Description | 1. Worker taps **Start**. System sets status to In Progress and records the start time.<br>2. System lists the bins covered by the task.<br>3. For each bin, the worker enters the weight collected (kg) and the bin's fill status after collection.<br>4. Worker taps **Complete**.<br>5. System saves all weight records and bin updates in one transaction, sets the task to Completed with a timestamp, and, if the task came from a report, sets that report to Resolved (FR-25).<br>6. System notifies the officer and, where relevant, the reporter. |
+| Normal Flow | Description | 1. Worker taps **Start**. System sets status to In Progress and records the start time.<br>2. System lists the bins covered by the task.<br>3. For each bin, the worker enters the weight collected (kg) and the bin's fill status after collection.<br>4. Worker taps **Complete**.<br>5. System saves all weight records and bin updates in one transaction, sets the task to Completed with a timestamp, and, if the task came from a report, sets that report to Resolved (FR-25).<br>6. System notifies the officer and, where relevant, the reporter and users who follow the point (OPT-02). |
 | | Postconditions | Collection records exist for each bin, bin fill status is updated, and the task is Completed. |
 | Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task goes back to the officer's unassigned list for the next day.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09, NFR-10 |
