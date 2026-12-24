@@ -1040,14 +1040,15 @@ def wf10_laptop():
     y += 42 * 6 + 20
     s.text(x, y, "5 of 128 users · page 1 of 26", 12, 400, MUTED)
     px, py = x + 750, y - 320
-    s.rect(px, py, 260, 330, PANEL, ACCENT, 8, 2)
+    s.rect(px, py, 260, 396, PANEL, ACCENT, 8, 2)
     s.text(px + 18, py + 32, "Create staff account", 15, 700)
     s.field(px + 18, py + 76, 224, "Full name", "Faizal Omar")
     s.field(px + 18, py + 142, 224, "MMU email", "faizal@mmu.edu.my")
     s.field(px + 18, py + 208, 224, "Role", "Collection Worker", True)
-    s.button(px + 18, py + 262, 224, "Create account", True)
-    s.text(px + 18, py + 316, "Students and staff register themselves.", 11, 400, MUTED)
-    s.mark(px + 238, py + 32, "The admin creates worker and officer accounts (FR-07). The new user sets a password through the emailed link, as in Forgot Password (FR-05).")
+    s.field(px + 18, py + 274, 224, "Temporary password", "**********")
+    s.button(px + 18, py + 328, 224, "Create account", True)
+    s.text(px + 18, py + 382, "Students and staff register themselves.", 11, 400, MUTED)
+    s.mark(px + 238, py + 32, "The admin creates worker and officer accounts (FR-07). The admin sets a temporary password and gives it to the new user, who changes it in Profile (UC-03).")
     s.notes_panel(1120, 130, 350)
     s.save("wf10-user-management-laptop.svg")
 

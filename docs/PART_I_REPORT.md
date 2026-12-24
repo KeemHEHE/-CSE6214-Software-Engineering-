@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.28 (draft) / 24/12/2026
+- **Version:** 0.29 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -71,6 +71,7 @@
 | 0.26 | 24/12/2026 | Adam | Added UC-18 View Recycling Points and Map (3.2.18, use case diagram, traceability), so FR-12 and OPT-02 have a use case for all actors; architecture diagram and subsystem table now show the reads between modules. |
 | 0.27 | 24/12/2026 | Adam | Figures and tables in Sections 1 to 7 numbered and captioned; progress note and risks R1 and R4 brought up to date. |
 | 0.28 | 24/12/2026 | Adam | Consistency fixes: account status Pending; 8-character password minimum; system-raised damaged-bin reports; missed tasks keep status Missed; followed-point notifications; worker navigation to the map; screen and NFR traceability tables completed. |
+| 0.29 | 24/12/2026 | Adam | Wireframe 10 now shows the temporary password set by the administrator, matching UC-04; Wireframe 14 heading separated from the figure caption above it. |
 
 ---
 
@@ -1002,6 +1003,7 @@ The wireframes below are low-fidelity: they fix layout, content and behaviour, n
 ![Wireframe 13: Notifications, iPhone](wireframes/wf13-notifications-iphone.png)
 
 *Figure 6.31: Wireframe 13: Notifications, iPhone*
+
 **Wireframe 14: System Usage (UC-17, Administrator)**
 
 *Laptop:*

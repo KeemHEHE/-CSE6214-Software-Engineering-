@@ -82,7 +82,7 @@
 <circle cx="756" cy="442" r="11" fill="#2563eb" stroke="none"/>
 <text x="756" y="446" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
 <text x="54" y="524" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">5 of 128 users · page 1 of 26</text>
-<rect x="804" y="204" width="260" height="330" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<rect x="804" y="204" width="260" height="396" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
 <text x="822" y="236" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Create staff account</text>
 <text x="822" y="272" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Full name</text>
 <rect x="822" y="280" width="224" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
@@ -94,9 +94,12 @@
 <rect x="822" y="412" width="224" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
 <text x="832" y="434.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Collection Worker</text>
 <text x="1030" y="434.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="middle">▾</text>
-<rect x="822" y="466" width="224" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
-<text x="934.0" y="488.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Create account</text>
-<text x="822" y="520" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">Students and staff register themselves.</text>
+<text x="822" y="470" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#6b7280" text-anchor="start">Temporary password</text>
+<rect x="822" y="478" width="224" height="34" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<text x="832" y="500.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">**********</text>
+<rect x="822" y="532" width="224" height="34" rx="6" fill="#15803d" stroke="#15803d" stroke-width="1"/>
+<text x="934.0" y="554.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Create account</text>
+<text x="822" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">Students and staff register themselves.</text>
 <circle cx="1042" cy="236" r="11" fill="#2563eb" stroke="none"/>
 <text x="1042" y="240" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
 <text x="1120" y="130" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2937" text-anchor="start">Annotations</text>
@@ -123,6 +126,7 @@
 <circle cx="1131" cy="428" r="11" fill="#2563eb" stroke="none"/>
 <text x="1131" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
 <text x="1152" y="432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The admin creates worker and officer accounts</text>
-<text x="1152" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(FR-07). The new user sets a password through</text>
-<text x="1152" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">the emailed link, as in Forgot Password (FR-05).</text>
+<text x="1152" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(FR-07). The admin sets a temporary password and</text>
+<text x="1152" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">gives it to the new user, who changes it in</text>
+<text x="1152" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Profile (UC-03).</text>
 </svg>
