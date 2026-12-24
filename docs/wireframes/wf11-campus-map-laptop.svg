@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
 <rect x="0" y="0" width="1500" height="820" rx="0" fill="#fafafa" stroke="none" stroke-width="1"/>
 <text x="32" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start">Wireframe 11: Campus Map (Laptop)</text>
-<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">OPT-02 · All users · laptop browser · Owner: Adam</text>
+<text x="32" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">UC-18, OPT-02 · All users · laptop browser · Owner: Adam</text>
 <rect x="30" y="100" width="1060" height="690" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
 <rect x="30" y="100" width="1060" height="30" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
 <circle cx="48" cy="115" r="5" fill="#f87171" stroke="none"/>

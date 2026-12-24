@@ -1109,7 +1109,7 @@ BINS_L1 = [("B-021", "Paper", "FULL", MED), ("B-022", "Plastic", "HALF", ACCENT)
 
 
 def wf11_laptop():
-    s = Svg(1500, 820, "Wireframe 11: Campus Map (Laptop)", "OPT-02 · All users · laptop browser · Owner: Adam")
+    s = Svg(1500, 820, "Wireframe 11: Campus Map (Laptop)", "UC-18, OPT-02 · All users · laptop browser · Owner: Adam")
     x, y = s.browser(30, 100, 1060, 690, "Map", STUDENT_NAV, "Dev (Student)")
     x += 24; y += 30
     s.text(x, y + 10, "Campus map", 18, 700)
@@ -1144,7 +1144,7 @@ def wf11_laptop():
 
 
 def wf11_iphone():
-    s = Svg(900, 1000, "Wireframe 11: Campus Map (iPhone)", "OPT-02 · All users · iPhone (390 × 844) · Owner: Adam")
+    s = Svg(900, 1000, "Wireframe 11: Campus Map (iPhone)", "UC-18, OPT-02 · All users · iPhone (390 × 844) · Owner: Adam")
     x, y = s.phone(40, 110, "Campus Map")
     x += 16; y += 12
     s.field(x, y, 200, "", "All waste types", True)

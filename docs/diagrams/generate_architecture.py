@@ -33,7 +33,7 @@ def cyl(x,y,w,h,title,sub):
 # Presentation tier
 tier(30,220,'Presentation tier','React single-page application in the browser')
 for x,t,l in [(95,'Student/Staff pages',['Report form, My Reports,','Points list, Map, Leaderboard']),
-              (472,'Collection Worker pages',["Today's Tasks with order,",'Task Detail']),
+              (472,'Collection Worker pages',["Today's Tasks, Task Detail,",'Points list, Map']),
               (849,'Officer pages',['Dashboard, Reports Queue,','Bins, Schedules, Map']),
               (1226,'Administrator pages',['User Management,','System Usage, Map'])]:
     box(x,95,359,125,[t],l)
@@ -72,6 +72,11 @@ cyl(182,1172,313,140,'SQLite database','all entities in Section 4')
 cyl(566,1172,313,140,'Photo storage','server file system')
 arrow('M339,1010 V1170',True); text(357,1082,'SQL',20,fill=L,anchor='start')
 arrow(f'M{c[2]},825 V1170'); text(c[2]+18,1082,'report photos',20,fill=L,anchor='start')
+
+rect(940,1165,670,150,fill='#fafaf8')
+text(960,1196,'Reads across modules',21,True,anchor='start')
+for i,l in enumerate(['M1 system usage reads M3 reports and M4 tasks','Campus map (OPT-02) reads M2 points and M4 tasks','M5 notifications reads followed points (OPT-02)','M5 dashboard reads data from M2 to M4']):
+    text(960,1224+i*26,l,19,fill=L,anchor='start')
 
 # External system
 rect(1780,540,250,260)

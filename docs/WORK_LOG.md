@@ -174,3 +174,5 @@ Copy the "Wednesday 16/12/2026" block, change the date, and fill in the table. T
 git pull
 git log --since="2026-12-16 00:00" --until="2026-12-16 23:59" --oneline
 ```
+
+- 24/12/2026 (Adam): report v0.26 adds UC-18 View Recycling Points and Map. Use case diagram layout moved to fit it; tell Aidan (diagram owner). UC-18 assigned to Adam as a proposal.
