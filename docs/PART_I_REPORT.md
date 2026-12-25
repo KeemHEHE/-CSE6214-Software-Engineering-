@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.31 (draft) / 24/12/2026
+- **Version:** 0.32 (draft) / 24/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -74,6 +74,7 @@
 | 0.29 | 24/12/2026 | Adam | Wireframe 10 now shows the temporary password set by the administrator, matching UC-04; Wireframe 14 heading separated from the figure caption above it. |
 | 0.30 | 24/12/2026 | Adam | Wireframes matched to use cases: phone field (10), reassigning Missed tasks (6), bin edit and deactivate (12); UC-14 trend wording now matches the dashboard. |
 | 0.31 | 24/12/2026 | Adam | Rubric gaps: Wireframe 15 (My Profile) added; email notification setting added to FR-06 and UC-03; log out flow added to UC-01; daily backup added to the architecture. |
+| 0.32 | 25/12/2026 | Adam | Section 6 introduction now lists the My Profile wireframe; risks R1 and R4 list the latest pull requests. |
 
 ---
 
@@ -216,10 +217,10 @@ gantt
 
 | ID | Risk | Owner | Likelihood | Impact | Mitigation | Status (Week 7) |
 |---|---|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Adam | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #17). |
+| R1 | A member drops the course or stops contributing | Adam | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #23). |
 | R2 | Clashing deadlines from other courses near Weeks 6–7 | Hafiy | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Reduced. MS3 was met on 20/12/2026: the ERD, architecture and all 13 wireframes were done, and the last use case descriptions followed on 21/12/2026. Week 7 is kept for proofreading, PDF export and submission on 27/12/2026. |
 | R3 | Requirements change after tutor feedback | Adam | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Occurred in Week 7. The tutor's clarification on 24/12/2026 changed the Administrator role (FR-32, UC-17 added) and asked the group to define the reward point rules; the student survey was also dropped (see R7). The report was updated and every change is logged in the Revision History. |
-| R4 | Merge conflicts or lost work | Adam | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #17 have also been merged. |
+| R4 | Merge conflicts or lost work | Adam | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #23 have also been merged. |
 | R5 | Scope creep from Level 5 features | Tian Yang | Medium | High | Level 5 features (OPT-01 to OPT-04) start only after all core FRs pass testing | Open. Level 5 work has not started; it is planned for Weeks 10–11 in Part II. |
 | R6 | Team members unfamiliar with chosen stack | Adam | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
 | R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | Aidan | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
@@ -823,7 +824,7 @@ flowchart LR
 
 *Figure 6.5: Navigation flow: Administrator*
 
-The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 15 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, and system usage. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 15 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, system usage, and the user's own profile. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
 
 **Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
