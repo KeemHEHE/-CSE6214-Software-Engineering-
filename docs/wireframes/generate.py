@@ -12,7 +12,7 @@ ACCENT, NOTE, HIGH, MED = "#15803d", "#2563eb", "#dc2626", "#d97706"
 OFFICER_NAV = ("Dashboard", "Reports", "Tasks", "Schedules", "Points & Bins", "Map")
 ADMIN_NAV = ("Users", "System Usage", "Map")
 STUDENT_NAV = ("My Reports", "Report a Problem", "Recycling Points", "Map", "Leaderboard")
-WORKER_NAV = ("Today's Tasks", "Upcoming", "Map", "Profile")
+WORKER_NAV = ("Today's Tasks", "Upcoming", "Points", "Map", "Profile")
 
 
 class Svg:
@@ -224,7 +224,7 @@ def wf2_laptop():
     s.rect(x, y, 1010, 300, PANEL, LINE, 6)
     s.text(x + 20, y + 30, "Report #1042", 16, 700)
     s.rect(x + 20, y + 50, 180, 130, FILL, LINE, 4); s.text(x + 110, y + 120, "[ photo ]", 13, 400, MUTED, "middle")
-    s.text(x + 220, y + 70, "Reporter: Ali (student)", 13); s.text(x + 420, y + 70, "Bin: B-014 Plastic", 13)
+    s.text(x + 220, y + 70, "Reporter: Dev (student)", 13); s.text(x + 420, y + 70, "Bin: B-014 Plastic", 13)
     s.text(x + 220, y + 96, "“Bags piled next to the bin, overflowing onto the floor.”", 13, 400, MUTED)
     s.field(x + 220, y + 136, 160, "Priority", "High", True); s.mark(x + 392, y + 153, "Officer sets priority (Low, Medium, High) while the report is Under Review.")
     s.button(x + 20, y + 200, 200, "Create collection task", True); s.button(x + 232, y + 200, 110, "Resolve")
@@ -568,7 +568,7 @@ def wf2_iphone():
     x += 16; y += 16
     w = s.pill(x, y + 14, "HIGH", HIGH); s.pill(x + w + 8, y + 14, "SUBMITTED", NOTE)
     s.text(x, y + 46, "FCI Building Lobby · Bin B-014 Plastic", 14, 700)
-    s.text(x, y + 66, "Reporter: Ali (student) · 10:12 today", 12, 400, MUTED)
+    s.text(x, y + 66, "Reporter: Dev (student) · 10:12 today", 12, 400, MUTED)
     y += 82
     s.rect(x, y, 328, 120, FILL, LINE, 6); s.text(x + 164, y + 64, "[ photo ]", 13, 400, MUTED, "middle")
     y += 136
@@ -594,7 +594,7 @@ def wf2_iphone():
 # ---------------------------------------------------------------- WF3 laptop (Hafiy)
 def wf3_laptop():
     s = Svg(1500, 820, "Wireframe 3: Today's Tasks and Record Collection (Laptop)", "UC-11, UC-12, OPT-04 · Collection Worker · laptop browser · Owner: Hafiy")
-    x, y = s.browser(30, 100, 1060, 690, "Today's Tasks", WORKER_NAV, "Ali (Worker)")
+    x, y = s.browser(30, 100, 1060, 690, "Today's Tasks", WORKER_NAV, "Mei Ling (Worker)")
     x += 24; y += 30
     s.text(x, y + 10, "Today's tasks · Wed 13 Jan", 18, 700)
     s.rect(x + 300, y - 8, 250, 34, FILL, LINE, 17); s.rect(x + 302, y - 6, 120, 30, PANEL, LINE, 15)
@@ -942,7 +942,7 @@ def wf9_laptop():
     s.text(cx + 370, cy + 300, "Forgot password?", 12, 600, NOTE, "end")
     s.mark(cx + 422, cy + 296, "Opens Forgot Password: the user enters their email and gets a reset link that is valid for 30 minutes (FR-05).")
     s.button(cx + 30, cy + 320, 340, "Log in", True, 42)
-    s.mark(cx + 422, cy + 341, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks, Dashboard or User Management (FR-08). The session expires after 2 hours (NFR-02).")
+    s.mark(cx + 422, cy + 341, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks, Dashboard or User Management (FR-08). The session expires after 2 hours of inactivity (NFR-02).")
     s.text(cx + 200, cy + 400, "New here?  Create an account ›", 13, 600, ACCENT, "middle")
     rx, ry = 570, 200
     s.rect(rx, ry, 480, 560, PANEL, ACCENT, 10, 2)
@@ -958,7 +958,7 @@ def wf9_laptop():
     s.rect(rx + 30, ry + 458, 420, 60, "#eff6ff", NOTE, 6)
     s.text(rx + 46, ry + 482, "We emailed a verification link to your MMU address.", 12, 600, NOTE)
     s.text(rx + 46, ry + 502, "Your account starts working once you open it.", 12, 400, NOTE)
-    s.mark(rx + 492, ry + 488, "The account stays inactive until the verification link is opened (FR-02). Workers and officers do not register here; the admin creates their accounts (Wireframe 10).")
+    s.mark(rx + 492, ry + 488, "The account stays Pending until the verification link is opened (FR-02). Workers and officers do not register here; the admin creates their accounts (Wireframe 10).")
     s.notes_panel(1120, 130, 350)
     s.save("wf9-login-register-laptop.svg")
 
@@ -983,7 +983,7 @@ def wf9_iphone():
     s.mark(x + 340, y - 4, "Opens Forgot Password: the user enters their email and gets a reset link that is valid for 30 minutes (FR-05).")
     y += 22
     s.button(x, y, 328, "Log in", True, 44)
-    s.mark(x + 340, y + 22, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks, Dashboard or User Management (FR-08). The session expires after 2 hours (NFR-02).")
+    s.mark(x + 340, y + 22, "Signs in (FR-03) and opens the home page for the user's role: My Reports, Today's Tasks, Dashboard or User Management (FR-08). The session expires after 2 hours of inactivity (NFR-02).")
     y += 78
     s.text(x + 164, y, "New here?  Create an account ›", 13, 600, ACCENT, "middle")
 
@@ -1007,7 +1007,7 @@ def wf9_iphone():
     s.rect(x, y, 328, 60, "#eff6ff", NOTE, 6)
     s.text(x + 12, y + 24, "We emailed a verification link to", 12, 600, NOTE)
     s.text(x + 12, y + 44, "your MMU address.", 12, 400, NOTE)
-    s.mark(x + 340, y + 30, "The account stays inactive until the verification link is opened (FR-02). Workers and officers do not register here; the admin creates their accounts (Wireframe 10).")
+    s.mark(x + 340, y + 30, "The account stays Pending until the verification link is opened (FR-02). Workers and officers do not register here; the admin creates their accounts (Wireframe 10).")
     s.notes_panel(930, 140, 370)
     s.save("wf9-login-register-iphone.svg")
 
@@ -1218,7 +1218,7 @@ def wf12_laptop():
     s.mark(px + 542, py + 392, "Edit changes a bin's capacity or fill status. Deactivate retires a removed bin without deleting it (UC-06 A1, A2).")
     s.button(px + 18, py + 420, 150, "Deactivate point")
     s.button(px + 362, py + 420, 150, "Save", True)
-    s.mark(px + 542, py + 437, "Save checks the required fields and the coordinates. Deactivating a point with active schedules asks the officer to confirm first.")
+    s.mark(px + 542, py + 437, "Save checks the required fields and the coordinates. Deactivating a point with unfinished tasks asks the officer to confirm first.")
     s.notes_panel(1120, 130, 350)
     s.save("wf12-points-and-bins-laptop.svg")
 

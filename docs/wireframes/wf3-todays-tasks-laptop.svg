@@ -14,9 +14,10 @@
 <text x="200" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">Today's Tasks</text>
 <line x1="200" y1="176" x2="297.5" y2="176" stroke="#15803d" stroke-width="3"/>
 <text x="334" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Upcoming</text>
-<text x="428" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Map</text>
-<text x="482" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Profile</text>
-<text x="1070" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">🔔  Ali (Worker) ▾</text>
+<text x="428" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Points</text>
+<text x="506" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Map</text>
+<text x="560" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">Profile</text>
+<text x="1070" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">🔔  Mei Ling (Worker) ▾</text>
 <text x="54" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">Today's tasks · Wed 13 Jan</text>
 <rect x="354" y="200" width="250" height="34" rx="17" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
 <rect x="356" y="202" width="120" height="30" rx="15" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>

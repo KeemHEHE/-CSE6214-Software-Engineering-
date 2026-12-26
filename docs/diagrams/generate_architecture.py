@@ -47,7 +47,7 @@ text(95,556,'One module per subsystem',22,True,anchor='start')
 MW_,MY,MH=232,675,150
 X=[95,351,607,989,1353]
 for x,t,l in zip(X,[['M1 User','Management'],['M2 Points','and Bins'],['M3 Waste','Reporting'],['M4 Scheduling','and Tasks'],['M5 Reporting and','Notifications']],
-    [['/api/auth','/api/users'],['/api/points','/api/bins'],['/api/reports'],['/api/schedules','/api/tasks'],['/api/dashboard','/api/notifications']]):
+    [['/api/auth','/api/users'],['/api/points'],['/api/reports'],['/api/scheduling'],['/api/reporting']]):
     box(x,MY,MW_,MH,t,l,fill=BF,stroke=B)
 c=[x+MW_/2 for x in X]
 arrow('M840,250 V398',True); text(858,297,'HTTPS, JSON',21,fill=L,anchor='start')

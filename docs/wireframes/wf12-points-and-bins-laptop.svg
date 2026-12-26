@@ -178,6 +178,7 @@
 <circle cx="1131" cy="564" r="11" fill="#2563eb" stroke="none"/>
 <text x="1131" y="568" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
 <text x="1152" y="568" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Save checks the required fields and the</text>
-<text x="1152" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">coordinates. Deactivating a point with active</text>
-<text x="1152" y="604" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">schedules asks the officer to confirm first.</text>
+<text x="1152" y="586" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">coordinates. Deactivating a point with</text>
+<text x="1152" y="604" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">unfinished tasks asks the officer to confirm</text>
+<text x="1152" y="622" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">first.</text>
 </svg>

@@ -94,7 +94,7 @@
 <text x="962" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Signs in (FR-03) and opens the home page for the</text>
 <text x="962" y="324" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">user's role: My Reports, Today's Tasks, Dashboard</text>
 <text x="962" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">or User Management (FR-08). The session expires</text>
-<text x="962" y="360" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">after 2 hours (NFR-02).</text>
+<text x="962" y="360" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">after 2 hours of inactivity (NFR-02).</text>
 <circle cx="941" cy="388" r="11" fill="#2563eb" stroke="none"/>
 <text x="941" y="392" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
 <text x="962" y="392" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only MMU email domains are accepted; any other</text>
@@ -102,7 +102,7 @@
 <text x="962" y="428" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">saved (FR-01).</text>
 <circle cx="941" cy="456" r="11" fill="#2563eb" stroke="none"/>
 <text x="941" y="460" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
-<text x="962" y="460" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The account stays inactive until the verification</text>
+<text x="962" y="460" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The account stays Pending until the verification</text>
 <text x="962" y="478" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">link is opened (FR-02). Workers and officers do not</text>
 <text x="962" y="496" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">register here; the admin creates their accounts</text>
 <text x="962" y="514" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(Wireframe 10).</text>

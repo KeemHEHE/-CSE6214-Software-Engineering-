@@ -120,6 +120,7 @@ ENTITIES = {  # name: [(column, type, keys, note)]
         ('task_id', 'int', 'FK', 'nullable'),
         ('old_status', 'varchar', '', 'nullable'),
         ('new_status', 'varchar', '', ''),
+        ('note', 'varchar', '', 'nullable'),
         ('changed_by', 'int', 'FK', ''),
         ('changed_at', 'datetime', '', ''),
     ],

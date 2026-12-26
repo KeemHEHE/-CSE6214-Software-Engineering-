@@ -78,16 +78,17 @@
 <text x="1152" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Signs in (FR-03) and opens the home page for the</text>
 <text x="1152" y="314" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">user's role: My Reports, Today's Tasks,</text>
 <text x="1152" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Dashboard or User Management (FR-08). The</text>
-<text x="1152" y="350" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">session expires after 2 hours (NFR-02).</text>
-<circle cx="1131" cy="378" r="11" fill="#2563eb" stroke="none"/>
-<text x="1131" y="382" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-<text x="1152" y="382" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only MMU email domains are accepted; any other</text>
-<text x="1152" y="400" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">email is rejected with a message and nothing is</text>
-<text x="1152" y="418" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">saved (FR-01).</text>
-<circle cx="1131" cy="446" r="11" fill="#2563eb" stroke="none"/>
-<text x="1131" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
-<text x="1152" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The account stays inactive until the</text>
-<text x="1152" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">verification link is opened (FR-02). Workers and</text>
-<text x="1152" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">officers do not register here; the admin creates</text>
-<text x="1152" y="504" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">their accounts (Wireframe 10).</text>
+<text x="1152" y="350" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">session expires after 2 hours of inactivity</text>
+<text x="1152" y="368" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">(NFR-02).</text>
+<circle cx="1131" cy="396" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="400" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1152" y="400" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">Only MMU email domains are accepted; any other</text>
+<text x="1152" y="418" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">email is rejected with a message and nothing is</text>
+<text x="1152" y="436" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">saved (FR-01).</text>
+<circle cx="1131" cy="464" r="11" fill="#2563eb" stroke="none"/>
+<text x="1131" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1152" y="468" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">The account stays Pending until the verification</text>
+<text x="1152" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">link is opened (FR-02). Workers and officers do</text>
+<text x="1152" y="504" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">not register here; the admin creates their</text>
+<text x="1152" y="522" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#1f2937" text-anchor="start">accounts (Wireframe 10).</text>
 </svg>

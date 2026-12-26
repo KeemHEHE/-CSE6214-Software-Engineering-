@@ -3,7 +3,7 @@
 
 - **Tutorial Group:** TT6L / G03
 - **Submission week:** Week 7
-- **Version:** 0.32 (draft) / 24/12/2026
+- **Version:** 1.0 / 27/12/2026
 
 | Student name | Student ID | Assigned actor, use cases, diagrams and responsibilities |
 |---|---|---|
@@ -75,6 +75,7 @@
 | 0.30 | 24/12/2026 | Adam | Wireframes matched to use cases: phone field (10), reassigning Missed tasks (6), bin edit and deactivate (12); UC-14 trend wording now matches the dashboard. |
 | 0.31 | 24/12/2026 | Adam | Rubric gaps: Wireframe 15 (My Profile) added; email notification setting added to FR-06 and UC-03; log out flow added to UC-01; daily backup added to the architecture. |
 | 0.32 | 25/12/2026 | Adam | Section 6 introduction now lists the My Profile wireframe; risks R1 and R4 list the latest pull requests. |
+| 1.0 | 27/12/2026 | Adam | Submission version: project objectives and assumption A7 added; backup owners named; FR-02, FR-16, FR-29, UC-01 and UC-13 corrected; use case descriptions reordered UC-01 to UC-18 (section and table numbers changed); NFR-01 to NFR-04 traced separately; API interface table added; progress note, Gantt chart and risk R9 brought up to date; typing errors corrected in one tracker entry; STATUS_LOG `note` column added; FR-29 and Wireframes 2, 3, 9 and 12 aligned with the use cases. |
 
 ---
 
@@ -87,6 +88,13 @@ EcoBin MMU is a web application that brings this into one place. Students and st
 
 ### 1.2 Problem Statement
 Waste collection on campus is run on a fixed routine with no feedback from the people using the bins. Full or damaged bins stay that way until the next round, reports from students get lost because there is no channel for them, and the sustainability office cannot measure recycling volumes or collection response times. The project aims to give the campus a single system for reporting, scheduling, assigning and recording waste collection, so that problems are fixed faster and recycling performance can be measured.
+
+**Project objectives**
+
+1. A student can submit a waste report in no more than 4 steps and under 1 minute (NFR-07).
+2. Every report has a recorded status history that its reporter can follow from submission to closure (FR-14, FR-15, NFR-09).
+3. Scheduled collection tasks are generated automatically each day, and every completed task records the weight collected per bin (FR-20, FR-24).
+4. Officers can view weight collected by waste type and point, and the average report resolution time, for a chosen date range (FR-26, FR-27).
 
 ### 1.3 Target Users
 - **Students and staff** of MMU Cyberjaya who use the recycling bins and want to report problems or check where to recycle.
@@ -177,7 +185,7 @@ The Gantt chart (Figure 1.1) and the navigation flow in Section 6 are drawn with
 
 ```mermaid
 gantt
-    title EcoBin MMU schedule, status at 24/12/2026 (Week 7)
+    title EcoBin MMU schedule, status at 27/12/2026 (Week 7)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     todayMarker off
@@ -194,7 +202,7 @@ gantt
     Traceability and review              :done,   p9, 2026-12-14, 2026-12-20
     MS3 design complete                  :milestone, m3, 2026-12-20, 0d
     Diagrams redrawn as images           :done,   p11, 2026-12-14, 2026-12-22
-    Final review, PDF export and submit  :        p10, after p9, 7d
+    Final review, PDF export and submit  :active, p10, after p9, 7d
     MS4 Part I submitted                 :milestone, m4, 2026-12-27, 0d
     section Part II
     Project skeleton (set up early)      :done,   q0, 2026-11-23, 7d
@@ -209,7 +217,7 @@ gantt
 
 *Figure 1.1: Project Gantt chart, status at Week 7*
 
-**Progress at Week 7 (24/12/2026).** Grey bars are done, blue bars are in progress or planned and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 15 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage and My Profile ones on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, UC-17 was added on 24/12/2026 after the tutor's clarification, and UC-18 View Recycling Points and Map the same day after a coverage check. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review, PDF export and submission remain. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
+**Progress at Week 7 (27/12/2026).** Grey bars are done, blue bars are in progress or planned and red bars are behind schedule. Group formation, background and scope, the FR/NFR list, the use case diagram, the ERD, the architecture and all 15 wireframes (each in a laptop and an iPhone version; 13 finished 19/12/2026 and the System Usage and My Profile ones on 24/12/2026) are done. Descriptions for the first 16 use cases were finished on 21/12/2026, one day after MS3, UC-17 was added on 24/12/2026 after the tutor's clarification, and UC-18 View Recycling Points and Map the same day after a coverage check. The student survey was dropped on 21/12/2026: the project brief does not ask for one, so it no longer appears on the chart (see R7). The traceability review and the redrawing of the diagrams as images were completed on 24/12/2026. The final review and PDF export were completed on 27/12/2026, and submission follows. Dependencies are shown with `after`: FR/NFR and the use case model follow the background and scope, the ERD follows the FR/NFR list, final review follows the traceability review, and each Part II stage starts when the previous one ends.
 
 **Project risks**
 
@@ -217,7 +225,7 @@ gantt
 
 | ID | Risk | Owner | Likelihood | Impact | Mitigation | Status (Week 7) |
 |---|---|---|---|---|---|---|
-| R1 | A member drops the course or stops contributing | Adam | Medium | High | Each module has a named backup owner; weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #23). |
+| R1 | A member drops the course or stops contributing | Adam | Medium | High | Each module has a named backup owner (M1: Aidan; M2: Adam; M3: Hafiy; M4: Tian Yang; M5 notifications: Tian Yang; M5 dashboard: Adam); weekly check-in records who did what in the tracker and Git history | Open. All four members are named and active; work in Week 7 is going through pull requests (PR #8 to PR #23). |
 | R2 | Clashing deadlines from other courses near Weeks 6–7 | Hafiy | High | Medium | Aim to finish design by Week 6 (MS3) so Week 7 is review only | Reduced. MS3 was met on 20/12/2026: the ERD, architecture and all 13 wireframes were done, and the last use case descriptions followed on 21/12/2026. Week 7 is kept for proofreading, PDF export and submission on 27/12/2026. |
 | R3 | Requirements change after tutor feedback | Adam | Medium | Medium | Get the requirements baseline reviewed at MS2; log every change in the Revision History | Occurred in Week 7. The tutor's clarification on 24/12/2026 changed the Administrator role (FR-32, UC-17 added) and asked the group to define the reward point rules; the student survey was also dropped (see R7). The report was updated and every change is logged in the Revision History. |
 | R4 | Merge conflicts or lost work | Adam | Medium | Medium | One GitHub repo, feature branches per module, pull requests reviewed by one other member | Open. Feature branches and pull requests are in use; members pull `main` before starting, and PR #8 to PR #10 were reviewed and merged into `main`; PR #11 to PR #23 have also been merged. |
@@ -225,7 +233,7 @@ gantt
 | R6 | Team members unfamiliar with chosen stack | Adam | Medium | Medium | Use a stack most members already know (React, Node.js, SQLite); Adam sets up the project skeleton in Week 8 | Reduced. The project skeleton was set up early (Week 3) and runs locally; the server start script was fixed to work on Windows on 19/12/2026. |
 | R7 | Requirements elicitation (student survey) finishes late, so requirements are not backed by user evidence | Aidan | High | Medium | Run a short online survey of at least 10 students by 13/12/2026; update any FR the results change and cite the survey in Section 8 | Closed (21/12/2026). The survey was dropped because the project brief does not require it. The requirements are based on the brief's key processes and the group's own analysis, and the assumptions behind them are listed in 2.3. |
 | R8 | Native build tools missing on Windows laptops (the SQLite driver compiles from source), so a member cannot run the project | Hafiy | Medium | Medium | Install Visual Studio Build Tools (C++ workload) once; setup steps shared in the group chat | Reduced. Build Tools installed on Hafiy's laptop; `npm run dev` also made to work on Windows (19/12/2026). |
-| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Adam | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD, architecture diagram and all 30 wireframe images are now PNG. Every page of the PDF still has to be checked before submitting on 27/12/2026. |
+| R9 | Wireframe and diagram images (SVG) do not show, or show blurred, in the exported PDF | Adam | Medium | Medium | Export every figure to PNG and check each page of the PDF in Week 7 before submitting | Open. The use case diagram, ERD, architecture diagram and all 30 wireframe images are now PNG. The PDF was exported on 27/12/2026 with the Mermaid charts rendered as images, and its page layout was checked. |
 
 ---
 
@@ -261,6 +269,7 @@ On top of these core processes, the system adds the four Level 5 features from t
 - **A4.** Students and staff have an active MMU email address (`@student.mmu.edu.my` or `@mmu.edu.my`). Workers and officers are created by the administrator.
 - **A5.** Users access the system from a modern browser (Chrome, Safari, Edge, Firefox) on a laptop or phone with internet access.
 - **A6.** Collections happen during working hours (8 am to 6 pm, Monday to Saturday). Tasks are generated each day at 6 am.
+- **A7.** The description of current practice in 1.1 and 1.2 (fixed collection rounds, informal reporting, no central record) is the group's assumption and has not been confirmed with the facilities office.
 - **D1.** The system depends on an SMTP email service (for example Gmail SMTP or a free transactional email tier) for email notifications and password reset.
 - **D2.** Built with permitted technologies: React (frontend), Node.js with Express (backend), SQLite (database).
 - **D3.** Photo uploads are stored on the server file system for the prototype. A production version would need cloud storage.
@@ -282,7 +291,7 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 | Identifier | Description | Priority | Module |
 |---|---|---|---|
 | FR-01 | The system shall let a student or staff member register with name, MMU email, phone and password (at least 8 characters), and shall reject emails outside the MMU domains. | M | M1 |
-| FR-02 | The system shall send a verification link to the registered email; the account stays inactive until verified. | S | M1 |
+| FR-02 | The system shall send a verification link to the registered email; the account stays Pending until verified. | S | M1 |
 | FR-03 | The system shall let registered users log in with email and password and log out. | M | M1 |
 | FR-04 | The system shall lock an account for 15 minutes after 5 failed login attempts in a row. | S | M1 |
 | FR-05 | The system shall let users reset a forgotten password through a time-limited email link (valid 30 minutes). | S | M1 |
@@ -296,7 +305,7 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 | FR-13 | Students/staff shall be able to submit a waste report choosing a point (and optionally a bin), a category (Full Bin, Overflow, Damaged Bin, Contamination, Illegal Dumping, Other), a description and an optional photo. | M | M3 |
 | FR-14 | The system shall give each report a status of Submitted, Under Review, Assigned, Resolved, Rejected or Duplicate, and record the time of each status change. | M | M3 |
 | FR-15 | Reporters shall be able to view a list of their own reports with current status. | M | M3 |
-| FR-16 | The officer shall be able to review reports, set priority (Low, Medium, High), and resolve, reject, convert to a collection task, or close as duplicate of another report. | M | M3 |
+| FR-16 | The officer shall be able to review reports, set priority (Low, Medium, High), and resolve, reject, convert to a collection task, or close as duplicate of another report. Converting a Full Bin report to a task shall set the named bin's fill status to Full. | M | M3 |
 | FR-17 | The system shall not allow reports or completed tasks to be deleted; they can only be closed. | M | M3 |
 | FR-18 | The system shall warn the reporter if an open report with the same bin and category already exists in the last 24 hours. | S | M3 |
 | FR-19 | The officer shall be able to create, edit and deactivate recurring collection schedules for a point and waste type, with days of the week and time slot. | M | M4 |
@@ -309,7 +318,7 @@ Priority uses the MoSCoW method (Agile Business Consortium, n.d.): **M** = Must,
 | FR-26 | The system shall show officers a dashboard with total weight collected by waste type and by point for a chosen date range. | M | M5 |
 | FR-27 | The dashboard shall show open reports, overdue tasks (not completed by end of scheduled day) and average report resolution time. | M | M5 |
 | FR-28 | The officer shall be able to export a monthly performance report as PDF or CSV. | S | M5 |
-| FR-29 | The system shall send an in-app notification, and an email where enabled, when a user's report changes status, a task is assigned to a worker, or a recycling point the user follows is collected. | M | M5 |
+| FR-29 | The system shall send an in-app notification, and an email where enabled, when a user's report changes status, a task is assigned to or moved from a worker, a new report is submitted, a task is completed or marked Missed, or the day's tasks are generated (to officers), or a recycling point the user follows is collected. | M | M5 |
 | FR-30 | Users shall be able to view notifications and mark them as read. | M | M5 |
 | FR-31 | The system shall notify officers when a High priority report has had no action for 4 working hours. | S | M5 |
 | FR-32 | The system shall show the administrator a system usage summary: user accounts by role and status, and, for a chosen date range, new registrations, users who logged in, reports submitted and tasks completed. | S | M1 |
@@ -371,12 +380,87 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Preconditions | | User has an active, verified account. |
 | Normal Flow | Description | 1. User enters email and password and clicks **Log In**.<br>2. System checks the account exists, is active and the password matches.<br>3. System creates a session and records the login time.<br>4. System redirects the user to the home page for their role (Student: My Reports; Worker: Today's Tasks; Officer: Dashboard; Admin: User Management). |
 | | Postconditions | User is logged in with a session that expires after 2 hours of inactivity. |
-| Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account inactive or pending:** system shows a message and offers to resend the verification email.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05).<br>**A4 Log out:** a logged-in user clicks **Log out**; the system ends the session and returns to the login page (FR-03). |
+| Alternative flows and exceptions | | **A1 Wrong password:** at step 2 the system shows "Incorrect email or password" with the number of tries left, and increments the failed-attempt count. After 5 failures the account is locked for 15 minutes (FR-04).<br>**A2 Account not active:** for a Pending account the system offers to resend the verification email (FR-02). For a deactivated account it asks the user to contact the administrator.<br>**A3 Forgot password:** user clicks **Forgot password**, enters email, and the system sends a reset link (FR-05).<br>**A4 Log out:** a logged-in user clicks **Log out**; the system ends the session and returns to the login page (FR-03). |
 | Non-functional requirements | | NFR-01, NFR-02, NFR-03 |
 
-#### 3.2.2 UC-07 Submit Waste Report
+#### 3.2.2 UC-02 Register Account
 
-*Table 3.4: Use case description: UC-07 Submit Waste Report*
+*Table 3.4: Use case description: UC-02 Register Account*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-02** |
+| Actors | | Student/Staff, Email Service |
+| Trigger | | A new user opens the system and clicks **Register** on the login page. |
+| Preconditions | | The user is not logged in and has an MMU email address (`@student.mmu.edu.my` or `@mmu.edu.my`). |
+| Normal Flow | Description | 1. System shows the registration form.<br>2. User enters name, MMU email, phone number and password, then types the password again to confirm it.<br>3. User clicks **Register**.<br>4. System checks that the email is in an MMU domain and is not already registered, and that the password has at least 8 characters.<br>5. System saves the account with role Student/Staff and status Pending, with the password stored as a bcrypt hash.<br>6. System sends a verification link to the email address through the Email Service (FR-02).<br>7. User opens the link. System sets the account to Active and shows a message saying they can now log in. |
+| | Postconditions | A verified Student/Staff account exists, and the user can log in (UC-01). |
+| Alternative flows and exceptions | | **A1 Link expired or lost:** user asks for a new link from the login page (UC-01 A2). The system sends a new link and the old one stops working.<br>**E1 Email outside MMU domains:** at step 4 the system shows "Please use your MMU email" and does not save (FR-01).<br>**E2 Email already registered:** system shows a message and offers a link to the login page.<br>**E3 Passwords do not match, or password shorter than 8 characters:** system highlights the field and does not save. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
+
+#### 3.2.3 UC-03 Manage Own Profile
+
+*Table 3.5: Use case description: UC-03 Manage Own Profile*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-03** |
+| Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
+| Trigger | | User clicks **My Profile** in the main menu. |
+| Preconditions | | User is logged in (UC-01). |
+| Normal Flow | Description | 1. System shows the user's name, email, phone number, role and email notification setting. Email and role are read-only.<br>2. User edits their name or phone number, or switches email notifications on or off.<br>3. User clicks **Save**.<br>4. System validates the input, saves the changes and shows a confirmation. |
+| | Postconditions | The user's profile shows the new details. |
+| Alternative flows and exceptions | | **A1 Change password:** at step 2 the user clicks **Change Password**, enters their current password and the new one twice. The system checks the current password, saves the new hash and keeps the user logged in.<br>**E1 Wrong current password:** system shows an error and keeps the old password.<br>**E2 Invalid input:** an empty name or a badly formatted phone number is highlighted and not saved. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
+
+#### 3.2.4 UC-04 Manage User Accounts
+
+*Table 3.6: Use case description: UC-04 Manage User Accounts*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-04** |
+| Actors | | Administrator |
+| Trigger | | Administrator opens **User Management**. |
+| Preconditions | | Administrator is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists all users with name, email, role and status. The administrator can search by name or email and filter by role.<br>2. Administrator clicks **Add User** to create a Collection Worker or Sustainability Officer account.<br>3. Administrator enters name, email, phone, role and a temporary password.<br>4. System validates the input, stores the password as a bcrypt hash and creates the account as Active.<br>5. System shows the new account in the list, and the administrator gives the temporary password to the new user, who changes it in UC-03. |
+| | Postconditions | The new staff account exists with the chosen role and can log in (UC-01). |
+| Alternative flows and exceptions | | **A1 Change role:** administrator selects a user and picks a new role. The new role applies from the user's next request (FR-08).<br>**A2 Deactivate:** administrator deactivates an account. The user can no longer log in, and if they are a worker, their open tasks go back to the unassigned list (UC-10 E2). Accounts are deactivated, not deleted, so their reports and records stay in the history.<br>**A3 Reactivate:** administrator sets an inactive account back to Active.<br>**E1 Email already in use:** system shows a message and does not create the account.<br>**E2 Own account:** the system does not let the administrator deactivate their own account or remove their own Administrator role. |
+| Non-functional requirements | | NFR-01, NFR-03, NFR-09 |
+
+#### 3.2.5 UC-05 Manage Recycling Points
+
+*Table 3.7: Use case description: UC-05 Manage Recycling Points*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-05** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens **Points and Bins**. |
+| Preconditions | | Officer is logged in (UC-01). |
+| Normal Flow | Description | 1. System lists recycling points with name, building, floor or area, number of bins and status.<br>2. Officer clicks **Add Point**.<br>3. Officer enters name, building, floor or area description, and map coordinates (typed in or picked on the campus map).<br>4. Officer clicks **Save**.<br>5. System validates the input, saves the point as Active, and shows it in the list and on the campus map (OPT-02). |
+| | Postconditions | The new point is active and can have bins added to it (UC-06). Students see it in the Recycling Points list (FR-12). |
+| Alternative flows and exceptions | | **A1 Edit:** officer changes a point's details. Existing reports, tasks and records keep their link to the point.<br>**A2 Deactivate:** officer deactivates a point. It no longer appears in the report form or the public list, and no new tasks are generated for it. Points are deactivated, not deleted.<br>**E1 Missing name or building:** system highlights the field and does not save.<br>**E2 Duplicate name:** if an active point with the same name already exists, the system shows a message and does not save.<br>**E3 Open tasks on deactivation:** if the point has tasks that are not finished, the system warns the officer and asks them to confirm. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.6 UC-06 Manage Bins
+
+*Table 3.8: Use case description: UC-06 Manage Bins*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-06** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens a recycling point from **Points and Bins** and goes to its bins. |
+| Preconditions | | Officer is logged in (UC-01). The recycling point exists and is active. |
+| Normal Flow | Description | 1. System lists the bins at the point with waste type, capacity, fill status and status.<br>2. Officer clicks **Add Bin**.<br>3. Officer selects a waste type (paper, plastic, metal, glass, e-waste, general) and enters the capacity in litres.<br>4. Officer clicks **Save**.<br>5. System saves the bin as Active with fill status Empty and generates a unique QR code for it (FR-11).<br>6. Officer downloads or prints the QR code to stick on the bin. |
+| | Postconditions | The bin is active at the point, and scanning its QR code opens the report form with the bin already selected (UC-07). |
+| Alternative flows and exceptions | | **A1 Edit:** officer changes the capacity or sets the fill status by hand, for example after a check on site.<br>**A2 Deactivate:** officer deactivates a removed bin. Its QR code then shows a message that the bin is no longer in use. Bins are deactivated, not deleted.<br>**A3 Reprint QR code:** officer opens a bin and downloads its existing QR code again. The code itself does not change.<br>**E1 Invalid capacity:** a capacity of zero or less is rejected.<br>**E2 Missing waste type:** system highlights the field and does not save. |
+| Non-functional requirements | | NFR-03, NFR-09 |
+
+#### 3.2.7 UC-07 Submit Waste Report
+
+*Table 3.9: Use case description: UC-07 Submit Waste Report*
 
 | Field | | Details |
 |---|---|---|
@@ -387,82 +471,7 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Normal Flow | Description | 1. System shows the report form. If opened from a QR code, the point and bin are pre-filled.<br>2. User selects the recycling point and, optionally, the bin.<br>3. User selects a category and types a short description (max 500 characters).<br>4. User optionally attaches a photo.<br>5. User clicks **Submit**.<br>6. System validates the input, saves the report with status Submitted and a timestamp, and shows a reference number.<br>7. System notifies officers of the new report (include: Send Notification). |
 | | Postconditions | A new report exists with status Submitted and appears in the reporter's My Reports and the officer's review queue. |
 | Alternative flows and exceptions | | **A1 Possible duplicate:** at step 5, if an open report for the same bin and category exists from the last 24 hours, the system shows it and asks "Submit anyway?" The user can cancel or continue (FR-18).<br>**E1 Invalid photo:** if the file is not JPG/PNG or is over 5 MB, the system rejects it and keeps the other fields filled in.<br>**E2 Missing fields:** system highlights the missing point or category and does not submit. |
-| Non-functional requirements | | NFR-04, NFR-05, NFR-07, NFR-08, NFR-09 |
-
-#### 3.2.3 UC-13 Review and Resolve Reports
-
-*Table 3.5: Use case description: UC-13 Review and Resolve Reports*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-13** |
-| Actors | | Sustainability Officer |
-| Trigger | | Officer opens the **Reports** queue, or clicks a new-report notification. |
-| Preconditions | | Officer is logged in. At least one report has status Submitted or Under Review. |
-| Normal Flow | Description | 1. System lists open reports, newest and highest priority first.<br>2. Officer opens a report and sees details, photo and the bin's recent history.<br>3. Officer sets status to Under Review and sets priority.<br>4. Officer chooses **Create Collection Task**.<br>5. System creates a task linked to the report and point, sets the report to Assigned once the task is assigned (UC-10), and notifies the reporter. |
-| | Postconditions | Report has a priority and a linked task, and the status change is logged with officer and time. |
-| Alternative flows and exceptions | | **A1 Resolve directly:** at step 4 the officer marks the report Resolved with a note (for example the bin was already emptied).<br>**A2 Duplicate:** officer selects the original report; the system sets status Duplicate and links the two. The report is kept, not deleted (FR-17).<br>**A3 Reject:** officer rejects with a reason (for example not on campus). Reporter is notified.<br>**E1 Report already handled:** if another officer changed the report meanwhile, the system shows the latest status and asks the officer to reload. |
-| Non-functional requirements | | NFR-06, NFR-09 |
-
-#### 3.2.4 UC-10 Assign Collection Tasks
-
-*Table 3.6: Use case description: UC-10 Assign Collection Tasks*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-10** |
-| Actors | | Sustainability Officer |
-| Trigger | | Officer opens **Task Assignment** for a date. |
-| Preconditions | | Officer is logged in. Unassigned tasks exist for that date (generated from schedules by FR-20 or created from reports in UC-13). At least one worker is active. |
-| Normal Flow | Description | 1. System shows unassigned tasks for the date, with point, waste type, priority and time slot, and the list of active workers with how many tasks each already has.<br>2. Officer selects one or more tasks and a worker.<br>3. Officer clicks **Assign**.<br>4. System saves the assignment, sets task status to Assigned, and notifies the worker (include: Send Notification). |
-| | Postconditions | Selected tasks are assigned to the worker and appear in the worker's task list (UC-11). |
-| Alternative flows and exceptions | | **A1 Reassign:** officer selects a task that is Missed, or Assigned but not yet In Progress, and picks another worker. The system notifies both workers.<br>**E1 Task already started:** system blocks reassignment of tasks In Progress or Completed.<br>**E2 Worker deactivated:** system hides inactive workers and flags their open tasks as unassigned. |
-| Non-functional requirements | | NFR-05, NFR-06, NFR-09 |
-
-#### 3.2.5 UC-12 Update Task and Record Collection
-
-*Table 3.7: Use case description: UC-12 Update Task and Record Collection*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-12** |
-| Actors | | Collection Worker |
-| Trigger | | Worker arrives at a recycling point and opens the task from **Today's Tasks**. |
-| Preconditions | | Worker is logged in. The task is assigned to this worker and its status is Assigned or In Progress. |
-| Normal Flow | Description | 1. Worker taps **Start**. System sets status to In Progress and records the start time.<br>2. System lists the bins covered by the task.<br>3. For each bin, the worker enters the weight collected (kg) and the bin's fill status after collection.<br>4. Worker taps **Complete**.<br>5. System saves all weight records and bin updates in one transaction, sets the task to Completed with a timestamp, and, if the task came from a report, sets that report to Resolved (FR-25).<br>6. System notifies the officer and, where relevant, the reporter and users who follow the point (OPT-02). |
-| | Postconditions | Collection records exist for each bin, bin fill status is updated, and the task is Completed. |
-| Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task keeps status Missed and appears in the officer's Task Assignment list to be reassigned.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
-| Non-functional requirements | | NFR-05, NFR-08, NFR-09, NFR-10 |
-
-#### 3.2.6 UC-09 Manage Collection Schedules
-
-*Table 3.8: Use case description: UC-09 Manage Collection Schedules*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-09** |
-| Actors | | Sustainability Officer |
-| Trigger | | Officer opens **Schedules** from the dashboard. |
-| Preconditions | | Officer is logged in (UC-01). At least one active recycling point exists, with an active bin of the waste type to be scheduled. |
-| Normal Flow | Description | 1. System lists the existing schedules with point, waste type, days, time slot and status.<br>2. Officer clicks **Add Schedule**.<br>3. Officer selects a recycling point and a waste type.<br>4. Officer selects one or more days of the week and a time slot.<br>5. Officer clicks **Save**.<br>6. System validates the input, saves the schedule and its days, and shows it in the list as Active.<br>7. System generates collection tasks from the schedule on the chosen days (FR-20). |
-| | Postconditions | An active schedule exists, and collection tasks for it are generated automatically on the chosen days. |
-| Alternative flows and exceptions | | **A1 Edit:** officer selects a schedule and changes the days, time slot or waste type. The change applies to tasks not yet generated, not to existing ones.<br>**A2 Deactivate:** officer deactivates a schedule. No new tasks are generated from it, but existing tasks and records are kept. Schedules are deactivated, not deleted.<br>**E1 No day selected:** system highlights the field and does not save.<br>**E2 Duplicate schedule:** if the same point, waste type, day and time already exist, the system rejects it and shows a message.<br>**E3 Point inactive or no bin of that waste type:** system shows an error and does not save. |
-| Non-functional requirements | | NFR-03, NFR-09 |
-
-#### 3.2.7 UC-11 View Assigned Tasks
-
-*Table 3.9: Use case description: UC-11 View Assigned Tasks*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-11** |
-| Actors | | Collection Worker |
-| Trigger | | Worker logs in (**Today's Tasks** is the worker's home page) or opens **Upcoming Tasks**. |
-| Preconditions | | Worker is logged in (UC-01) and has an active account. |
-| Normal Flow | Description | 1. System shows the worker's assigned tasks for today, sorted by time slot and then priority.<br>2. Each task shows the recycling point, waste type, time slot, source (scheduled, or from a report), priority and current status.<br>3. Worker selects a task.<br>4. System opens the task details, where the worker can update the task and record the collection (UC-12). |
-| | Postconditions | The worker has seen their assigned tasks. No data is changed. |
-| Alternative flows and exceptions | | **A1 No tasks:** system shows a message that no tasks are assigned for today.<br>**A2 Upcoming tasks:** worker opens **Upcoming Tasks** and sees tasks assigned for the next 7 days (FR-22).<br>**A3 Suggested order (OPT-04):** worker taps **Suggest visiting order** and the system lists today's open tasks in a suggested order based on the recycling points' locations. The order is only a suggestion and does not change any task.<br>**E1 Task reassigned or changed meanwhile:** when the worker refreshes, the system shows the latest list, and a task reassigned to someone else no longer appears. |
-| Non-functional requirements | | NFR-05, NFR-06, NFR-08 |
+| Non-functional requirements | | NFR-03, NFR-04, NFR-05, NFR-07, NFR-08, NFR-09 |
 
 #### 3.2.8 UC-08 Track Report Status
 
@@ -479,80 +488,80 @@ The diagram (Figure 3.1) uses standard UML use case notation: actors, use cases,
 | Alternative flows and exceptions | | **A1 No reports submitted:** at step 2, if the user has no submitted reports, the system displays an empty state with a shortcut button to **Report a Problem**.<br>**E1 Unauthorized access:** at step 3, if a user attempts to access a report belonging to another user, the system denies access and shows an error message. |
 | Non-functional requirements | | NFR-05, NFR-08, NFR-09 |
 
-#### 3.2.9 UC-02 Register Account
+#### 3.2.9 UC-09 Manage Collection Schedules
 
-*Table 3.11: Use case description: UC-02 Register Account*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-02** |
-| Actors | | Student/Staff, Email Service |
-| Trigger | | A new user opens the system and clicks **Register** on the login page. |
-| Preconditions | | The user is not logged in and has an MMU email address (`@student.mmu.edu.my` or `@mmu.edu.my`). |
-| Normal Flow | Description | 1. System shows the registration form.<br>2. User enters name, MMU email, phone number and password, then types the password again to confirm it.<br>3. User clicks **Register**.<br>4. System checks that the email is in an MMU domain and is not already registered, and that the password has at least 8 characters.<br>5. System saves the account with role Student/Staff and status Pending, with the password stored as a bcrypt hash.<br>6. System sends a verification link to the email address through the Email Service (FR-02).<br>7. User opens the link. System sets the account to Active and shows a message saying they can now log in. |
-| | Postconditions | A verified Student/Staff account exists, and the user can log in (UC-01). |
-| Alternative flows and exceptions | | **A1 Link expired or lost:** user asks for a new link from the login page (UC-01 A2). The system sends a new link and the old one stops working.<br>**E1 Email outside MMU domains:** at step 4 the system shows "Please use your MMU email" and does not save (FR-01).<br>**E2 Email already registered:** system shows a message and offers a link to the login page.<br>**E3 Passwords do not match, or password shorter than 8 characters:** system highlights the field and does not save. |
-| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
-
-#### 3.2.10 UC-03 Manage Own Profile
-
-*Table 3.12: Use case description: UC-03 Manage Own Profile*
+*Table 3.11: Use case description: UC-09 Manage Collection Schedules*
 
 | Field | | Details |
 |---|---|---|
-| **Use Case ID** | | **UC-03** |
-| Actors | | Student/Staff, Collection Worker, Sustainability Officer, Administrator |
-| Trigger | | User clicks **My Profile** in the main menu. |
-| Preconditions | | User is logged in (UC-01). |
-| Normal Flow | Description | 1. System shows the user's name, email, phone number, role and email notification setting. Email and role are read-only.<br>2. User edits their name or phone number, or switches email notifications on or off.<br>3. User clicks **Save**.<br>4. System validates the input, saves the changes and shows a confirmation. |
-| | Postconditions | The user's profile shows the new details. |
-| Alternative flows and exceptions | | **A1 Change password:** at step 2 the user clicks **Change Password**, enters their current password and the new one twice. The system checks the current password, saves the new hash and keeps the user logged in.<br>**E1 Wrong current password:** system shows an error and keeps the old password.<br>**E2 Invalid input:** an empty name or a badly formatted phone number is highlighted and not saved. |
-| Non-functional requirements | | NFR-01, NFR-03, NFR-08 |
-
-#### 3.2.11 UC-04 Manage User Accounts
-
-*Table 3.13: Use case description: UC-04 Manage User Accounts*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-04** |
-| Actors | | Administrator |
-| Trigger | | Administrator opens **User Management**. |
-| Preconditions | | Administrator is logged in (UC-01). |
-| Normal Flow | Description | 1. System lists all users with name, email, role and status. The administrator can search by name or email and filter by role.<br>2. Administrator clicks **Add User** to create a Collection Worker or Sustainability Officer account.<br>3. Administrator enters name, email, phone, role and a temporary password.<br>4. System validates the input, stores the password as a bcrypt hash and creates the account as Active.<br>5. System shows the new account in the list, and the administrator gives the temporary password to the new user, who changes it in UC-03. |
-| | Postconditions | The new staff account exists with the chosen role and can log in (UC-01). |
-| Alternative flows and exceptions | | **A1 Change role:** administrator selects a user and picks a new role. The new role applies from the user's next request (FR-08).<br>**A2 Deactivate:** administrator deactivates an account. The user can no longer log in, and if they are a worker, their open tasks go back to the unassigned list (UC-10 E2). Accounts are deactivated, not deleted, so their reports and records stay in the history.<br>**A3 Reactivate:** administrator sets an inactive account back to Active.<br>**E1 Email already in use:** system shows a message and does not create the account.<br>**E2 Own account:** the system does not let the administrator deactivate their own account or remove their own Administrator role. |
-| Non-functional requirements | | NFR-01, NFR-03, NFR-09 |
-
-#### 3.2.12 UC-05 Manage Recycling Points
-
-*Table 3.14: Use case description: UC-05 Manage Recycling Points*
-
-| Field | | Details |
-|---|---|---|
-| **Use Case ID** | | **UC-05** |
+| **Use Case ID** | | **UC-09** |
 | Actors | | Sustainability Officer |
-| Trigger | | Officer opens **Points and Bins**. |
-| Preconditions | | Officer is logged in (UC-01). |
-| Normal Flow | Description | 1. System lists recycling points with name, building, floor or area, number of bins and status.<br>2. Officer clicks **Add Point**.<br>3. Officer enters name, building, floor or area description, and map coordinates (typed in or picked on the campus map).<br>4. Officer clicks **Save**.<br>5. System validates the input, saves the point as Active, and shows it in the list and on the campus map (OPT-02). |
-| | Postconditions | The new point is active and can have bins added to it (UC-06). Students see it in the Recycling Points list (FR-12). |
-| Alternative flows and exceptions | | **A1 Edit:** officer changes a point's details. Existing reports, tasks and records keep their link to the point.<br>**A2 Deactivate:** officer deactivates a point. It no longer appears in the report form or the public list, and no new tasks are generated for it. Points are deactivated, not deleted.<br>**E1 Missing name or building:** system highlights the field and does not save.<br>**E2 Duplicate name:** if an active point with the same name already exists, the system shows a message and does not save.<br>**E3 Open tasks on deactivation:** if the point has tasks that are not finished, the system warns the officer and asks them to confirm. |
+| Trigger | | Officer opens **Schedules** from the dashboard. |
+| Preconditions | | Officer is logged in (UC-01). At least one active recycling point exists, with an active bin of the waste type to be scheduled. |
+| Normal Flow | Description | 1. System lists the existing schedules with point, waste type, days, time slot and status.<br>2. Officer clicks **Add Schedule**.<br>3. Officer selects a recycling point and a waste type.<br>4. Officer selects one or more days of the week and a time slot.<br>5. Officer clicks **Save**.<br>6. System validates the input, saves the schedule and its days, and shows it in the list as Active.<br>7. System generates collection tasks from the schedule on the chosen days (FR-20). |
+| | Postconditions | An active schedule exists, and collection tasks for it are generated automatically on the chosen days. |
+| Alternative flows and exceptions | | **A1 Edit:** officer selects a schedule and changes the days, time slot or waste type. The change applies to tasks not yet generated, not to existing ones.<br>**A2 Deactivate:** officer deactivates a schedule. No new tasks are generated from it, but existing tasks and records are kept. Schedules are deactivated, not deleted.<br>**E1 No day selected:** system highlights the field and does not save.<br>**E2 Duplicate schedule:** if the same point, waste type, day and time already exist, the system rejects it and shows a message.<br>**E3 Point inactive or no bin of that waste type:** system shows an error and does not save. |
 | Non-functional requirements | | NFR-03, NFR-09 |
 
-#### 3.2.13 UC-06 Manage Bins
+#### 3.2.10 UC-10 Assign Collection Tasks
 
-*Table 3.15: Use case description: UC-06 Manage Bins*
+*Table 3.12: Use case description: UC-10 Assign Collection Tasks*
 
 | Field | | Details |
 |---|---|---|
-| **Use Case ID** | | **UC-06** |
+| **Use Case ID** | | **UC-10** |
 | Actors | | Sustainability Officer |
-| Trigger | | Officer opens a recycling point from **Points and Bins** and goes to its bins. |
-| Preconditions | | Officer is logged in (UC-01). The recycling point exists and is active. |
-| Normal Flow | Description | 1. System lists the bins at the point with waste type, capacity, fill status and status.<br>2. Officer clicks **Add Bin**.<br>3. Officer selects a waste type (paper, plastic, metal, glass, e-waste, general) and enters the capacity in litres.<br>4. Officer clicks **Save**.<br>5. System saves the bin as Active with fill status Empty and generates a unique QR code for it (FR-11).<br>6. Officer downloads or prints the QR code to stick on the bin. |
-| | Postconditions | The bin is active at the point, and scanning its QR code opens the report form with the bin already selected (UC-07). |
-| Alternative flows and exceptions | | **A1 Edit:** officer changes the capacity or sets the fill status by hand, for example after a check on site.<br>**A2 Deactivate:** officer deactivates a removed bin. Its QR code then shows a message that the bin is no longer in use. Bins are deactivated, not deleted.<br>**A3 Reprint QR code:** officer opens a bin and downloads its existing QR code again. The code itself does not change.<br>**E1 Invalid capacity:** a capacity of zero or less is rejected.<br>**E2 Missing waste type:** system highlights the field and does not save. |
-| Non-functional requirements | | NFR-03, NFR-09 |
+| Trigger | | Officer opens **Task Assignment** for a date. |
+| Preconditions | | Officer is logged in. Unassigned tasks exist for that date (generated from schedules by FR-20 or created from reports in UC-13). At least one worker is active. |
+| Normal Flow | Description | 1. System shows unassigned tasks for the date, with point, waste type, priority and time slot, and the list of active workers with how many tasks each already has.<br>2. Officer selects one or more tasks and a worker.<br>3. Officer clicks **Assign**.<br>4. System saves the assignment, sets task status to Assigned, and notifies the worker (include: Send Notification). |
+| | Postconditions | Selected tasks are assigned to the worker and appear in the worker's task list (UC-11). |
+| Alternative flows and exceptions | | **A1 Reassign:** officer selects a task that is Missed, or Assigned but not yet In Progress, and picks another worker. The system notifies both workers.<br>**E1 Task already started:** system blocks reassignment of tasks In Progress or Completed.<br>**E2 Worker deactivated:** system hides inactive workers and flags their open tasks as unassigned. |
+| Non-functional requirements | | NFR-03, NFR-05, NFR-06, NFR-09 |
+
+#### 3.2.11 UC-11 View Assigned Tasks
+
+*Table 3.13: Use case description: UC-11 View Assigned Tasks*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-11** |
+| Actors | | Collection Worker |
+| Trigger | | Worker logs in (**Today's Tasks** is the worker's home page) or opens **Upcoming Tasks**. |
+| Preconditions | | Worker is logged in (UC-01) and has an active account. |
+| Normal Flow | Description | 1. System shows the worker's assigned tasks for today, sorted by time slot and then priority.<br>2. Each task shows the recycling point, waste type, time slot, source (scheduled, or from a report), priority and current status.<br>3. Worker selects a task.<br>4. System opens the task details, where the worker can update the task and record the collection (UC-12). |
+| | Postconditions | The worker has seen their assigned tasks. No data is changed. |
+| Alternative flows and exceptions | | **A1 No tasks:** system shows a message that no tasks are assigned for today.<br>**A2 Upcoming tasks:** worker opens **Upcoming Tasks** and sees tasks assigned for the next 7 days (FR-22).<br>**A3 Suggested order (OPT-04):** worker taps **Suggest visiting order** and the system lists today's open tasks in a suggested order based on the recycling points' locations. The order is only a suggestion and does not change any task.<br>**E1 Task reassigned or changed meanwhile:** when the worker refreshes, the system shows the latest list, and a task reassigned to someone else no longer appears. |
+| Non-functional requirements | | NFR-05, NFR-06, NFR-08 |
+
+#### 3.2.12 UC-12 Update Task and Record Collection
+
+*Table 3.14: Use case description: UC-12 Update Task and Record Collection*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-12** |
+| Actors | | Collection Worker |
+| Trigger | | Worker arrives at a recycling point and opens the task from **Today's Tasks**. |
+| Preconditions | | Worker is logged in. The task is assigned to this worker and its status is Assigned or In Progress. |
+| Normal Flow | Description | 1. Worker taps **Start**. System sets status to In Progress and records the start time.<br>2. System lists the bins covered by the task.<br>3. For each bin, the worker enters the weight collected (kg) and the bin's fill status after collection.<br>4. Worker taps **Complete**.<br>5. System saves all weight records and bin updates in one transaction, sets the task to Completed with a timestamp, and, if the task came from a report, sets that report to Resolved (FR-25).<br>6. System notifies the officer and, where relevant, the reporter and users who follow the point (OPT-02). |
+| | Postconditions | Collection records exist for each bin, bin fill status is updated, and the task is Completed. |
+| Alternative flows and exceptions | | **A1 Bin damaged:** at step 3 the worker sets status Damaged and adds a note; the system creates a High priority report for the officer.<br>**A2 Missed:** worker cannot complete (for example area locked) and selects **Missed** with a reason. The task keeps status Missed and appears in the officer's Task Assignment list to be reassigned.<br>**E1 Invalid weight:** weight less than 0 or above 500 kg is rejected.<br>**E2 Connection lost:** nothing is saved until step 5 succeeds; the form keeps the entered values for retry (NFR-10). |
+| Non-functional requirements | | NFR-03, NFR-05, NFR-08, NFR-09, NFR-10 |
+
+#### 3.2.13 UC-13 Review and Resolve Reports
+
+*Table 3.15: Use case description: UC-13 Review and Resolve Reports*
+
+| Field | | Details |
+|---|---|---|
+| **Use Case ID** | | **UC-13** |
+| Actors | | Sustainability Officer |
+| Trigger | | Officer opens the **Reports** queue, or clicks a new-report notification. |
+| Preconditions | | Officer is logged in. At least one report has status Submitted or Under Review. |
+| Normal Flow | Description | 1. System lists open reports, newest and highest priority first.<br>2. Officer opens a report and sees details, photo and the bin's recent history.<br>3. Officer sets status to Under Review and sets priority.<br>4. Officer chooses **Create Collection Task**.<br>5. System creates a task linked to the report and point, sets the report to Assigned once the task is assigned (UC-10), and notifies the reporter. For a Full Bin report that names a bin, the system sets that bin to Full. |
+| | Postconditions | Report has a priority and a linked task, and the status change is logged with officer and time. |
+| Alternative flows and exceptions | | **A1 Resolve directly:** at step 4 the officer marks the report Resolved with a note (for example the bin was already emptied). The note is saved in STATUS_LOG.<br>**A2 Duplicate:** officer selects the original report; the system sets status Duplicate and links the two. The report is kept, not deleted (FR-17).<br>**A3 Reject:** officer rejects with a reason (for example not on campus), which is saved in STATUS_LOG. Reporter is notified.<br>**E1 Report already handled:** if another officer changed the report meanwhile, the system shows the latest status and asks the officer to reload. |
+| Non-functional requirements | | NFR-03, NFR-06, NFR-09 |
 
 #### 3.2.14 UC-14 View Performance Dashboard
 
@@ -675,7 +684,7 @@ The diagram uses crow's-foot notation, with a key at the bottom. Columns of type
 | COLLECTION_RECORD | The weight collected from one bin during one task. This is the main source for the performance reports in M5. One task produces many records, at most one per bin (`task_id` + `bin_id` unique). |
 | NOTIFICATION | A message to one user about a status change or assignment, shown in-app and optionally emailed. |
 | REWARD_TRANSACTION | Points given to a user (OPT-01). One row per award, for a report that ends Resolved (at most one award per report). A user's total and the leaderboard are worked out by summing this table, so there is no separate points column to keep in sync. |
-| STATUS_LOG | Audit trail of every status change on reports and tasks, with who made it and when (NFR-09). Used to compute average resolution time (FR-27). It has two nullable foreign keys, `report_id` and `task_id`, with exactly one set, so the database can enforce that every log row points to a real record. |
+| STATUS_LOG | Audit trail of every status change on reports and tasks, with who made it and when (NFR-09). Used to compute average resolution time (FR-27). It has two nullable foreign keys, `report_id` and `task_id`, with exactly one set, so the database can enforce that every log row points to a real record. `note` holds the text given with a change, such as a rejection reason. |
 
 **Relationships**
 
@@ -743,6 +752,30 @@ EcoBin MMU uses a three-tier architecture (Figure 5.1), a form of the layered ar
 | Level 5: OPT-02 Campus Map and Status Tracking | Adam | Map page with points, bin fill status and today's collection status | Reads M2 (points, bins) and M4 (tasks); saves followed points, which M5 Notifications reads |
 | Level 5: OPT-03 Trend Analysis | Tian Yang | Weekly/monthly trend charts, spike flags | Reads collection records (M4) |
 | Level 5: OPT-04 Route Optimisation | Hafiy | Suggested visiting order for a worker's daily tasks | Point coordinates (M2), tasks (M4) |
+
+**Main interfaces**
+
+The React client calls the API over HTTPS with JSON. Every route except registration, verification, login and password reset needs a session token. Routes marked *planned* are designed and will be built in Part II.
+
+*Table 5.2: Main API interfaces*
+
+| Module | Routes | Use cases |
+|---|---|---|
+| M1 | `POST /api/auth/register`, `/verify`, `/login`, `/request-reset`, `/reset-password` | UC-01, UC-02 |
+| M1 | `GET`, `PATCH /api/users/me` | UC-03 |
+| M1 | `GET`, `POST /api/users`; `PATCH /api/users/:id/role`, `/:id/status`; `GET /api/users/workers` | UC-04, UC-10 |
+| M1 | System usage summary (*planned*) | UC-17 |
+| M2 | `GET`, `POST /api/points`; `PUT`, `DELETE /api/points/:id` (DELETE deactivates) | UC-05, UC-18 |
+| M2 | `GET /api/points/:id/bins`; `POST /api/points/:pointId/bins`; `PUT`, `DELETE /api/points/bins/:binId`; `GET /api/points/bins/qr/:qrCode` | UC-06, UC-07 |
+| M3 | `GET`, `POST /api/reports`; `GET /api/reports/:id/history` | UC-07, UC-08 |
+| M3 | `PATCH /api/reports/:id/priority`, `/resolve`, `/reject`, `/mark-duplicate`; `POST /api/reports/:id/convert-to-task` | UC-13 |
+| M3 (OPT-01) | `GET /api/reports/leaderboard` | UC-08 |
+| M4 | `GET`, `POST /api/scheduling/schedules`; `DELETE /api/scheduling/schedules/:id` (deactivates); schedule editing (*planned*) | UC-09 |
+| M4 | `POST /api/scheduling/tasks/generate`; `PATCH /api/scheduling/tasks/:id/assign` | UC-09, UC-10 |
+| M4 | `GET /api/scheduling/tasks`, `/tasks/suggested-order` (OPT-04); `PATCH /tasks/:id/start`, `/miss`; `POST /tasks/:id/complete` | UC-11, UC-12 |
+| M5 | `GET /api/reporting/dashboard`, `/trends` (OPT-03), `/export.csv`; PDF export (*planned*) | UC-14, UC-15 |
+| M5 | `GET /api/reporting/notifications`; `PATCH /api/reporting/notifications/:id/read`; `POST /api/reporting/escalate`; mark all as read (*planned*) | UC-16 |
+| Map (OPT-02) | `GET /api/map`; follow and unfollow a point (*planned*) | UC-18 |
 
 **Design rationale**
 - **Three tiers** keep the UI separate from business rules and data, so each member can work on their module's API and pages without touching other modules' code.
@@ -824,7 +857,7 @@ flowchart LR
 
 *Figure 6.5: Navigation flow: Administrator*
 
-The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 15 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, system usage, and the user's own profile. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either.
+The wireframes below are low-fidelity: they fix layout, content and behaviour, not colours or final styling. Numbered blue markers link each part of a screen to the note beside it, and the notes refer back to the requirements and use case flows they come from. Wireframes 5 and 6 cover the officer side of M4, so every M4 use case (UC-09 to UC-12) has a screen design. Wireframes 7 and 8 cover the student screens for tracking reports (UC-08) and rewards (OPT-01). Wireframes 9 to 15 cover the remaining screens in the navigation flow: log in and registration, user management, the campus map, recycling points and bins, notifications, system usage, and the user's own profile. Each screen is drawn twice: once in a laptop browser and once on an iPhone (390 × 844), because students, officers and workers may use either. The Recycling Points list (UC-18) has no separate wireframe: it is the list view opened from Wireframe 11 and shows the same point, bin and collection details as text.
 
 **Wireframe 1: Report a Problem (UC-07, Student/Staff)**
 
@@ -1089,7 +1122,10 @@ Table 7.1 links each requirement to its use case, data entity and screen.
 | OPT-02 | UC-18, UC-12 | RECYCLING_POINT, BIN, COLLECTION_TASK, POINT_FOLLOW, NOTIFICATION | Map (reads M2, M4) / Campus Map |
 | OPT-03 | UC-14 | COLLECTION_RECORD | M5 / Dashboard trend chart |
 | OPT-04 | UC-11 | COLLECTION_TASK, RECYCLING_POINT | M4 / Today's Tasks (suggested order) |
-| NFR-01 to NFR-04 | UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07, UC-09, UC-15, UC-17 | USER, WASTE_REPORT | M1 middleware, data access layer |
+| NFR-01 | UC-01, UC-02, UC-03, UC-04 | USER | M1, data access layer |
+| NFR-02 | UC-01 (applies to every logged-in use case) | USER | M1 auth middleware |
+| NFR-03 | UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07, UC-09, UC-10, UC-12, UC-13, UC-15, UC-17 | All entities written from user input | Middleware validation, data access layer |
+| NFR-04 | UC-07 | WASTE_REPORT | M3 / Report a Problem |
 | NFR-09, NFR-10 | UC-04, UC-05, UC-06, UC-07, UC-08, UC-09, UC-10, UC-12, UC-13 | STATUS_LOG, COLLECTION_RECORD | Data access layer |
 | NFR-05 | UC-07, UC-08, UC-10, UC-11, UC-12, UC-14, UC-15 | WASTE_REPORT, COLLECTION_TASK, COLLECTION_RECORD | M3, M4, M5 / Report a Problem, Today's Tasks, Dashboard |
 | NFR-06 | UC-10, UC-11, UC-13, UC-16, Send Notification | NOTIFICATION | M5 notifications / Notifications (bell icon) |
@@ -1355,7 +1391,7 @@ Tick all that apply and add comments below.
 > It connected the local repository to GitHub and ran the pull and push commands for me, explaining each step. It created my feature branch and opened a merge request so another member could review my changes before they go into `main`.
 
 **4. What did you think of the output?**
-> it really helpful i dont neeed to type one by one for it to pull and commit usning the command promt.
+> It was really helpful. I don't need to type the commands one by one to pull and commit using the command prompt.
 
 **5. What did you do with the output?**
 > I now work only on my own branch (`hafiy/M4-Collection-Scheduling-and-Assignment`), pull the latest `main` before I start, and push my changes to that branch. My Part I work went into `main` through a pull request (PR #5) instead of being pushed to `main` directly.

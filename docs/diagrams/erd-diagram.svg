@@ -527,7 +527,7 @@
 <text x="957" y="1128" font-size="19" fill="#1f1f1f">created_at</text>
 <text x="1191" y="1128" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
 <line x1="899" y1="1056" x2="1199" y2="1056" stroke="#3b6fd4" stroke-width="2"/><rect x="899" y="1020" width="300" height="114" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
-<rect x="462" y="650" width="300" height="218" fill="white"/><rect x="462" y="650" width="300" height="36" fill="#e8eef9"/>
+<rect x="462" y="650" width="300" height="244" fill="white"/><rect x="462" y="650" width="300" height="36" fill="#e8eef9"/>
 <text x="612.0" y="675" text-anchor="middle" font-size="20" font-weight="700" fill="#1f1f1f">STATUS_LOG</text>
 <text x="470" y="705" font-size="15" font-weight="700" fill="#3b6fd4">PK</text>
 <text x="520" y="706" font-size="19" fill="#1f1f1f" font-weight="700">log_id</text>
@@ -549,14 +549,18 @@
 <text x="520" y="810" font-size="19" fill="#1f1f1f">new_status</text>
 <text x="754" y="810" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
 <line x1="462" y1="816" x2="762" y2="816" stroke="#e6e5e0" stroke-width="1"/>
-<text x="470" y="835" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
-<text x="520" y="836" font-size="19" fill="#1f1f1f">changed_by</text>
-<text x="754" y="836" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<text x="470" y="835" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="836" font-size="19" fill="#1f1f1f">note*</text>
+<text x="754" y="836" text-anchor="end" font-size="16" fill="#6f6f6f">varchar</text>
 <line x1="462" y1="842" x2="762" y2="842" stroke="#e6e5e0" stroke-width="1"/>
-<text x="470" y="861" font-size="15" font-weight="700" fill="#3b6fd4"></text>
-<text x="520" y="862" font-size="19" fill="#1f1f1f">changed_at</text>
-<text x="754" y="862" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
-<line x1="462" y1="686" x2="762" y2="686" stroke="#3b6fd4" stroke-width="2"/><rect x="462" y="650" width="300" height="218" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
+<text x="470" y="861" font-size="15" font-weight="700" fill="#3b6fd4">FK</text>
+<text x="520" y="862" font-size="19" fill="#1f1f1f">changed_by</text>
+<text x="754" y="862" text-anchor="end" font-size="16" fill="#6f6f6f">int</text>
+<line x1="462" y1="868" x2="762" y2="868" stroke="#e6e5e0" stroke-width="1"/>
+<text x="470" y="887" font-size="15" font-weight="700" fill="#3b6fd4"></text>
+<text x="520" y="888" font-size="19" fill="#1f1f1f">changed_at</text>
+<text x="754" y="888" text-anchor="end" font-size="16" fill="#6f6f6f">datetime</text>
+<line x1="462" y1="686" x2="762" y2="686" stroke="#3b6fd4" stroke-width="2"/><rect x="462" y="650" width="300" height="244" rx="3" fill="none" stroke="#3b6fd4" stroke-width="2.5"/>
 <text x="30" y="1158" font-size="17" font-weight="700" fill="#1f1f1f">Key</text>
 <line x1="90" y1="1152" x2="135" y2="1152" stroke="#6f6f6f" stroke-width="2.2"/>
 <line x1="90" y1="1141" x2="90" y2="1163" stroke="#6f6f6f" stroke-width="2.2"/>
